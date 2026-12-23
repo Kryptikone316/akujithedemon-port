@@ -1,0 +1,22 @@
+# Notice
+
+*Akuji the Demon* (魔王のアクジ) is a freeware game by **Buster** (2002): programming and sprites Buster, music Zac,
+title and ending art Naoku. All credit for the game is theirs. This port is an unofficial tribute. It is not
+affiliated with or endorsed by them.
+
+- **No part of the game** (graphics, sound, music, text, maps or tables) is included. The port reads the player's own
+  copy of the original download.
+- **The English text and pictures.** `english.ovl` records the English text and the three redrawn pictures of the
+  English translation by **Do-jin Nyuu** (translator Nobuyuki, English documentation Podunkian). It is applied in
+  memory to the player's copy and changes no file. It is unofficial, and will be removed if its authors ask.
+- **The port** is a new program. DRAFT: licence to be chosen (see the repository).
+- The display, audio and gamepad glue is derived from TreeFrogUI's pico286 SF3000 patch and picoarch's SF3000 code.
+- TinySoundFont (MIT, `licenses/TinySoundFont-LICENSE.txt`) and TinyMidiLoader (zlib, `licenses/TinyMidiLoader-LICENSE.txt`),
+  both by Bernhard Schelling, play the music.
+- `soundfont.sf2` is TimGM6mb by Tim Brechbill, under the GNU General Public License, version 2
+  (`licenses/GPL-2.0.txt`). It is a separate work shipped alongside the program.
+- stb_image and stb_truetype by Sean Barrett: public domain / MIT (`licenses/stb-LICENSE.txt`).
+- Text is drawn with Liberation Sans (`font.ttf`, SIL OFL 1.1: `licenses/Liberation-OFL.txt`).
+- The box art (a floppy-disk illustration with the game's title) was supplied by the port author and is used only to
+  identify the game.
+- This software is provided as-is, without warranty of any kind. Use at your own risk.

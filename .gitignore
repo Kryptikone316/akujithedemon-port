@@ -3,3 +3,4 @@ re/
 *.o
 build*/
 akuji_test
+dist/

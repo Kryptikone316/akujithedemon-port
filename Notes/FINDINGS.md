@@ -81,3 +81,17 @@ identical to Akuji-game.zip; Akuji_Patcher.exe = D-Boy English patch, Visual Pat
 - Global state block *0x46cff0 -> 0x483cc4, 0x11e4 bytes = the SAVE FILE (data\save.dat is this block verbatim): [10+n]=power/flag n, +0x11a0 stage, +0x11a4/+0x11a8 player start px (x,y), +0x11ac/+0x11b0 camera start, +0x11b4 life, +0x11b8 max life, +0x11bc/+0x11c0 seconds/frames timer, +0x11c4 mana, +0x11c8 mana goal 300?, +0x11d4 ... New-game defaults in FUN_00462f40 (start 0x60,0x73; cam 0,0x1c0; life 3; stage 1).
 - EVENT SCRIPT interpreter: FUN_00455210 (mode 0x8c). ev param string = commands separated by '/'; each 'AAAA-CC-...' with CC the 2-digit opcode at chars 6-7: 00 start/fade-in (sets 0x1e), 01 enter stage (start pos), 03 show text (tk line), 04 set flag, 05 clear flag, 06 mana compare, 07 hide object, 08 delete object, 09 play sound, 0a (10) wait text, 0b mana+=, 0c music/bgm, 0d save game, 0e set map tile, 0f flag condition, 10 set facing, 11 wait N, 0x50 goto next stage w/ fade, 0x63 end. The script cursor FUN_0045509c advances. Text box display FUN_00454ef4.
 - Stage/menu/title flow functions: 0x462330 (title menu, mode 0x14), 0x462f40 (new game init, 0x1e), 0x462210 (0x1e->enter stage), 0x463624 (mode 100: stage clear/game over?), 0x4645b0 (area bg animation set-up), 0x465a1c (load stage record n).
+
+## 2026-12-23: engine state
+- Architecture: tools/gen.py translates the Ghidra decompile of the player's-version akuji.exe (functions 457000-461f00 + helpers, 124 of them) into
+  C (gen/objs.c) that runs on a VM memory mirror (src/vm.[ch]: the exe's CODE/DATA sections are loaded from the player's own akuji.exe at start-up,
+  so no table is shipped). Hand-written: world/data/hud/input/script/ui/flow/font/music/audio/gfx + platform layer.
+- Verified: stage 1 frames pixel-identical to Wine; title 0 differing pixels; intro/sign/ending visually equal (font anti-aliasing only);
+  QEMU (MIPS) output byte-identical to host; random-key fuzz (stages 1-64, up to 20000 frames) never crashed.
+- English: tools/mkoverlay.py builds english.ovl from the Japanese and English (Do-jin Nyuu) folders: 39 exe CODE patches (834 bytes), 65 tkNNN.dat,
+  3 image pixel diffs (title/option/ed005, keyed on a CRC of the decoded Japanese RGB565). Applied in memory (src/overlay.c); a folder that is already
+  English is detected (exe bytes) and left alone. Japanese+overlay == English folder, frame for frame, on 21 fuzz runs.
+- Files: src/fs.c opens case-insensitively and reads the game out of a zip (also the caiman akuji.zip, a zip of two zips). Saves go to <port>/save/.
+- Only akuji.exe of 502784 (JP) / 502788 (EN) bytes is accepted.
+- OPEN (decision for the user): gen/objs.c is machine-translated from the original program's code. Fine for a private build; for publishing it is a
+  derivative of the game's code, which has no redistribution grant. Options in the handoff.

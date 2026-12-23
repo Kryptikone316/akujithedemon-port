@@ -1,0 +1,43 @@
+AKUJI THE DEMON - Datafrog SF3500 port
+======================================
+
+THE GAME
+  Akuji the Demon (1.01) is a freeware game by Buster (2002), the author of Hydra Castle Labyrinth. All credit for it
+  is his: programming and sprites Buster, music Zac, title and ending art Naoku. This port is an unofficial tribute,
+  made so that more people can enjoy the game on a handheld. It is not affiliated with or endorsed by its author.
+  The game is NOT included here. The port is a new program that reads the original files.
+
+SETTING UP
+  1. Download the game: https://www.caiman.us/scripts/fw/f315.html (akuji.zip), or akuji_ver101.zip from
+     another archive of Buster's page.
+  2. Copy the download, as it is, into  roms/ports/akujithedemon/gamedata/
+     (An unpacked folder works too: akuji.exe, bmp.qda and the data, map, midi and wav folders.)
+  3. Start "Akuji the Demon".
+  Nothing is installed or unpacked on the card: the port reads the game straight out of the download.
+
+LANGUAGE
+  The original is in Japanese. The port shows it in English: the text and the redrawn title, options and ending
+  pictures follow the English translation by Do-jin Nyuu (translator Nobuyuki), applied in memory to your copy
+  while the game starts. Your files are not changed. If your copy already has that English patch it is used as it is.
+
+HOW TO PLAY
+  Akuji must regain his power. Explore the Lost Underground, collect Mana (every set amount adds one to your life),
+  find the nine stones and bring down the Man of Valor.
+
+CONTROLS
+  D-pad ........... move, choose
+  A ............... jump; OK in the menus
+  B ............... fire; OK in the menus
+  START ........... pause (the pause menu can return to the title)
+  SELECT + START .. hold to leave at once
+
+SAVING
+  The game saves at the save points. Your save is kept in roms/ports/akujithedemon/save/, not in the game folder.
+
+MUSIC
+  The original plays MIDI files. The port plays them with soundfont.sf2 (TimGM6mb). You can put another
+  General MIDI SoundFont in its place under the same name; small ones work best on this handheld.
+
+PROBLEMS
+  If a launch drops back to the front-end, read log.txt in the port folder (log.prev.txt is the run before).
+  "Can't find ..." on the screen means the game files are not where the port looks for them (see SETTING UP).
