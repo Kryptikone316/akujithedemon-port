@@ -1,6 +1,7 @@
 /* Akuji port: data loading (stage table, surfaces, sprite cells, tile maps, events) into the VM mirror */
 #include "game.h"
 #include <ctype.h>
+#include "overlay.h"
 
 Layer LAY[3];
 Cell *CELL; int ncell;
@@ -11,7 +12,7 @@ char G_dir[512];
 static char *rdfile(const char *rel, long *len)
 {
     char p[640]; snprintf(p, sizeof p, "%s/%s", G_dir, rel);
-    FILE *f = fopen(p, "rb"); if (!f) return NULL;
+    FILE *f = ci_fopen(p, "rb"); if (!f) return NULL;
     fseek(f, 0, SEEK_END); long n = ftell(f); fseek(f, 0, SEEK_SET);
     char *b = malloc(n + 1); if (fread(b, 1, n, f) != (size_t)n) { fclose(f); free(b); return NULL; }
     fclose(f); b[n] = 0; if (len) *len = n; return b;
@@ -40,6 +41,8 @@ int data_init(const char *dir)
     if (qda_open(p)) { fprintf(stderr, "cannot open bmp.qda\n"); return -1; }
     snprintf(p, sizeof p, "%s/akuji.exe", dir);
     if (vm_load_exe(p)) { fprintf(stderr, "cannot read akuji.exe\n"); return -1; }
+    if (G_ovl_path) ovl_load(G_ovl_path);
+    ovl_apply_exe(); fprintf(stderr, "akuji: %s\n", ovl_status());
     /* variables the original sets up at start-up */
     Vi(SL(0x46cce0)) = EV_BASE;
     Vi(SL(0x46d35c)) = 0x530000;
@@ -126,7 +129,8 @@ static void load_ev(int no)
 static void load_tk(int no)
 {
     char rel[64]; snprintf(rel, sizeof rel, "data/tk%03d.dat", no);
-    long len; char *t = rdfile(rel, &len);
+    long len; char *t = NULL; { const char *o = ovl_tk(no, &len); if (o) { t = malloc(len + 1); memcpy(t, o, len); t[len] = 0; } }
+    if (!t) t = rdfile(rel, &len);
     int n = 0; if (t) { for (long i = 0; i < len; i++) if (t[i] == '\n') n++; if (len && t[len - 1] != '\n') n++; }
     uint32_t arr = vm_alloc(4 * (n + 2) + 16) + 8; Vi(arr - 4) = n;
     int k = 0; char *p = t;

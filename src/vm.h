@@ -7,6 +7,7 @@
 #define VM_H
 #include <stdint.h>
 #include <string.h>
+#include "fs.h"
 
 #define VM_BASE   0x401000u
 #define VM_END    0x700000u

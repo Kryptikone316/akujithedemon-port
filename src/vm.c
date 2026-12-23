@@ -11,7 +11,7 @@ static uint16_t rd16(const uint8_t *p) { return p[0] | p[1] << 8; }
 
 int vm_load_exe(const char *path)
 {
-    FILE *f = fopen(path, "rb"); if (!f) return -1;
+    FILE *f = ci_fopen(path, "rb"); if (!f) return -1;
     fseek(f, 0, SEEK_END); long n = ftell(f); fseek(f, 0, SEEK_SET);
     uint8_t *e = malloc((size_t)n);
     if (!e || fread(e, 1, (size_t)n, f) != (size_t)n) { fclose(f); free(e); return -1; }

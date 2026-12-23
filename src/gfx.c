@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
+#include "overlay.h"
 
 uint16_t gfx_fb[320 * 240];
 
@@ -14,7 +15,7 @@ static uint32_t rd32(const uint8_t *p) { return p[0] | p[1] << 8 | p[2] << 16 | 
 
 int qda_open(const char *path)
 {
-    FILE *f = fopen(path, "rb"); if (!f) return -1;
+    FILE *f = ci_fopen(path, "rb"); if (!f) return -1;
     fseek(f, 0, SEEK_END); qda_len = (size_t)ftell(f); fseek(f, 0, SEEK_SET);
     qda_data = malloc(qda_len);
     if (!qda_data || fread(qda_data, 1, qda_len, f) != qda_len) { fclose(f); return -1; }
@@ -54,7 +55,7 @@ static int decode_bmp(const uint8_t *b, size_t n, Image *out)
 Image *qda_image(const char *name)
 {
     for (int i = 0; i < nents; i++) if (!strcasecmp(ents[i].name, name)) {
-        if (!ents[i].loaded) { if (decode_bmp(qda_data + ents[i].off, ents[i].size, &ents[i].img)) return NULL; ents[i].loaded = 1; }
+        if (!ents[i].loaded) { if (decode_bmp(qda_data + ents[i].off, ents[i].size, &ents[i].img)) return NULL; ents[i].loaded = 1; ovl_fix_image(ents[i].name, &ents[i].img); }
         return &ents[i].img;
     }
     return NULL;

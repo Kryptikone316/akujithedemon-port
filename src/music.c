@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "platform.h"
+#include "fs.h"
 #define TSF_IMPLEMENTATION
 #define TSF_NO_STDIO
 #include "third_party/tsf.h"
@@ -88,8 +89,7 @@ static void load_song(const char *name)
 {
     if (song) { tml_free(song); song = NULL; cursor = NULL; }
     char p[640]; snprintf(p, sizeof p, "%s/midi/%s.mid", G_dir, name);
-    FILE *f = fopen(p, "rb");
-    if (!f) { char q[640]; snprintf(q, sizeof q, "%s/MIDI/%s.mid", G_dir, name); f = fopen(q, "rb"); }
+    FILE *f = ci_fopen(p, "rb");
     if (!f) return;
     fseek(f, 0, SEEK_END); long n = ftell(f); fseek(f, 0, SEEK_SET);
     unsigned char *d = malloc(n);

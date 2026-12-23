@@ -2,6 +2,7 @@
  * on load and mixed by a pump thread into the vendor audio ring (hwaudio). Music hooks are in music.c. */
 #include "platform.h"
 #include "sf3500/hwaudio.h"
+#include "fs.h"
 #include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -28,7 +29,7 @@ static uint16_t rd16(const uint8_t *p) { return p[0] | p[1] << 8; }
 
 static int load_wav(const char *path, Snd *s)
 {
-    FILE *f = fopen(path, "rb"); if (!f) return -1;
+    FILE *f = ci_fopen(path, "rb"); if (!f) return -1;
     fseek(f, 0, SEEK_END); long n = ftell(f); fseek(f, 0, SEEK_SET);
     uint8_t *b = malloc(n); if (fread(b, 1, n, f) != (size_t)n) { fclose(f); free(b); return -1; } fclose(f);
     int bits = 8, ch = 1, rate = 11025; const uint8_t *data = NULL; uint32_t dlen = 0;

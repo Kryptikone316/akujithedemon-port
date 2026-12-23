@@ -3,6 +3,7 @@
 #define GFX_H
 #include <stdint.h>
 #include <stddef.h>
+#include "fs.h"
 
 typedef struct { int w, h; uint16_t *px; } Image;   /* RGB565 */
 

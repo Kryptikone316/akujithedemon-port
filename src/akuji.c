@@ -2,8 +2,22 @@
 #include "game.h"
 #include "platform.h"
 #include "font.h"
+#include "overlay.h"
 #include <unistd.h>
 void game_frame(uint32_t keys); void game_init(const char *dir); void music_frame(void); int music_init(const char *sf2);
+
+static void show_error(const char *fontp, const char *dir, const char *miss)
+{
+    plat_init(); font_init(fontp);
+    char l1[200], l2[200]; snprintf(l1, sizeof l1, "Can't find %s", miss); snprintf(l2, sizeof l2, "in %s", dir);
+    const char *lines[] = { "AKUJI THE DEMON", "", l1, l2, "", "Copy the game's own files (akuji.exe,", "bmp.qda and the data, map, midi and wav", "folders) into that folder.", "See the port's README.", NULL };
+    for (int fr = 0; fr < 600; fr++) {
+        gfx_clear(0);
+        for (int i = 0; lines[i]; i++) { int w = ttf_width(lines[i]); ttf_text((320 - w) / 2, 40 + i * 18, lines[i], 0xffff, 0); }
+        plat_present(gfx_fb); if (plat_keys() & (PK_JUMP | PK_FIRE | PK_PAUSE)) break; plat_wait_frame();
+    }
+    plat_shutdown();
+}
 
 int main(int argc, char **argv)
 {
@@ -13,6 +27,13 @@ int main(int argc, char **argv)
     const char *dir = argc > 1 ? argv[1] : "gamedata";
     char fontp[640]; snprintf(fontp, sizeof fontp, "%s", argc > 2 ? argv[2] : "");
     if (!fontp[0]) snprintf(fontp, sizeof fontp, "%s/font.ttf", exedir);
+    /* bring-your-own files: say what is missing on screen instead of just quitting */
+    {   static const char *need[] = { "akuji.exe", "bmp.qda", "data/stage.dat", "map/001.map", NULL };
+        const char *miss = NULL;
+        for (int i = 0; need[i] && !miss; i++) { char p[640]; snprintf(p, sizeof p, "%s/%s", dir, need[i]); FILE *f = ci_fopen(p, "rb"); if (f) fclose(f); else miss = need[i]; }
+        if (miss) { fprintf(stderr, "akuji: %s not found in %s\n", miss, dir); show_error(fontp, dir, miss); return 1; }
+    }
+    char ovp[640]; snprintf(ovp, sizeof ovp, "%s/english.ovl", exedir); G_ovl_path = ovp;
     if (data_init(dir)) { fprintf(stderr, "akuji: cannot load the game files from %s\n", dir); return 1; }
     game_init(dir);
     if (font_init(fontp)) fprintf(stderr, "akuji: no font at %s (text will not show)\n", fontp);

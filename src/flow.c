@@ -179,7 +179,7 @@ static void start_or_continue(void)
     if (G_sub == 0) play_music_idx(1, 1);
     if (G_sub == 1) {
         char p[640]; snprintf(p, sizeof p, "%s/data/save.dat", G_dir);
-        FILE *f = fopen(p, "rb");
+        FILE *f = ci_fopen(p, "rb");
         if (f) { size_t n = fread(SAVE, 1, 0x11e4, f); (void)n; fclose(f); G_stage = SV32(0x11a0); }
         play_music_idx(SV32(0x11d4), 1);
     }

@@ -2,6 +2,7 @@
 #include "game.h"
 #include "platform.h"
 #include "font.h"
+#include "overlay.h"
 void input_begin(uint32_t); void input_end(void);
 
 void world_init(void);
@@ -12,6 +13,7 @@ void game_frame(uint32_t keys); void reset_world(int); void ending_begin(void); 
 int main(int argc, char **argv)
 {
     if (argc < 4) { fprintf(stderr, "usage: akuji_test <gamedir> <frames> <out.ppm>\n"); return 2; }
+    G_ovl_path = getenv("AKUJI_OVL");
     if (data_init(argv[1])) return 1;
     game_init(argv[1]);
     font_init(getenv("AKUJI_FONT") ? getenv("AKUJI_FONT") : "/usr/share/fonts/liberation-fonts/LiberationSans-Regular.ttf");
