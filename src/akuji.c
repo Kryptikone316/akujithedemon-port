@@ -27,14 +27,18 @@ int main(int argc, char **argv)
     const char *dir = argc > 1 ? argv[1] : "gamedata";
     char fontp[640]; snprintf(fontp, sizeof fontp, "%s", argc > 2 ? argv[2] : "");
     if (!fontp[0]) snprintf(fontp, sizeof fontp, "%s/font.ttf", exedir);
-    /* bring-your-own files: say what is missing on screen instead of just quitting */
-    {   static const char *need[] = { "akuji.exe", "bmp.qda", "data/stage.dat", "map/001.map", NULL };
+    /* bring-your-own files: find them (a folder or the download zip) and say what is missing on screen instead of just quitting */
+    char root[640];
+    if (fs_open_game(dir, root, sizeof root)) { fprintf(stderr, "akuji: no game found in %s\n", dir); show_error(fontp, dir, "akuji.exe"); return 1; }
+    dir = root;
+    {   static const char *need[] = { "bmp.qda", "data/stage.dat", "map/001.map", NULL };
         const char *miss = NULL;
-        for (int i = 0; need[i] && !miss; i++) { char p[640]; snprintf(p, sizeof p, "%s/%s", dir, need[i]); FILE *f = ci_fopen(p, "rb"); if (f) fclose(f); else miss = need[i]; }
+        for (int i = 0; need[i] && !miss; i++) { char p[1300]; snprintf(p, sizeof p, "%s/%s", dir, need[i]); FILE *f = ci_fopen(p, "rb"); if (f) fclose(f); else miss = need[i]; }
         if (miss) { fprintf(stderr, "akuji: %s not found in %s\n", miss, dir); show_error(fontp, dir, miss); return 1; }
     }
+    { char sd[640]; snprintf(sd, sizeof sd, "%s/save", exedir); fs_set_save_dir(sd); }
     char ovp[640]; snprintf(ovp, sizeof ovp, "%s/english.ovl", exedir); G_ovl_path = ovp;
-    if (data_init(dir)) { fprintf(stderr, "akuji: cannot load the game files from %s\n", dir); return 1; }
+    if (data_init(dir)) { fprintf(stderr, "akuji: cannot load the game files from %s\n", dir); show_error(fontp, dir, "a usable akuji.exe (v1.01)"); return 1; }
     game_init(dir);
     if (font_init(fontp)) fprintf(stderr, "akuji: no font at %s (text will not show)\n", fontp);
     { char sf[640]; snprintf(sf, sizeof sf, "%s/soundfont.sf2", exedir); if (music_init(sf)) fprintf(stderr, "akuji: no soundfont at %s (no music)\n", sf); }

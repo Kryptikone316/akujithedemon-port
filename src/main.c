@@ -14,8 +14,9 @@ int main(int argc, char **argv)
 {
     if (argc < 4) { fprintf(stderr, "usage: akuji_test <gamedir> <frames> <out.ppm>\n"); return 2; }
     G_ovl_path = getenv("AKUJI_OVL");
-    if (data_init(argv[1])) return 1;
-    game_init(argv[1]);
+    char root[640]; if (fs_open_game(argv[1], root, sizeof root)) { fprintf(stderr, "no game in %s\n", argv[1]); return 1; }
+    if (data_init(root)) return 1;
+    game_init(root);
     font_init(getenv("AKUJI_FONT") ? getenv("AKUJI_FONT") : "/usr/share/fonts/liberation-fonts/LiberationSans-Regular.ttf");
     if (getenv("AKUJI_GAME")) {                      /* skip the title: straight into a new game */
         new_game();

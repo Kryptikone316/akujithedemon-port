@@ -83,8 +83,7 @@ extern void tile_set(int layer, int x, int y, int v);
 
 static void write_save(void)
 {
-    char p[640]; snprintf(p, sizeof p, "%s/data/save.dat", G_dir);
-    FILE *f = ci_fopen(p, "wb"); if (!f) return;
+    FILE *f = ci_fopen(fs_save_path(G_dir), "wb"); if (!f) return;
     fwrite(SAVE, 1, 0x11e4, f); fclose(f);
 }
 

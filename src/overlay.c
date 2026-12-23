@@ -49,7 +49,7 @@ static const uint8_t *sec_img(uint32_t *cnt)
 int ovl_apply_exe(void)
 {
     active = 0;
-    if (!ovl) { status = "no overlay file: Japanese text"; return 0; }
+    if (!ovl) { status = "no English overlay loaded"; return 0; }
     const uint8_t *p = ovl + 8; uint32_t n = rd32(p); p += 4;
     uint32_t jp = 0, en = 0;
     for (uint32_t i = 0; i < n; i++) {

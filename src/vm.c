@@ -17,6 +17,7 @@ int vm_load_exe(const char *path)
     if (!e || fread(e, 1, (size_t)n, f) != (size_t)n) { fclose(f); free(e); return -1; }
     fclose(f);
     if (n < 0x200 || e[0] != 'M' || e[1] != 'Z') { free(e); return -2; }
+    if (n != 502784 && n != 502788) { free(e); return -4; }         /* the 1.01 release, Japanese or with the English patch */
     uint32_t pe = rd32(e + 0x3c);
     if (pe + 24 > (uint32_t)n || memcmp(e + pe, "PE\0\0", 4)) { free(e); return -2; }
     int ns = rd16(e + pe + 6); uint32_t so = pe + 24 + rd16(e + pe + 20), base = rd32(e + pe + 52);

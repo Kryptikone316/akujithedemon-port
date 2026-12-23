@@ -117,6 +117,7 @@ void ev_spawn(void)
 }
 
 /* ---- per-frame object update: FUN_004608bc ---- */
+static int shake_y;
 void frame_update(void)
 {
     int32_t shown = 0, live = 0;
@@ -150,6 +151,13 @@ void frame_update(void)
         }
     }
     Vi(SL(0x46d20c)) = live; Vi(SL(0x46d210)) = shown;
+    shake_y = 0;
+    if (Vb(SL(0x46d314)) == 1) {                                    /* screen shake (boss defeat): layers and sprites jolt up and down */
+        int32_t *t = (int32_t *)VMP(SL(0x46ced0)); *t -= 1;
+        shake_y = FUN_00402ac4(0x10) - 8;
+        if (*t < 1) Vb(SL(0x46d314)) = 0;
+        for (int i = 0; i < NSLOT; i++) { int32_t *o = O[i]; if ((o[2] & 0xff) == 1 && o[4] != -1) Vi(SPRP(o[4]) + 0x30) -= shake_y; }
+    }
 }
 
 /* ---- drawing ---- */
@@ -157,7 +165,7 @@ static void draw_layer(int l)
 {
     Layer *y = &LAY[l]; if (!y->t || !SURF[y->surf]) return;
     Image *im = SURF[y->surf];
-    int cx = (LI[l][0] >> 5) - 0x800, cy = (LI[l][1] >> 5) - 0x800;
+    int cx = (LI[l][0] >> 5) - 0x800, cy = (LI[l][1] >> 5) - 0x800 + shake_y;
     int tw = y->tw, th = y->th;
     int fx = ((cx % tw) + tw) % tw, fy = ((cy % th) + th) % th;
     int tx0 = (int)floor((double)cx / tw), ty0 = (int)floor((double)cy / th);
