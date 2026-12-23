@@ -48,10 +48,18 @@ int main(int argc, char **argv)
     G_mode = 10;
     /* timing log, one line per 10 s: how long the game + drawing take per frame, and how often a frame ran over 16.7 / 25 ms */
     struct timespec ta, tb, t0; clock_gettime(CLOCK_MONOTONIC, &t0);
-    int nf = 0, late = 0, vlate = 0; double sum = 0, mx = 0;
+    int nf = 0, late = 0, vlate = 0; double sum = 0, mx = 0; uint32_t last_keys = 0; int ntrace = 0, frameno = 0; struct timespec t0_all = t0;
     while (G_mode != 999 && !plat_quit_requested()) {
         clock_gettime(CLOCK_MONOTONIC, &ta);
-        game_frame(plat_keys());
+        uint32_t keys = plat_keys();
+        if (G_mode == 0x3c && keys != last_keys && ntrace < 1500) {      /* what the pad delivered and what the player was doing (for tracking down input complaints) */
+            ntrace++; fprintf(stderr, "in: f=%d t=%.3f keys=%s%s%s%s%s%s%s st=%d vx=%d vy=%d\n", frameno,
+                (ta.tv_sec - t0_all.tv_sec) + (ta.tv_nsec - t0_all.tv_nsec) / 1e9,
+                keys & PK_LEFT ? "L" : "-", keys & PK_RIGHT ? "R" : "-", keys & PK_UP ? "U" : "-", keys & PK_DOWN ? "D" : "-",
+                keys & PK_JUMP ? "A" : "-", keys & PK_FIRE ? "B" : "-", keys & PK_PAUSE ? "S" : "-", O[0][8], O[0][0x20], O[0][0x21]);
+        }
+        last_keys = keys; frameno++;
+        game_frame(keys);
         plat_present(gfx_fb);
         music_frame();
         clock_gettime(CLOCK_MONOTONIC, &tb);
