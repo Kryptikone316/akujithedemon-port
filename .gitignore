@@ -2,3 +2,4 @@ wine/
 re/
 *.o
 build*/
+akuji_test
