@@ -9,7 +9,10 @@ affiliated with or endorsed by them.
 - **The English text and pictures.** `english.ovl` records the English text and the three redrawn pictures of the
   English translation by **Do-jin Nyuu** (translator Nobuyuki, English documentation Podunkian). It is applied in
   memory to the player's copy and changes no file. It is unofficial, and will be removed if its authors ask.
-- **The port** is a new program. DRAFT: licence to be chosen (see the repository).
+- **The port** is Copyright (C) 2026 its contributors, under the GNU General Public License, version 3 or later
+  (`licenses/GPL-3.0.txt`). It gives no rights to the game. It is a framework that lets the player's own, unmodified copy of
+  the game run on this handheld. Part of its game logic (`gen/objs.c` in the source) was translated by a tool from the
+  behaviour of the original program, so that the game plays as the author made it; the game's copyright stays with its author.
 - The display, audio and gamepad glue is derived from TreeFrogUI's pico286 SF3000 patch and picoarch's SF3000 code.
 - TinySoundFont (MIT, `licenses/TinySoundFont-LICENSE.txt`) and TinyMidiLoader (zlib, `licenses/TinyMidiLoader-LICENSE.txt`),
   both by Bernhard Schelling, play the music.
