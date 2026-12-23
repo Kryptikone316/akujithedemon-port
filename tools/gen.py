@@ -140,7 +140,7 @@ def gen_func(addr, src):
     # slots and data
     inner = re.sub(r'\b(?:PTR_DAT|PTR_PTR|PTR_LAB|PTR_FUN)_([0-9a-f]{8})\b', lambda m: 'SL(0x%s)' % m.group(1)[1:], inner)
     inner = re.sub(r'\bADDR_DAT_([0-9a-f]{8})\b', lambda m: '0x%s' % m.group(1)[1:], inner)
-    inner = re.sub(r'\b_?DAT_([0-9a-f]{8})\b', lambda m: 'Vi(0x%s)' % m.group(1)[1:], inner)
+    inner = re.sub(r'\b_?DAT_([0-9a-f]{8})\b', lambda m: ('Vf' if int(m.group(1), 16) < 0x468000 else 'Vi') + '(0x%s)' % m.group(1)[1:], inner)   # constants in the code section are floats (7.5f ...)
     # byte arrays through slots: SL(x)[e] -> Vb(SL(x)+(e)) ; *SL(x) -> Vb(SL(x))
     while True:
         m = re.search(r'SL\((0x[0-9a-f]+)\)\[', inner)

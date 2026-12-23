@@ -22,6 +22,7 @@ static tsf *synth; static tml_message *song; static const tml_message *cursor;
 static unsigned long long at_frame; static int loop_cur;
 static char cur[32], saved[32]; static int busy_frames;
 static float vol_music = 0.8f;
+void music_set_volume(int pct) { vol_music = (pct < 0 ? 0 : pct > 100 ? 100 : pct) / 100.0f; }
 
 static void midi_event(const tml_message *m)
 {
@@ -90,7 +91,7 @@ static void load_song(const char *name)
     if (song) { tml_free(song); song = NULL; cursor = NULL; }
     char p[640]; snprintf(p, sizeof p, "%s/midi/%s.mid", G_dir, name);
     FILE *f = ci_fopen(p, "rb");
-    if (!f) return;
+    if (!f) { fprintf(stderr, "music: %s not found\n", p); return; }
     fseek(f, 0, SEEK_END); long n = ftell(f); fseek(f, 0, SEEK_SET);
     unsigned char *d = malloc(n);
     if (d && fread(d, 1, n, f) == (size_t)n) song = tml_load_memory(d, (int)n);
@@ -99,6 +100,7 @@ static void load_song(const char *name)
 
 void music_play_name(const char *name, int loop)
 {
+    for (const char *c = name; *c; c++) if (*c == '\\' || *c == '/') name = c + 1;        /* the game's names are "midi\\init" */
     snprintf(cur, sizeof cur, "%s", name); loop_cur = loop;
     audio_lock();
     load_song(name);
@@ -106,6 +108,7 @@ void music_play_name(const char *name, int loop)
     if (song) tml_get_info(song, NULL, NULL, NULL, NULL, &length);
     if (song && synth) { synth_reset(); cursor = song; at_frame = 0; blk_n = blk_i = 0; tail = 0; frac = 0; p0[0] = p0[1] = p1[0] = p1[1] = 0; }
     audio_unlock();
+    fprintf(stderr, "music: %s %s%s\n", name, song ? "playing" : "NOT LOADED", loop ? " (loop)" : "");
     busy_frames = loop ? 0x7fffffff : (int)(length * 60u / 1000u) + 30;
     if (!song) busy_frames = loop ? 0x7fffffff : 120;
 }

@@ -9,4 +9,5 @@ FILE *ci_fopen(const char *path, const char *mode);   /* fopen that matches ever
 int  fs_open_game(const char *dir, char *root, size_t cap);
 void fs_set_save_dir(const char *dir);                /* where save.dat goes (default: <game>/data) */
 const char *fs_save_path(const char *gamedir);
+const char *fs_file_path(const char *name, const char *gamedir);   /* a file next to the save (settings.txt) */
 #endif

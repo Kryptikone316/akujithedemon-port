@@ -7,7 +7,7 @@
 void script_next(void); void fade_start(int dir); int fade_active(void);
 int msg_box_y(void); void ui_box(int x0, int y0, int rows, int cols);
 int input_pressed_ok(void);
-void music_play_name(const char *name, int loop); int music_busy(void);
+void music_play_name(const char *name, int loop); int music_busy(void); void settings_save(void);
 void play_music_idx(int idx, int loop);
 
 /* ---- picture surface (the original's single reusable surface at SL(0x46d1f0): op/ed/omake/power bitmaps) ---- */
@@ -161,7 +161,7 @@ void ending_step(void)
             font_text(0x88, 0xa8, TMR % 3, vm_str(Vu(SL(0x46d2f0) + rk * 4)));
             if (input_pressed_ok() && IDX != 999) { IDX = 999; Vi(Vi(SL(0x46cb6c)) + 0x10) = 2; FUN_0044dc48(Vi(SL(0x46cb6c)), 0, 1); }
             if (IDX == 999 && !fade_active()) {
-                music_stop(); FUN_0044dc48(Vi(SL(0x46cb6c)), 0, 0); pic_free();
+                music_stop(); FUN_0044dc48(Vi(SL(0x46cb6c)), 0, 0); pic_free(); settings_save();
                 G_phase = 0; G_mode = 10; Vi(Vi(SL(0x46cb6c)) + 0x10) = 2; FUN_0044dc48(Vi(SL(0x46cb6c)), 0, 0);
             }
         }

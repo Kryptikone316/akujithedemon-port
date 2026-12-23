@@ -7,7 +7,7 @@ void input_begin(uint32_t); void input_end(void);
 
 void world_init(void);
 
-void new_game(void); void enter_stage(void); void game_init(const char *);
+void settings_load(void); void new_game(void); void enter_stage(void); void game_init(const char *);
 
 void game_frame(uint32_t keys); void reset_world(int); void ending_begin(void); void music_frame(void);
 int main(int argc, char **argv)
@@ -16,7 +16,7 @@ int main(int argc, char **argv)
     G_ovl_path = getenv("AKUJI_OVL");
     char root[640]; if (fs_open_game(argv[1], root, sizeof root)) { fprintf(stderr, "no game in %s\n", argv[1]); return 1; }
     if (data_init(root)) return 1;
-    game_init(root);
+    game_init(root); settings_load();
     font_init(getenv("AKUJI_FONT") ? getenv("AKUJI_FONT") : "/usr/share/fonts/liberation-fonts/LiberationSans-Regular.ttf");
     if (getenv("AKUJI_GAME")) {                      /* skip the title: straight into a new game */
         new_game();

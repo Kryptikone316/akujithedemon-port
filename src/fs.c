@@ -182,9 +182,10 @@ FILE *ci_fopen(const char *path, const char *mode)
 /* ---------- saves ---------- */
 static char save_dir[512];
 void fs_set_save_dir(const char *dir) { snprintf(save_dir, sizeof save_dir, "%s", dir); mkdir(dir, 0755); }
-const char *fs_save_path(const char *gamedir)
+const char *fs_file_path(const char *name, const char *gamedir)
 {
     static char p[1100];
-    if (save_dir[0]) snprintf(p, sizeof p, "%s/save.dat", save_dir); else snprintf(p, sizeof p, "%s/data/save.dat", gamedir);
+    if (save_dir[0]) snprintf(p, sizeof p, "%s/%s", save_dir, name); else snprintf(p, sizeof p, "%s/data/%s", gamedir, name);
     return p;
 }
+const char *fs_save_path(const char *gamedir) { return fs_file_path("save.dat", gamedir); }

@@ -34,6 +34,10 @@ CONTROLS
 SAVING
   The game saves at the save points. Your save is kept in roms/ports/akujithedemon/save/, not in the game folder.
 
+OPTIONS
+  On the title screen, OPTION has GAME LEVEL, SE VOLUME, MUSIC VOLUME (the port's own, 0-100%), GALLERY and EXIT.
+  The level and both volumes are kept in save/settings.txt, with what the ending has unlocked.
+
 MUSIC
   The original plays MIDI files. The port plays them with soundfont.sf2 (TimGM6mb). You can put another
   General MIDI SoundFont in its place under the same name; small ones work best on this handheld.

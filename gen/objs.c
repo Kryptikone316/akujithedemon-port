@@ -1705,7 +1705,7 @@ int32_t FUN_00459cd8(int32_t param_1)
       iVar2 = iVar1 + -0xffe1;
     }
     if ((float)Vi(SL(0x046d144) + 0x14) *
-        ((float)Vi(SL(0x046d144) + 0x1c) - Vi(0x0459d98)) < (float)(iVar2 >> 5)) {
+        ((float)Vi(SL(0x046d144) + 0x1c) - Vf(0x0459d98)) < (float)(iVar2 >> 5)) {
       return 0;
     }
   }

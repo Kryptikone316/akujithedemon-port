@@ -4,7 +4,7 @@
 #include "font.h"
 #include "overlay.h"
 #include <unistd.h>
-void game_frame(uint32_t keys); void game_init(const char *dir); void music_frame(void); int music_init(const char *sf2);
+void settings_load(void); void game_frame(uint32_t keys); void game_init(const char *dir); void music_frame(void); int music_init(const char *sf2);
 
 static void show_error(const char *fontp, const char *dir, const char *miss)
 {
@@ -39,7 +39,7 @@ int main(int argc, char **argv)
     { char sd[640]; snprintf(sd, sizeof sd, "%s/save", exedir); fs_set_save_dir(sd); }
     char ovp[640]; snprintf(ovp, sizeof ovp, "%s/english.ovl", exedir); G_ovl_path = ovp;
     if (data_init(dir)) { fprintf(stderr, "akuji: cannot load the game files from %s\n", dir); show_error(fontp, dir, "a usable akuji.exe (v1.01)"); return 1; }
-    game_init(dir);
+    game_init(dir); settings_load();
     if (font_init(fontp)) fprintf(stderr, "akuji: no font at %s (text will not show)\n", fontp);
     { char sf[640]; snprintf(sf, sizeof sf, "%s/soundfont.sf2", exedir); if (music_init(sf)) fprintf(stderr, "akuji: no soundfont at %s (no music)\n", sf); }
     G_mode = 10;
