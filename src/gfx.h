@@ -12,6 +12,7 @@ Image *qda_image(const char *name);                    /* case-insensitive; cach
 
 extern uint16_t gfx_fb[320 * 240];
 void gfx_clear(uint16_t c);
+void gfx_fillrect(int x, int y, int w, int h, uint16_t c);
 /* blit sub-rect of src to (dx,dy); colorkey: skip pixels == 0 (black) when key != 0; clips to the screen */
 void gfx_blit(const Image *src, int sx, int sy, int sw, int sh, int dx, int dy, int key);
 int  gfx_save_ppm(const char *path);

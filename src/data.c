@@ -1,20 +1,12 @@
-/* Akuji port: data loading (stage table, surfaces, sprite cells, tile maps, events) */
+/* Akuji port: data loading (stage table, surfaces, sprite cells, tile maps, events) into the VM mirror */
 #include "game.h"
 #include <ctype.h>
 
-int32_t O[NOBJ][65];
-uint8_t SAVE[0x11e4];
-int32_t STG[NSTAGE][19]; int nstage;
-Ev *EV; int nev;
-Layer LAY[3]; int32_t LI[3][8];
+Layer LAY[3];
 Cell *CELL; int ncell;
 Image *SURF[32]; char SURFNAME[32][64];
-Spr SPR[256];
-int G_mode, G_solid = 0x32, G_deadtile = 0x1d, G_stage, G_group;
-int G_input[16];
+int nstage, nev;
 char G_dir[512];
-
-uint8_t *tbl(uint32_t slot) { return vm_ptr(vm_slot(slot)); }
 
 static char *rdfile(const char *rel, long *len)
 {
@@ -48,11 +40,19 @@ int data_init(const char *dir)
     if (qda_open(p)) { fprintf(stderr, "cannot open bmp.qda\n"); return -1; }
     snprintf(p, sizeof p, "%s/akuji.exe", dir);
     if (vm_load_exe(p)) { fprintf(stderr, "cannot read akuji.exe\n"); return -1; }
+    /* variables the original sets up at start-up */
+    Vi(SL(0x46cce0)) = EV_BASE;
+    Vi(SL(0x46d35c)) = 0x530000;
+    Vi(SL(0x46cb6c)) = 0x532000;      /* iris fade object (mirror of the original's) */
+    Vi(SL(0x46ce38)) = 0x532200;      /* main form: only read through for sound handles */
+    Vi(0x532010) = 4;
+    for (int l = 0; l < 3; l++) Vi(SL(0x46cdec) + l * 4) = 0x531000 + l * 0x100;
     char *t = rdfile("data/stage.dat", NULL); if (!t) { fprintf(stderr, "no stage.dat\n"); return -1; }
     nstage = 0;
-    for (char *ln = strtok(t, "\n"); ln && nstage < NSTAGE; ln = strtok(NULL, "\n")) {
+    for (char *ln = strtok(t, "\n"); ln && nstage < 100; ln = strtok(NULL, "\n")) {
         char *f[20]; int n = split(ln, f, 20); if (n < 16) continue;
-        int32_t *s = STG[nstage++]; memset(s, 0, sizeof STG[0]);
+        int32_t *s = STG[nstage++];
+        for (int i = 0; i < 19; i++) s[i] = 0;
         for (int i = 0; i < 8; i++) s[i] = num(f[i]);
         s[0xb] = num(f[8]); s[0xc] = num(f[9]); s[0xd] = num(f[10]);
         s[0xe] = num(f[11]); s[0xf] = num(f[12]); s[0x10] = num(f[13]); s[0x11] = num(f[14]); s[0x12] = num(f[15]);
@@ -109,32 +109,32 @@ static void load_ev(int no)
 {
     char rel[64]; snprintf(rel, sizeof rel, "data/ev%03d.dat", no);
     char *t = rdfile(rel, NULL);
-    free(EV); EV = NULL; nev = 0;
+    nev = 0; Vi(EV_BASE - 4) = 0;
     if (!t) return;
-    int cap = 0;
-    for (char *ln = strtok(t, "\n"); ln; ln = strtok(NULL, "\n")) {
+    for (char *ln = strtok(t, "\n"); ln && nev < 400; ln = strtok(NULL, "\n")) {
         char *f[8]; int n = split(ln, f, 8); if (n < 6) continue;
-        if (nev == cap) { cap = cap ? cap * 2 : 64; EV = realloc(EV, cap * sizeof(Ev)); }
-        Ev *e = &EV[nev++]; memset(e, 0, sizeof *e);
+        Ev *e = (Ev *)VMP(EV_BASE + nev * 0x24); memset(e, 0, sizeof *e);
         e->kind = num(f[0]); e->flagA = num(f[1]); e->flagB = num(f[2]); e->x = num(f[3]); e->y = num(f[4]);
-        snprintf(e->spec, sizeof e->spec, "%s", f[5]);
-        if (n >= 7) snprintf(e->param, sizeof e->param, "%s", f[6]);
-        e->obj = -1;
+        e->spec = vm_str_new(f[5]); e->param = vm_str_new(n >= 7 ? f[6] : "");
+        e->obj = -1; nev++;
     }
+    Vi(EV_BASE - 4) = nev;
     free(t);
 }
 
 void stage_enter(int n)
 {
-    G_stage = n;
     int32_t *s = STG[n];
     load_surf(s[0]);
     load_spr(s[1]);
     for (int l = 0; l < 3; l++) load_map(l, s[2 + l], s[5 + l]);
     load_ev(n);
-    G_group = s[0x12];
-    /* area group sets the deadly tile and the solid threshold (FUN_004645b0) */
-    G_deadtile = 0x1d;
-    switch (G_group) { case 1: case 2: case 4: G_solid = 0x32; break; case 3: case 6: case 7: case 8: G_solid = 0x3c; break;
-                       case 5: G_solid = 0x46; break; case 9: G_solid = 0x50; G_deadtile = 1000; break; default: break; }
+}
+
+/* FUN_0044db5c: tile at (x,y) of a layer (layer handles are the tags set in data_init) */
+int32_t FUN_0044db5c(int32_t layer, int32_t x, int32_t y)
+{
+    Layer *y_ = &LAY[(layer - 0x531000) / 0x100];
+    if (!y_->t || x < 0 || y < 0 || x >= y_->w || y >= y_->h) return 0;
+    return y_->t[y * y_->w + x];
 }

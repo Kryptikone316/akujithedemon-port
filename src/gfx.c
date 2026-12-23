@@ -62,6 +62,12 @@ Image *qda_image(const char *name)
 
 void gfx_clear(uint16_t c) { for (int i = 0; i < 320 * 240; i++) gfx_fb[i] = c; }
 
+void gfx_fillrect(int x, int y, int w, int h, uint16_t c)
+{
+    for (int j = y; j < y + h; j++) { if (j < 0 || j >= 240) continue;
+        for (int i = x; i < x + w; i++) if (i >= 0 && i < 320) gfx_fb[j * 320 + i] = c; }
+}
+
 void gfx_blit(const Image *s, int sx, int sy, int sw, int sh, int dx, int dy, int key)
 {
     for (int y = 0; y < sh; y++) {

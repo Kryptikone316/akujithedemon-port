@@ -1,0 +1,86 @@
+#include "objs.h"
+/* generated from Notes/dispatch.txt: update function per object type (the switch in FUN_004608bc) */
+void obj_update(int32_t type, int32_t o)
+{
+    switch (type) {
+    case 1: FUN_004585a8(o); break;
+    case 2: FUN_00459a0c(o); break;
+    case 3: FUN_00459eb4(o); break;
+    case 4: FUN_00459f1c(o); break;
+    case 5: FUN_00459f6c(o); break;
+    case 6: FUN_0045a020(o); break;
+    case 7: FUN_0045a08c(o); break;
+    case 8: FUN_0045a0e4(o); break;
+    case 9: FUN_0045a120(o); break;
+    case 10: FUN_0045a184(o); break;
+    case 11: FUN_0045a1c0(o); break;
+    case 12: FUN_0045a20c(o); break;
+    case 13: FUN_0045a24c(o); break;
+    case 14: FUN_0045a3e0(o); break;
+    case 15: FUN_0045a95c(o); break;
+    case 16: FUN_0045a944(o); break;
+    case 17: FUN_0045a9d4(); break;
+    case 19: FUN_0045a9d0(); break;
+    case 21: FUN_0045aa10(o); break;
+    case 22: FUN_0045aa60(o); break;
+    case 23: FUN_0045aa78(o); break;
+    case 24: FUN_0045a43c(o); break;
+    case 25: FUN_0045a4f0(o); break;
+    case 26: FUN_0045a50c(o); break;
+    case 27: FUN_0045a540(o); break;
+    case 28: FUN_0045a580(o); break;
+    case 29: FUN_0045ab64(o); break;
+    case 30: FUN_0045abd8(o); break;
+    case 31: FUN_0045ac94(o); break;
+    case 32: FUN_0045a5d4(o); break;
+    case 33: FUN_0045a698(o); break;
+    case 34: FUN_0045af2c(o); break;
+    case 35: FUN_0045afa8(o); break;
+    case 36: FUN_0045a7bc(o); break;
+    case 37: FUN_0045a848(o); break;
+    case 38: FUN_0045b0cc(o); break;
+    case 39: FUN_0045b260(o); break;
+    case 40: FUN_0045b3ec(o); break;
+    case 41: FUN_0045b62c(o); break;
+    case 42: FUN_0045b7c4(o); break;
+    case 43: FUN_0045bbd8(o); break;
+    case 44: FUN_0045bc00(o); break;
+    case 45: FUN_0045bcc4(o); break;
+    case 46: FUN_0045bd9c(o); break;
+    case 47: FUN_0045bf58(o); break;
+    case 48: FUN_0045c0f4(o); break;
+    case 49: FUN_0045c250(o); break;
+    case 50: FUN_0045c430(o); break;
+    case 51: FUN_0045c608(o); break;
+    case 52: FUN_0045c678(o); break;
+    case 53: FUN_0045ca28(o); break;
+    case 54: FUN_0045cad8(o); break;
+    case 55: FUN_0045cc98(o); break;
+    case 56: FUN_0045ce78(o); break;
+    case 57: FUN_0045d00c(o); break;
+    case 58: FUN_0045d598(o); break;
+    case 59: FUN_0045d670(o); break;
+    case 60: FUN_0045d7d8(o); break;
+    case 61: FUN_0045da28(o); break;
+    case 62: FUN_0045dc84(o); break;
+    case 63: FUN_0045ddf4(o); break;
+    case 64: FUN_0045e030(o); break;
+    case 65: FUN_0045e25c(o); break;
+    case 66: FUN_0045e4ec(o); break;
+    case 67: FUN_0045e714(o); break;
+    case 68: FUN_0045ea40(o); break;
+    case 69: FUN_0045eb1c(o); break;
+    case 70: FUN_0045ec4c(o); break;
+    case 71: FUN_0045ed88(o); break;
+    case 72: FUN_0045efc8(o); break;
+    case 73: FUN_0045f218(o); break;
+    case 74: FUN_0045f498(o); break;
+    case 75: FUN_0045f668(o); break;
+    case 76: FUN_0045f744(o); break;
+    case 77: FUN_0045f85c(o); break;
+    case 78: FUN_0046023c(o); break;
+    case 79: FUN_004603b4(o); break;
+    case 80: FUN_004607e8(o); break;
+    default: break;
+    }
+}

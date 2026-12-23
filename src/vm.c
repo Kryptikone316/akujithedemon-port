@@ -3,6 +3,8 @@
 #include <stdlib.h>
 
 uint8_t *vm_mem;
+static uint32_t heap_next = VM_HEAP + 0x40000;   /* below that: fixed arrays (see game.h) */
+static uint32_t tmp_next, tmp_lo, tmp_hi;
 
 static uint32_t rd32(const uint8_t *p) { return p[0] | p[1] << 8 | p[2] << 16 | (uint32_t)p[3] << 24; }
 static uint16_t rd16(const uint8_t *p) { return p[0] | p[1] << 8; }
@@ -22,12 +24,35 @@ int vm_load_exe(const char *path)
     int got = 0;
     for (int i = 0; i < ns; i++) {
         const uint8_t *s = e + so + i * 40;
-        if (memcmp(s, "DATA", 4)) continue;                 /* initialised data segment */
+        int code = !memcmp(s, "CODE", 4), data = !memcmp(s, "DATA", 4);
+        if (!code && !data) continue;                          /* code section: constants and text only, it is never run */
         uint32_t vsz = rd32(s + 8), va = base + rd32(s + 12), rsz = rd32(s + 16), ro = rd32(s + 20);
-        if (va != VM_BASE || ro + rsz > (uint32_t)n) { free(e); return -3; }
-        memcpy(vm_mem, e + ro, rsz < vsz ? rsz : vsz);
-        got = 1;
+        if (va < VM_BASE || va + vsz > VM_END || ro + rsz > (uint32_t)n) { free(e); return -3; }
+        memcpy(vm_mem + (va - VM_BASE), e + ro, rsz < vsz ? rsz : vsz);
+        got |= code ? 1 : 2;
     }
     free(e);
-    return got ? 0 : -3;
+    tmp_lo = tmp_next = VM_HEAP + 0x200000; tmp_hi = tmp_lo + 0x40000;
+    return got == 3 ? 0 : -3;
 }
+
+uint32_t vm_alloc(uint32_t size)
+{
+    uint32_t a = heap_next; heap_next += (size + 15) & ~15u;
+    if (heap_next > VM_HEAP + 0x200000) { fprintf(stderr, "vm heap exhausted\n"); exit(1); }
+    return a;
+}
+static uint32_t put_str(uint32_t a, const char *s)
+{
+    uint32_t n = (uint32_t)strlen(s);
+    Vi(a) = -1; Vi(a + 4) = (int32_t)n; memcpy(VMP(a + 8), s, n + 1);
+    return a + 8;
+}
+uint32_t vm_str_new(const char *s) { return put_str(vm_alloc((uint32_t)strlen(s) + 9), s); }
+uint32_t vm_tmp_str(const char *s)
+{
+    uint32_t need = ((uint32_t)strlen(s) + 9 + 15) & ~15u;
+    if (tmp_next + need > tmp_hi) tmp_next = tmp_lo;
+    uint32_t a = tmp_next; tmp_next += need; return put_str(a, s);
+}
+const char *vm_str(uint32_t a) { return a ? (const char *)VMP(a) : NULL; }

@@ -1,8 +1,7 @@
 /* Akuji port: input state block, updated like the original frame function does (0x46cc58) */
-#include "game.h"
+#include "vmcode.h"
 #include "platform.h"
 
-extern uint8_t INP[0x40];
 #define IN32(off) (*(int32_t *)(INP + (off)))
 static uint32_t held;
 

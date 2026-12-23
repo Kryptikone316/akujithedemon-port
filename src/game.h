@@ -1,5 +1,5 @@
-/* Akuji port: engine state shared between modules. Names follow the original program's data model:
- * object pool (0x121 slots x 65 ints), save block, stage table, event list, layer info. */
+/* Akuji port: engine state. Everything the original keeps in its data segment lives in the VM mirror (vm.h) at the original
+ * addresses, so that code translated from the original (gen/objs.c) and hand-written code see the same memory. */
 #ifndef GAME_H
 #define GAME_H
 #include <stdint.h>
@@ -10,52 +10,53 @@
 #include "gfx.h"
 
 #define NOBJ 0x121
-#define NSLOT 0x100                  /* the per-frame dispatcher walks slots 0..0xff */
-extern int32_t O[NOBJ][65];          /* object pool; O[i][k] is the k-th int of slot i */
+#define NSLOT 0x100                                  /* the per-frame dispatcher walks slots 0..0xff */
 #define POS_BIAS 0x10000
-
-/* save block: byte flags at [10+n], ints at the offsets the original uses */
-extern uint8_t SAVE[0x11e4];
+#define O      ((int32_t (*)[65])VMP(SL(0x46cb68)))  /* object pool, 0x121 slots of 65 ints */
+#define SAVE   (VMP(SL(0x46cff0)))                   /* save block (0x11e4 bytes): byte flags at [10+n] */
 #define SV32(off) (*(int32_t *)(SAVE + (off)))
 #define FLAG(n)   (SAVE[(n) + 10])
+#define LI     ((int32_t (*)[8])VMP(SL(0x46d144)))   /* layer info: x, y, vx, vy, tw, th, w, h (ints) */
+#define INP    (VMP(SL(0x46cc58)))                   /* input state block */
+#define STG    ((int32_t (*)[19])VMP(SL(0x46cfb4)))  /* stage table */
+#define G_mode   Vi(SL(0x46d06c))
+#define G_solid  Vi(SL(0x46cc44))
+#define G_deadtile Vi(SL(0x46cf5c))
+#define G_stage  Vi(SL(0x46d0e8))                    /* current stage number; the settings struct starts here */
+#define G_phase  Vi(SL(0x46cc14))
+#define G_sub    Vi(SL(0x46cef8))
+#define G_sel    Vi(SL(0x46cf88))
 
-/* stage table (19 ints per stage) */
-#define NSTAGE 100
-extern int32_t STG[NSTAGE][19];
-extern int nstage;
+/* events: 0x24-byte records at the array held by the variable at SL(0x46cce0) */
+typedef struct { int32_t kind; uint8_t spawned, live, pad[2]; int32_t obj; uint32_t spec; int32_t x, y; uint32_t param; int32_t flagA, flagB; } Ev;
+#define EVARR(i) ((Ev *)VMP(Vi(SL(0x46cce0)) + (i) * 0x24))
+extern int nev;
+#define EV_BASE 0x510004u
 
-/* events (one per line of evNNN.dat) */
-typedef struct { int kind, flagA, flagB, x, y; char spec[64]; char param[256]; uint8_t spawned, live; int obj; } Ev;
-extern Ev *EV; extern int nev;
+/* sprite store: DDDD sprites; struct at SPR_BASE + idx*0x80 (+0x14/0x15 stretch flags, +0x1c image, +0x20 frame offset,
+ * +0x2c x, +0x30 y, +0x34 z (0 = free), +0x38 alpha, +0x3d visible) */
+#define SPR_BASE 0x520000u
+#define SPRP(i)  (SPR_BASE + (uint32_t)(i) * 0x80)
 
-/* tile layers; LI = layer info ints (x, y, vx, vy, tw, th, w, h) */
+/* tile layers (native; the layer objects of the original are replaced by these) */
 typedef struct { int w, h, tw, th, sheetcols, sheetrows; uint16_t *t; int surf; } Layer;
 extern Layer LAY[3];
-extern int32_t LI[3][8];
-
 /* image list: one cell per sprite image id */
 typedef struct { int surf, x, y, w, h; } Cell;
 extern Cell *CELL; extern int ncell;
 extern Image *SURF[32];
-extern char SURFNAME[32][64];
-
-/* sprite store (DDDD sprites) */
-typedef struct { int z, img, x, y; uint8_t vis; } Spr;
-extern Spr SPR[256];
-
-/* misc globals mirrored from the original */
-extern int G_mode, G_solid, G_deadtile, G_stage, G_group;
-extern int G_input[16];              /* see input.c */
+extern int nstage;
 extern char G_dir[512];
 
-int  data_init(const char *gamedir);                /* open bmp.qda + exe tables */
-void stage_enter(int n);                            /* FUN_00465a1c + 462210 */
-void new_game(void);
-int  spawn(int kind, int type, int x, int y);       /* FUN_004610c4 */
+int  data_init(const char *gamedir);
+void stage_enter(int n);                            /* load stage n's data (FUN_00465a1c) */
+void world_init(void);
 void ev_spawn(void);                                /* FUN_00454790 */
 void frame_update(void);
 void frame_draw(void);
-uint8_t *tbl(uint32_t slot);                        /* resolve a table slot to a pointer in vm_mem */
-void player_update(int32_t *o);
-void sound_play(int id);
+void reset_world(int keep);                         /* FUN_004653c8 */
+void hud_draw(void); void hud_step(void);
+void font_text(int x, int y, int style, const char *s);
+void input_begin(uint32_t keys); void input_end(void);
+int32_t SLOT_ADDR(uint32_t slot);
 #endif
