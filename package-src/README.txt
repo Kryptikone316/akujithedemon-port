@@ -28,7 +28,7 @@ CONTROLS
   D-pad ........... move, choose
   A ............... jump; OK in the menus
   B ............... fire; OK in the menus
-  START ........... pause (the pause menu can return to the title)
+  START ........... pause: CONTINUE, SE VOLUME and MUSIC VOLUME (left/right change them), RESET (back to the title), EXIT
   SELECT + START .. hold to leave at once
 
 SAVING

@@ -10,8 +10,28 @@
 static stbtt_fontinfo FI; static unsigned char *FB; static float FS; static int ASC;
 #define PX 13
 
-typedef struct { unsigned char *bm; int w, h, xo, yo, adv; } Glyph;
-static Glyph GC[128]; static int font_retries;
+typedef struct { unsigned char *bm; int w, h, xo, yo, adv, cp; } Glyph;
+#define GT_N 4096
+static Glyph GT[GT_N]; static int font_retries;
+
+/* next code point of a UTF-8 string (advances *p); bad bytes come out as '?' */
+int utf8_next(const char **p)
+{
+    const unsigned char *s = (const unsigned char *)*p; int c = *s;
+    if (!c) return 0;
+    int n = c < 0x80 ? 0 : (c >> 5) == 6 ? 1 : (c >> 4) == 14 ? 2 : (c >> 3) == 30 ? 3 : -1;
+    if (n < 0) { *p += 1; return '?'; }
+    int cp = n == 0 ? c : n == 1 ? c & 31 : n == 2 ? c & 15 : c & 7;
+    for (int i = 1; i <= n; i++) { if ((s[i] & 0xc0) != 0x80) { *p += i; return '?'; } cp = cp << 6 | (s[i] & 63); }
+    *p += n + 1; return cp;
+}
+int utf8_put(char *out, int cp)
+{
+    if (cp < 0x80) { out[0] = (char)cp; return 1; }
+    if (cp < 0x800) { out[0] = (char)(0xc0 | cp >> 6); out[1] = (char)(0x80 | (cp & 63)); return 2; }
+    if (cp < 0x10000) { out[0] = (char)(0xe0 | cp >> 12); out[1] = (char)(0x80 | ((cp >> 6) & 63)); out[2] = (char)(0x80 | (cp & 63)); return 3; }
+    out[0] = (char)(0xf0 | cp >> 18); out[1] = (char)(0x80 | ((cp >> 12) & 63)); out[2] = (char)(0x80 | ((cp >> 6) & 63)); out[3] = (char)(0x80 | (cp & 63)); return 4;
+}
 
 int font_init(const char *path)
 {
@@ -30,10 +50,12 @@ int font_init(const char *path)
 /* This handheld's CPU now and then returns a wrong float result (see the SF3500 notes), and a glyph is rasterised once and kept for
  * good: one bad render would leave a letter missing for the whole run (seen: the R of "README"). So each glyph is rendered
  * until two renders agree, and an empty render of a letter that has ink is never accepted. */
-static void render_glyph(int c, Glyph *g)
+static void render_glyph(int cp, Glyph *g)
 {
     memset(g, 0, sizeof *g);
-    g->bm = stbtt_GetCodepointBitmap(&FI, FS, FS, c, &g->w, &g->h, &g->xo, &g->yo);
+    int gi = stbtt_FindGlyphIndex(&FI, cp);
+    if (!gi) return;
+    g->bm = stbtt_GetGlyphBitmap(&FI, FS, FS, gi, &g->w, &g->h, &g->xo, &g->yo);
 }
 static int same_glyph(const Glyph *a, const Glyph *b)
 {
@@ -42,34 +64,40 @@ static int same_glyph(const Glyph *a, const Glyph *b)
 }
 static void free_glyph(Glyph *g) { if (g->bm) stbtt_FreeBitmap(g->bm, NULL); g->bm = NULL; }
 
-static Glyph *glyph(int c)
+static Glyph *glyph(int cp)
 {
-    if (c < 32 || c > 126) c = '?';
-    Glyph *g = &GC[c];
-    if (!g->bm && !g->adv) {
-        int adv, lsb; stbtt_GetCodepointHMetrics(&FI, c, &adv, &lsb);
-        int ink = c != ' ';
-        Glyph a, b; render_glyph(c, &a);
+    if (cp < 32 || cp == 0x7f) cp = '?';
+    unsigned h = (unsigned)cp * 2654435761u >> 20 & (GT_N - 1);
+    for (int n = 0; n < GT_N; n++, h = (h + 1) & (GT_N - 1)) {
+        Glyph *g = &GT[h];
+        if (g->cp == cp) return g;
+        if (g->cp) continue;
+        int gi = stbtt_FindGlyphIndex(&FI, cp);
+        if (!gi && cp != '?') return glyph('?');                  /* no such letter in the font */
+        int adv, lsb; stbtt_GetGlyphHMetrics(&FI, gi, &adv, &lsb);
+        int ink = cp != ' ' && cp != 0xa0 && cp != 0x3000;
+        Glyph a, b; render_glyph(cp, &a);
         for (int tries = 0; tries < 8; tries++) {
-            render_glyph(c, &b);
+            render_glyph(cp, &b);
             if (same_glyph(&a, &b) && (!ink || (a.w > 0 && a.h > 0))) { free_glyph(&b); break; }
-            font_retries++; fprintf(stderr, "font: glyph '%c' rendered differently (try %d)\n", c, tries + 1);
+            font_retries++; fprintf(stderr, "font: glyph U+%04X rendered differently (try %d)\n", cp, tries + 1);
             free_glyph(&a); a = b;                     /* keep the newest render and compare it with the next */
         }
-        *g = a; g->adv = (int)(adv * FS + 0.5f); if (!g->adv) g->adv = 1;
+        *g = a; g->cp = cp; g->adv = (int)(adv * FS + 0.5f); if (!g->adv) g->adv = 1;
+        return g;
     }
-    return g;
+    return &GT[0];
 }
 
-void font_warm(void) { for (int c = 32; c < 127; c++) glyph(c); }   /* render the whole alphabet up front, so any retry shows in the log */
+void font_warm(void) { for (int c = 32; c < 127; c++) glyph(c); }   /* render the plain alphabet up front, so any retry shows in the log */
 
-int ttf_width(const char *s) { int w = 0; if (!FB) return 0; for (; *s; s++) w += glyph((unsigned char)*s)->adv; return w; }
+int ttf_width(const char *s) { int w = 0; if (!FB) return 0; for (int c; (c = utf8_next(&s)); ) w += glyph(c)->adv; return w; }
 
 static void draw_run(int x, int y, const char *s, uint16_t col)
 {
     int cr = (col >> 11) << 3, cg = ((col >> 5) & 63) << 2, cb = (col & 31) << 3;
-    for (; *s; s++) {
-        Glyph *g = glyph((unsigned char)*s);
+    for (int c; (c = utf8_next(&s)); ) {
+        Glyph *g = glyph(c);
         for (int j = 0; j < g->h; j++) {
             int yy = y + ASC + g->yo + j; if (yy < 0 || yy >= 240) continue;
             for (int i = 0; i < g->w; i++) {

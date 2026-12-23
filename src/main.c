@@ -18,6 +18,20 @@ int main(int argc, char **argv)
     if (data_init(root)) return 1;
     game_init(root); settings_load();
     font_init(getenv("AKUJI_FONT") ? getenv("AKUJI_FONT") : "/usr/share/fonts/liberation-fonts/LiberationSans-Regular.ttf");
+    if (getenv("AKUJI_MSGDUMP")) {
+        extern void msg_dump(const char *raw);
+        for (int no = 0; no < 100; no++) {
+            char p[600], rel[64]; long n = 0; snprintf(rel, sizeof rel, "data/tk%03d.dat", no);
+            char *buf = NULL; const char *o = ovl_tk(no, &n);
+            if (o) { buf = malloc(n + 1); memcpy(buf, o, n); buf[n] = 0; }
+            else { snprintf(p, sizeof p, "%s/%s", root, rel); FILE *f = ci_fopen(p, "rb"); if (!f) continue;
+                fseek(f, 0, SEEK_END); n = ftell(f); fseek(f, 0, SEEK_SET); buf = malloc(n + 1); n = fread(buf, 1, n, f); buf[n] = 0; fclose(f); }
+            printf("tk%03d\n", no);
+            for (char *ln = strtok(buf, "\n"); ln; ln = strtok(NULL, "\n")) { printf(" line:\n"); msg_dump(ln); }
+            free(buf);
+        }
+        return 0;
+    }
     if (getenv("AKUJI_GAME")) {                      /* skip the title: straight into a new game */
         new_game();
         if (getenv("AKUJI_CAMY")) SV32(0x11b0) = atoi(getenv("AKUJI_CAMY"));
@@ -26,10 +40,12 @@ int main(int argc, char **argv)
         enter_stage();
     } else G_mode = 10;
     if (getenv("AKUJI_END")) { if (!getenv("AKUJI_GAME")) { new_game(); enter_stage(); } reset_world(0); ending_begin(); }
+    if (getenv("AKUJI_MSG")) { extern void msg_test_start(const char *); msg_test_start(getenv("AKUJI_MSG")); }
     int n = atoi(argv[2]);
     for (int i = 0; i < n && G_mode != 999; i++) {
         if (getenv("AKUJI_KILL") && i == atoi(getenv("AKUJI_KILL"))) { O[0][8] = 10; O[0][0x12] = 0; }
         game_frame(plat_keys()); music_frame();
+        if (getenv("AKUJI_TRACE")) fprintf(stderr, "t %d x=%d y=%d vx=%d vy=%d st=%d\n", i, O[0][0x1e], O[0][0x1f], O[0][0x20], O[0][0x21], O[0][8]);
         if (getenv("AKUJI_SHOTLIST")) {      /* AKUJI_SHOTLIST=100,2000 AKUJI_SHOTDIR=dir */
             for (const char *l = getenv("AKUJI_SHOTLIST"); l && *l; ) {
                 char *e; long f = strtol(l, &e, 10);

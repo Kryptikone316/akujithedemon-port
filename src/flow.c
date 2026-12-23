@@ -234,25 +234,34 @@ static void start_or_continue(void)
 /* ---- pause (FUN_00461ee4) ---- */
 static void pause_menu(void)
 {
+    uint8_t *cfg = VMP(SL(0x46d0e8)); int32_t *vol = (int32_t *)(cfg + 0x24);
     fill_black();
-    text(0, 0x50, 2, S(0x4620d4), 1);
-    text(0, 0x60, 2, S(0x4620e8), 1);
-    text(0, 0x70, 2, S(0x4620f8), 1);
-    text(0, (G_sel * 2 + 10) * 8, 1, S(0x462108), 1);
-    text(0, 0x90, 1, S(0x46211c), 1);
-    text(0, 0xa0, 1, S(0x462138), 1);
+    /* CONTINUE / SE VOLUME / MUSIC VOLUME / RESET / EXIT: the two volume rows are the port's (left and right change them); the original's
+     * "CTRL+R ... RESET" and "ESC ... EXIT" key hints are for the PC keyboard and are left out */
+    char row[5][40];
+    snprintf(row[0], sizeof row[0], "%s", S(0x4620d4) ? S(0x4620d4) : "CONTINUE");
+    snprintf(row[1], sizeof row[1], "SE VOLUME %3d%%", *vol * 10);
+    snprintf(row[2], sizeof row[2], "MUSIC VOLUME %3d%%", music_level * 10);
+    snprintf(row[3], sizeof row[3], "%s", S(0x4620e8) ? S(0x4620e8) : "RESET");
+    snprintf(row[4], sizeof row[4], "%s", S(0x4620f8) ? S(0x4620f8) : "EXIT");
+    for (int i = 0; i < 5; i++) text(0, 0x38 + i * 0x14, 2, row[i], 1);
+    {   char cur[48]; int w = (int)strlen(row[G_sel]) + 4; if (w > 44) w = 44;
+        cur[0] = '<'; memset(cur + 1, ' ', (size_t)w - 2); cur[w - 1] = '>'; cur[w] = 0;
+        text(0, 0x38 + G_sel * 0x14, 1, cur, 1); }
     if (G_phase == 0) { G_phase = 1; G_sel = 0; }
     if (input_pressed_ok()) {
         INP[0x20] = 1;
         if (G_sel == 0) G_mode = Vi(SL(0x46cbbc));
-        else if (G_sel == 1) G_mode = 10;
-        else if (G_sel == 2) G_mode = 999;
+        else if (G_sel == 3) G_mode = 10;
+        else if (G_sel == 4) G_mode = 999;
     }
     if (INP[0x1e] == 1 && INP[0x22] == 0) { INP[0x22] = 1; G_sel = Vi(SL(0x46d2c0)); G_mode = Vi(SL(0x46cbbc)); }
     else if (INP[0x10] == 0) {
         if (IN32(4)) sound_play(0);
+        if (IN32(0) && G_sel == 1 && *vol + IN32(0) >= 0 && *vol + IN32(0) <= 10) { sound_play(1); *vol += IN32(0); audio_set_volume(*vol * 10); settings_save(); }
+        if (IN32(0) && G_sel == 2 && music_level + IN32(0) >= 0 && music_level + IN32(0) <= 10) { sound_play(1); music_level += IN32(0); music_set_volume(music_level * 10); settings_save(); }
         G_sel += IN32(4);
-        if (G_sel < 0) G_sel = 2; if (G_sel > 2) G_sel = 0;
+        if (G_sel < 0) G_sel = 4; if (G_sel > 4) G_sel = 0;
     }
 }
 

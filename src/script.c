@@ -29,6 +29,120 @@ static void cps(const char *s, int st, int len, char *out)
 static int cpn(const char *s, int st, int len) { char b[64]; cps(s, st, len, b); return atoi(b); }
 static int cpc(const char *s, int st) { char b[4]; cps(s, st, 1, b); return b[0]; }
 
+
+/* ---- message text: "units" ----
+ * A tk line is text with the escapes \n (new line), \k (wait for a key, next page), \e (end, wait) and \w (yes/no question). The original
+ * typed it two bytes at a time. Here a unit is two letters (so English types at the original speed) or one escape. The text is re-flowed
+ * when the message starts: lines are trimmed and wrapped to the box width, and a page holds three lines (a \k is added when more follow),
+ * so a translation only has to say what it says, and no line can run out of the box. */
+typedef struct { char s[12]; int kind; } MUnit;     /* kind 0 letters, 1 new line, 2 \k, 3 \e, 4 \w */
+static MUnit *MU; static int n_mu, cap_mu;
+#define MSG_MAXW 192
+static void mu_add(int kind, const char *s)
+{
+    if (n_mu == cap_mu) { cap_mu = cap_mu ? cap_mu * 2 : 256; MU = realloc(MU, (size_t)cap_mu * sizeof *MU); }
+    MU[n_mu].kind = kind; snprintf(MU[n_mu].s, sizeof MU[n_mu].s, "%s", s ? s : ""); n_mu++;
+}
+typedef struct { int kind, cp; } Tok;               /* kind 0 letter, 1 \n, 2 \k, 3 \e, 4 \w */
+static int is_cjk(int cp) { return cp >= 0x2e80 && cp < 0xa000 || cp >= 0xff00 && cp < 0xfff0 || cp >= 0x3000 && cp < 0x3100; }
+/* wrap one authored line of letters into out lines (UTF-8 strings); returns the new line count */
+static int wrap_line(const int *cp, int n, char out[][256], int nout, int maxout)
+{
+    int a = 0; while (a < n && cp[a] == ' ') a++;
+    while (n > a && cp[n - 1] == ' ') n--;
+    if (a >= n) { if (nout < maxout) out[nout++][0] = 0; return nout; }
+    int start = a;
+    while (start < n && nout < maxout) {
+        char line[256]; int len = 0, w = 0, lastbrk = -1, i = start, lbw = 0, lblen = 0;
+        for (; i < n; i++) {
+            char u[8]; int l = utf8_put(u, cp[i]); u[l] = 0;
+            int gw = ttf_width(u);
+            if (cp[i] == ' ') { lastbrk = i; lbw = w; lblen = len; }
+            if (w + gw > MSG_MAXW && i > start) {
+                if (lastbrk > start) { i = lastbrk; len = lblen; w = lbw; }                 /* break at the last space */
+                else if (is_cjk(cp[i]) || len > 0) { /* break between letters */ }
+                break;
+            }
+            if (len + l < (int)sizeof line - 1) { memcpy(line + len, u, (size_t)l); len += l; }
+            w += gw;
+            if (is_cjk(cp[i]) && i + 1 < n) { lastbrk = i + 1; lbw = w; lblen = len; }
+        }
+        line[len] = 0;
+        int e = i; while (e < n && cp[e] == ' ') e++;
+        snprintf(out[nout++], 256, "%s", line);
+        start = e;
+        if (i >= n) break;
+    }
+    return nout;
+}
+static void msg_build(const char *raw)
+{
+    n_mu = 0;
+    Tok *t = malloc(sizeof(Tok) * (strlen(raw) + 2)); int nt = 0;
+    for (const char *p = raw; *p; ) {
+        if (p[0] == '\\' && (p[1] == 'n' || p[1] == 'k' || p[1] == 'e' || p[1] == 'w')) {
+            t[nt].kind = p[1] == 'n' ? 1 : p[1] == 'k' ? 2 : p[1] == 'e' ? 3 : 4; t[nt++].cp = 0; p += 2;
+        } else if (p[0] == '\r' || p[0] == '\n') p++;
+        else { t[nt].kind = 0; t[nt++].cp = utf8_next(&p); }
+    }
+    int i = 0;
+    while (i < nt) {
+        static char lines[64][256]; static int cps_[2048]; int nl = 0, brk = 3;
+        int nc = 0; int more = 1, over = 0, nauth = 0;
+        int j = i;                                               /* look ahead: does an authored line of this paragraph run past the box? */
+        { char u[8]; int w = 0;
+          for (; j < nt && t[j].kind <= 1; j++) {
+              if (t[j].kind == 1) { if (w > MSG_MAXW) over = 1; w = 0; nauth++; continue; }
+              int l = utf8_put(u, t[j].cp); u[l] = 0; w += ttf_width(u);
+          }
+          if (w > MSG_MAXW) over = 1; }
+        while (i < nt && more) {                                 /* one paragraph: up to \k, \e or \w */
+            if (t[i].kind == 0) { if (nc < 2047) cps_[nc++] = t[i].cp; i++; }
+            else if (t[i].kind == 1) {
+                if (over) { while (nc && cps_[nc - 1] == ' ') nc--; if (nc < 2047) cps_[nc++] = ' '; i++; while (i < nt && t[i].kind == 0 && t[i].cp == ' ') i++; }      /* join the authored lines */
+                else { nl = wrap_line(cps_, nc, lines, nl, 64); nc = 0; i++; }
+            }
+            else { brk = t[i].kind; i++; more = 0; }
+        }
+        if (nc || nl == 0) nl = wrap_line(cps_, nc, lines, nl, 64);
+        if (more) brk = 3;                                       /* text ran out without an escape: end */
+        while (nl > 1 && !lines[nl - 1][0]) nl--;
+        for (int l = 0; l < nl; l++) {
+            if (l && l % 3 == 0) mu_add(2, "\\k");
+            else if (l) mu_add(1, "\\n");
+            const char *p = lines[l]; int c;
+            while ((c = utf8_next(&p))) {
+                char u[12]; int k = utf8_put(u, c);
+                int c2 = *p ? utf8_next(&p) : 0; if (c2) k += utf8_put(u + k, c2);
+                u[k] = 0; mu_add(0, u);
+            }
+        }
+        mu_add(brk, brk == 2 ? "\\k" : brk == 3 ? "\\e" : "\\w");
+    }
+    free(t);
+}
+
+/* test hook: print how a message is laid out (used by AKUJI_MSGDUMP in the harness) */
+void msg_dump(const char *raw)
+{
+    msg_build(raw); char ln[512] = ""; int lines = 0, w = 0;
+    for (int i = 0; i < n_mu; i++) {
+        if (MU[i].kind == 0) strcat(ln, MU[i].s);
+        else {
+            printf("  | %s\n", ln); lines++; if (ttf_width(ln) > w) w = ttf_width(ln); ln[0] = 0;
+            if (MU[i].kind != 1) printf("  [%s]\n", MU[i].kind == 2 ? "page" : MU[i].kind == 3 ? "end" : "yes/no");
+        }
+        if (MU[i].kind == 0 && 0) w = 0;
+    }
+    if (ln[0]) printf("  | %s\n", ln);
+}
+
+void msg_test_start(const char *raw)                      /* harness: show a message as a sign would */
+{
+    msg_build(raw); G_mode = 0x8c; G_phase = 0; V_TEXTST = 1; V_TEXTSTART = 1; V_TEXTPOS = 1;
+    Vi(SL(0x46cb60)) = vm_str_new(raw);
+}
+
 extern int input_pressed_ok(void);
 extern void music_play_id(int id, int loop);
 extern int music_busy(void);
@@ -125,6 +239,7 @@ void script_step(void)                                    /* FUN_00455210 (mode 
             V_TEXTST = 1; V_TEXTSTART = 1; V_TEXTPOS = 1;
             int idx = cpn(c, 9, 4); int32_t arr = Vi(SL(0x46d1c8));
             Vi(SL(0x46cb60)) = (arr && idx >= 0 && idx < Vi(arr - 4)) ? Vi(arr + idx * 4) : 0;
+            { const char *raw = vm_str(Vi(SL(0x46cb60))); msg_build(raw ? raw : "\\e"); }
         }
         break;
     case 4: FLAG(cpn(c, 9, 4)) = 1; script_next(); break;
@@ -222,15 +337,14 @@ static void blink(int by, int sel_x, int sy, int sh, int sx_off)   /* small anim
 void msgbox_step_draw(void)                               /* FUN_00456038 */
 {
     int st = V_TEXTST; if (!st) return;
-    const char *tx = vm_str(Vi(SL(0x46cb60))); if (!tx) tx = "";
-    char lines[3][96] = {"", "", ""}; int nl = 0;
+    char lines[3][256] = {"", "", ""}; int nl = 0;
     for (int i = V_TEXTSTART; i <= V_TEXTPOS; i++) {
-        char pr[8]; cps(tx, i * 2 - 1, 2, pr);
-        if (!strcmp(pr, "\\w")) { V_TEXTST = 4; break; }
-        if (!strcmp(pr, "\\e")) { V_TEXTST = 3; break; }
-        if (!strcmp(pr, "\\k")) { V_TEXTST = 2; break; }
-        if (!strcmp(pr, "\\n")) { nl++; if (nl > 2) nl = 2; }
-        else if (strlen(lines[nl]) + 2 < sizeof lines[nl]) strcat(lines[nl], pr);
+        int k = i - 1 < n_mu ? MU[i - 1].kind : 3;
+        if (k == 4) { V_TEXTST = 4; break; }
+        if (k == 3) { V_TEXTST = 3; break; }
+        if (k == 2) { V_TEXTST = 2; break; }
+        if (k == 1) { nl++; if (nl > 2) nl = 2; }
+        else if (strlen(lines[nl]) + strlen(MU[i - 1].s) < sizeof lines[nl]) strcat(lines[nl], MU[i - 1].s);
     }
     int by = msg_box_y();
     box(0x30, by + 0x10, 8, 0x1b);
@@ -241,8 +355,8 @@ void msgbox_step_draw(void)                               /* FUN_00456038 */
         V_TYPECNT++;
         if (V_TYPECNT > 2 || IN32(4) != 0 || INP[0x1c] == 1 || INP[0x1d] == 1) {
             V_TYPECNT = 0;
-            char pr[8]; cps(tx, V_TEXTPOS * 2 - 1, 2, pr);
-            if (strcmp(pr, "\x81@")) sound_play(0);
+            const char *pr = V_TEXTPOS - 1 < n_mu ? MU[V_TEXTPOS - 1].s : "";
+            if (strcmp(pr, " ") && strcmp(pr, "  ") && *pr) sound_play(0);
             V_TEXTPOS++;
         }
         break;

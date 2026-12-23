@@ -37,7 +37,9 @@ void plat_wait_frame(void)
     next.tv_nsec += 16666667L;
     if (next.tv_nsec >= 1000000000L) { next.tv_nsec -= 1000000000L; next.tv_sec++; }
     struct timespec now; clock_gettime(CLOCK_MONOTONIC, &now);
-    if (now.tv_sec > next.tv_sec || (now.tv_sec == next.tv_sec && now.tv_nsec > next.tv_nsec)) { next = now; return; }   /* late: do not catch up */
+    long long behind = (long long)(now.tv_sec - next.tv_sec) * 1000000000LL + (now.tv_nsec - next.tv_nsec);
+    if (behind > 2 * 16666667LL) { next = now; return; }            /* more than two frames late: drop the backlog */
+    if (behind > 0) return;                                        /* a little late: run the next frame at once, so the average stays 60 Hz */
     clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &next, NULL);
 }
 int  plat_quit_requested(void) { return quit; }

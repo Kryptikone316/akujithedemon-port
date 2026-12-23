@@ -4,6 +4,7 @@
 #include "font.h"
 #include "overlay.h"
 #include <unistd.h>
+#include <time.h>
 void settings_load(void); void game_frame(uint32_t keys); void game_init(const char *dir); void music_frame(void); int music_init(const char *sf2);
 
 static void show_error(const char *fontp, const char *dir, const char *miss)
@@ -43,10 +44,22 @@ int main(int argc, char **argv)
     if (font_init(fontp)) fprintf(stderr, "akuji: no font at %s (text will not show)\n", fontp);
     { char sf[640]; snprintf(sf, sizeof sf, "%s/soundfont.sf2", exedir); if (music_init(sf)) fprintf(stderr, "akuji: no soundfont at %s (no music)\n", sf); }
     G_mode = 10;
+    /* timing log, one line per 10 s: how long the game + drawing take per frame, and how often a frame ran over 16.7 / 25 ms */
+    struct timespec ta, tb, t0; clock_gettime(CLOCK_MONOTONIC, &t0);
+    int nf = 0, late = 0, vlate = 0; double sum = 0, mx = 0;
     while (G_mode != 999 && !plat_quit_requested()) {
+        clock_gettime(CLOCK_MONOTONIC, &ta);
         game_frame(plat_keys());
         plat_present(gfx_fb);
         music_frame();
+        clock_gettime(CLOCK_MONOTONIC, &tb);
+        double ms = (tb.tv_sec - ta.tv_sec) * 1000.0 + (tb.tv_nsec - ta.tv_nsec) / 1e6;
+        sum += ms; if (ms > mx) mx = ms; if (ms > 16.7) late++; if (ms > 25) vlate++; nf++;
+        double el = (tb.tv_sec - t0.tv_sec) + (tb.tv_nsec - t0.tv_nsec) / 1e9;
+        if (el >= 10.0) {
+            fprintf(stderr, "perf: %.1f frames/s, work avg %.1f max %.1f ms, over 16.7 ms: %d, over 25 ms: %d (mode %x)\n", nf / el, sum / nf, mx, late, vlate, G_mode);
+            nf = late = vlate = 0; sum = mx = 0; t0 = tb;
+        }
         plat_wait_frame();
     }
     audio_shutdown();
