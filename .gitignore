@@ -1,0 +1,4 @@
+wine/
+re/
+*.o
+build*/
