@@ -52,7 +52,6 @@ int32_t FUN_00451354(int32_t a, int32_t b, int32_t mx, int32_t my)
     return (p[0] - q[0] < (q[2] - q[0]) - mx) && (q[0] - p[0] < (p[2] - p[0]) - mx) &&
            (p[1] - q[1] < (q[3] - q[1]) - my) && (q[1] - p[1] < (p[3] - p[1]) - my);
 }
-int32_t FUN_00454ef4(int32_t ev, int32_t mode) { (void)ev; (void)mode; return 0; }          /* text box: event module */
 int32_t FUN_00466e4c(void) { return (INP[0x1c] == 1 && INP[0x20] == 0) || (INP[0x1d] == 1 && INP[0x21] == 0); }
 
 /* ---- event strings (Delphi Copy / StrToInt on VM strings) ---- */
@@ -189,7 +188,8 @@ int32_t FUN_0044dc48(int32_t o, int32_t a, int32_t dir)
     if (Vi(o + 4) == 0 && Vb(o + 0xc) == 0) Vi(o + 8) = 0x78;
     return 0;
 }
-static void fade_draw(void)
+void msgbox_step_draw(void); void item_step_draw(void);
+void fade_draw_now(void)
 {
     int32_t o = Vi(SL(0x46cb6c));
     if (!Vb(o + 0xd) || Vi(o + 4) != 0) return;
@@ -209,8 +209,9 @@ void frame_draw(void)
     for (int z = 1; z <= 7; z++) draw_sprites(z);
     for (int l = 2; l >= 0; l--) if (st[2 + l] != -1 && st[0xb + l] == 1) draw_layer(l);
     if (G_mode == 0x3c || G_mode == 100 || G_mode == 0x8c) hud_draw();
+    if (Vi(SL(0x46cf28)) != 0) msgbox_step_draw();
+    if (Vi(SL(0x46cd00)) != 0) item_step_draw();
     draw_sprites(8);
-    fade_draw();
 }
 
 /* ---- helpers the generated code expects (hand-written) ---- */

@@ -33,6 +33,4 @@ void plat_shutdown(void) {}
 void audio_init(const char *d) { (void)d; }
 void audio_shutdown(void) {}
 void sound_play(int id) { (void)id; }
-void music_play(int id, int loop) { (void)id; (void)loop; }
-void music_stop(void) {}
 void audio_set_volume(int v) { (void)v; }

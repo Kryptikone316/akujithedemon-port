@@ -1,0 +1,262 @@
+/* Akuji port: game flow = the mode machine of the original's timer callback (FUN_00464d2c).
+ * modes: 10 title init, 0x14 title/options, 0x28 start/continue, 0x1e enter stage, 0x3c play, 0x82 pause, 0x8c event script,
+ *        100 game over, 0x96 ending, 999 quit.  Menu code is written by hand from the decompile (it is drawing + a few variables). */
+#include "vmcode.h"
+#include "platform.h"
+#include "font.h"
+
+void fade_start(int dir); int fade_active(void);
+void script_step(void); void msgbox_step_draw(void); void item_step_draw(void);
+void music_play_name(const char *name, int loop); int music_busy(void);
+void enter_stage(void); void new_game(void); void anim_setup(int);
+int input_pressed_ok(void);
+
+#define FADE Vi(SL(0x46cb6c))
+#define S(va) vm_str(va)
+
+static void text(int x, int y, int style, const char *s, int center)           /* FUN_004511ec */
+{
+    if (!s) return;
+    if (center) x = (320 - (int)strlen(s) * 8) / 2;
+    font_text(x, y, style, s);
+}
+static void fill_black(void) { gfx_clear(0); }
+static void surf(int k, int x, int y, int key)                                  /* whole 320x240 stage-set picture */
+{
+    if (k >= 0 && k < 32 && SURF[k]) gfx_blit(SURF[k], 0, 0, SURF[k]->w < 320 ? SURF[k]->w : 320, SURF[k]->h < 240 ? SURF[k]->h : 240, x, y, key);
+}
+
+/* ---- music: names from the original's table at SL(0x46d154) ---- */
+void play_music_idx(int idx, int loop)
+{
+    uint32_t tab = SL(0x46d154);
+    const char *n = S(Vu(tab + idx * 4));
+    if (n) music_play_name(n, loop);
+}
+void music_play_id(int id, int loop) { play_music_idx(id, loop); }
+int32_t FUN_00450f14(int32_t obj, int32_t name, int32_t loop) { (void)obj; const char *n = S(name); if (n) music_play_name(n, loop); return 0; }
+int32_t FUN_00450f74(int32_t obj, int32_t name, int32_t loop) { return FUN_00450f14(obj, name, loop); }
+int32_t FUN_00450fd0(void) { return music_busy(); }
+
+/* ---- shared ---- */
+static int cur_mode_prev;
+
+static void mode10(void)                                                         /* FUN_0046214c: back to the title */
+{
+    reset_world(0);
+    G_stage = 0; stage_enter(0);
+    anim_setup(0);
+    play_music_idx(0, 0);
+    G_phase = 0; G_sub = 0; G_mode = 0x14;
+    G_sel = 0;
+}
+
+static void title_draw_menu(void)
+{
+    surf(1, 0, 0, 1);
+    text(0xee, 0x88, 2, S(0x462d74), 0); text(0xee, 0x98, 2, S(0x462d88), 0); text(0xee, 0xa8, 2, S(0x462d9c), 0); text(0xee, 0xb8, 2, S(0x462db0), 0);
+    text(0, 0xd8, 0, S(0x462dc4), 1);
+    text(0xe6, (G_sel * 2 + 0x11) * 8, 1, S(0x462de4), 0);
+}
+
+/* options (sub-mode 1 of the title). The original lists 10 items; FULL SCREEN, WAIT and SOFTWARE VSYNC do nothing on the handheld and
+ * the key assignment is the console's button layout, so those are left out here: 0 GAME LEVEL, 1 SE VOLUME, 2 GALLERY, 3 EXIT */
+static const char *LEVELS[3] = {"EASY", "NORMAL", "HARD"};
+static void options(void)
+{
+    uint8_t *cfg = VMP(SL(0x46d0e8));
+    int32_t *level = (int32_t *)(cfg + 4), *vol = (int32_t *)(cfg + 0x24), *gal = (int32_t *)(cfg + 0x28);
+    surf(2, 0, 0, 1);
+    text(0, 0x20, 2, S(0x462df8), 1);
+    text(0x28, 0x38, 2, S(0x462e0c), 0);
+    text(0x28, 0x48, 2, S(0x462eb0), 0);
+    text(0x28, 0x58, 1, S(0x462ec4), 0);
+    text(0x28, 0x68, 2, S(0x462ed4), 0);
+    {   uint32_t nm = Vu(SL(0x46d1a0) + *level * 4); int st = Vi(SL(0x46d348) + *level * 4);
+        text(0xe8, 0x38, st, S(nm) ? S(nm) : LEVELS[*level], 0); }
+    char b[16]; snprintf(b, sizeof b, "%3d%%", *vol * 10);
+    text(0xe8, 0x48, 0, b, 0);
+    uint32_t gn = Vu(SL(0x46d010) + *gal * 4);
+    text(0xe8, 0x58, 2, S(gn), 0);
+    if (cfg[*gal + 0x2c] == 1) text(0x108, 0x58, 0, S(0x462f04), 0); else text(0x108, 0x58, 2, S(0x462f10), 0);
+    text(0xe0, (G_sel * 2 + 7) * 8, 1, S(0x462f1c), 0);
+    int dx = IN32(0), dy = IN32(4);
+    if (INP[0x10] == 0) {
+        if (dy) sound_play(0);
+        switch (G_sel) {
+        case 0: if (dx && *level + dx >= 0 && *level + dx <= 2) { sound_play(1); *level += dx; } break;
+        case 1: if (dx && *vol + dx >= 0 && *vol + dx <= 10) { sound_play(1); *vol += dx; audio_set_volume(*vol * 10); } break;
+        case 2: if (dx && *gal + dx >= 0 && *gal + dx <= 6) { sound_play(0); *gal += dx; } break;
+        }
+        G_sel += dy; if (G_sel < 0) G_sel = 3; if (G_sel > 3) G_sel = 0;
+    }
+    if (input_pressed_ok()) {
+        if (G_sel == 2) {
+            if (cfg[*gal + 0x2c] == 1) {
+                char nm[32]; snprintf(nm, sizeof nm, "omake%.02d.bmp", *gal + 1);
+                pic_load(nm); sound_play(1); G_sub = 2;
+            } else sound_play(2);
+        }
+        if (G_sel == 3) { sound_play(1); G_sub = 0; G_sel = 2; }
+    }
+}
+
+static void title(void)                                                          /* FUN_00462330 */
+{
+    if (G_sub == 0) {
+        title_draw_menu();
+        if (INP[0x10] == 0) {
+            int dy = IN32(4);
+            G_sel += dy;
+            if (dy) sound_play(0);
+            if (G_sel < 0) G_sel = 3; if (G_sel > 3) G_sel = 0;
+        }
+        if (input_pressed_ok()) {
+            if (G_sel < 2) {
+                sound_play(1);
+                int s = G_sel;
+                reset_world(0);
+                G_mode = 0x28; G_phase = 0; G_sub = s; G_sel = 0;
+                Vi(SL(0x46d298)) = 0; Vi(SL(0x46d174)) = 0;
+            } else if (G_sel == 2) { sound_play(1); G_sel = 0; G_sub = 1; }
+            else if (G_sel == 3) G_mode = 999;
+        }
+    } else if (G_sub == 1) options();
+    else if (G_sub == 2) {
+        pic_draw(0, 0, 0x11);
+        if (input_pressed_ok()) { pic_free(); G_sub = 1; G_sel = 8 - 6; }
+    }
+}
+
+/* ---- intro slide show (FUN_00463154): returns 1 while running ---- */
+static int intro(void)
+{
+    #define IDX Vi(SL(0x46d298))
+    #define TMR Vi(SL(0x46d174))
+    uint16_t fillc = rgb565(0xff, 0xdf, 0xa3), outl = rgb565(0x7e, 0x5b, 0x35);
+    uint32_t dur = SL(0x46d094), pic = SL(0x46ce68), txt = SL(0x46ce88), strs = SL(0x46cce4);
+    int ret = 1;
+    if (TMR == 999) {
+        if (!fade_active()) { pic_free(); fade_start(0); music_stop(); return 0; }
+    } else {
+        if (IDX != 10) TMR--;
+        int next = 0;
+        if (TMR < 1) next = 1;
+        else if (IDX == 10 && !music_busy()) next = 1;
+        if (next) {
+            IDX++; TMR = Vi(dur + IDX * 4 - 4) * 0x3c;
+            if (IDX == 1) play_music_idx(5, 1);
+            if (IDX == 8) music_stop();
+            if (IDX == 9) play_music_idx(8, 0);
+            if (IDX > 10) {
+                IDX = 10; TMR = 999; fade_start(1);
+                goto draw;
+            }
+            pic_free();
+            int pn = Vi(pic + IDX * 4 - 4);
+            if (pn != -1) { char nm[32]; snprintf(nm, sizeof nm, "op%.3d.bmp", pn); pic_load(nm); }
+        }
+        if (input_pressed_ok()) { TMR = 999; fade_start(1); }
+    }
+draw:
+    if (Vi(pic + IDX * 4 - 4) != -1) pic_draw_rect(0x28, 8, 0, 0, 0xf0, 0xb4);
+    {
+        int ti = Vi(txt + IDX * 4 - 4);
+        const char *a = S(Vu(strs + ti * 4)), *b = S(Vu(strs + ti * 4 + 4));
+        if (a) ttf_text(0x38, 200, a, fillc, outl);
+        if (b) ttf_text(0x38, 0xd8, b, fillc, outl);
+    }
+    return ret;
+}
+
+/* ---- start / continue (FUN_00462f40, mode 0x28) ---- */
+static void start_or_continue(void)
+{
+    if (G_sub == 0 && intro()) return;
+    G_phase = 0; G_mode = 0x1e;
+    new_game();
+    G_mode = 0x1e;
+    if (G_sub == 0) play_music_idx(1, 1);
+    if (G_sub == 1) {
+        char p[640]; snprintf(p, sizeof p, "%s/data/save.dat", G_dir);
+        FILE *f = fopen(p, "rb");
+        if (f) { size_t n = fread(SAVE, 1, 0x11e4, f); (void)n; fclose(f); G_stage = SV32(0x11a0); }
+        play_music_idx(SV32(0x11d4), 1);
+    }
+    SAVE[10] = 1; SAVE[0x14] = 0; SAVE[0xf] = 0; SAVE[0x10] = 0;
+    if (SV32(0x11e0) == 0) SAVE[0x14] = 1;
+    if (SV32(0x11e0) == 1) SAVE[0xf] = 1;
+    if (SV32(0x11e0) == 2) SAVE[0x10] = 1;
+}
+
+/* ---- pause (FUN_00461ee4) ---- */
+static void pause_menu(void)
+{
+    fill_black();
+    text(0, 0x50, 2, S(0x4620d4), 1);
+    text(0, 0x60, 2, S(0x4620e8), 1);
+    text(0, 0x70, 2, S(0x4620f8), 1);
+    text(0, (G_sel * 2 + 10) * 8, 1, S(0x462108), 1);
+    text(0, 0x90, 1, S(0x46211c), 1);
+    text(0, 0xa0, 1, S(0x462138), 1);
+    if (G_phase == 0) { G_phase = 1; G_sel = 0; }
+    if (input_pressed_ok()) {
+        INP[0x20] = 1;
+        if (G_sel == 0) G_mode = Vi(SL(0x46cbbc));
+        else if (G_sel == 1) G_mode = 10;
+        else if (G_sel == 2) G_mode = 999;
+    }
+    if (INP[0x1e] == 1 && INP[0x22] == 0) { INP[0x22] = 1; G_sel = Vi(SL(0x46d2c0)); G_mode = Vi(SL(0x46cbbc)); }
+    else if (INP[0x10] == 0) {
+        if (IN32(4)) sound_play(0);
+        G_sel += IN32(4);
+        if (G_sel < 0) G_sel = 2; if (G_sel > 2) G_sel = 0;
+    }
+}
+
+/* ---- game over (FUN_00461a44) ---- */
+static void game_over(void)
+{
+    if (G_phase == 0) { G_phase = 1; fade_start(1); }
+    else if (G_phase == 1 && !fade_active()) {
+        reset_world(0); G_stage = 0; stage_enter(0);
+        G_phase = 2; G_sub = 0; G_mode = 100;
+        play_music_idx(2, 0);
+        fade_start(0);
+    }
+    if (G_phase == 2) {
+        surf(3, 0, 0, 0);
+        if (!music_busy() || input_pressed_ok()) { G_phase = 0; G_mode = 10; }
+    }
+}
+
+/* ---- the frame ---- */
+int g_shake;
+void game_frame(uint32_t keys)
+{
+    LI[0][2] = LI[0][3] = 0;
+    input_begin(keys);
+    int mode = G_mode;
+    if (mode == 0x3c || mode == 0x8c) ev_spawn();
+    if (G_mode == 0x8c) script_step();
+    if (Vi(SL(0x46d028)) != 0 && --Vi(SL(0x46d028)) == 0) {
+        for (int i = 0; i < nev; i++) if (EVARR(i)->kind == 4) FUN_00454ef4(i, 0);
+    }
+    if (G_mode == 10) mode10();
+    if (G_mode == 0x1e) { fade_start(0); enter_stage(); }
+    frame_update();
+    frame_draw();               /* map, sprites, HUD, message box, item screen, z=8 bucket */
+    switch (G_mode) {
+    case 0x14: title(); break;
+    case 0x28: start_or_continue(); break;
+    case 100: game_over(); break;
+    case 0x82: pause_menu(); break;
+    case 0x96: ending_step(); break;
+    }
+    if (G_mode != 0x82) fade_draw_now();
+    if (!((G_mode == 0x14 && G_sub == 1) || G_mode == 0x82 || G_mode == 0x14 || G_mode == 0x28 || G_mode == 10 || G_mode == 100 || G_mode == 0x96)
+        && INP[0x1e] == 1 && INP[0x22] == 0 && G_mode != 0x1e) {
+        Vi(SL(0x46d2c0)) = G_sel; G_sel = 0; Vi(SL(0x46cbbc)) = G_mode; G_mode = 0x82; G_phase = 0;
+    }
+    input_end();
+}

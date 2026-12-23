@@ -122,6 +122,23 @@ static void load_ev(int no)
     free(t);
 }
 
+/* tkNNN.dat: one message per line, kept as a Delphi dynamic array of strings (length at -4) in the variable SL(0x46d1c8) */
+static void load_tk(int no)
+{
+    char rel[64]; snprintf(rel, sizeof rel, "data/tk%03d.dat", no);
+    long len; char *t = rdfile(rel, &len);
+    int n = 0; if (t) { for (long i = 0; i < len; i++) if (t[i] == '\n') n++; if (len && t[len - 1] != '\n') n++; }
+    uint32_t arr = vm_alloc(4 * (n + 2) + 16) + 8; Vi(arr - 4) = n;
+    int k = 0; char *p = t;
+    while (p && k < n) {
+        char *e = strchr(p, '\n'); size_t l = e ? (size_t)(e - p) : strlen(p);
+        char *line = malloc(l + 1); memcpy(line, p, l); line[l] = 0; if (l && line[l - 1] == '\r') line[l - 1] = 0;
+        Vi(arr + 4 * k++) = vm_str_new(line); free(line);
+        p = e ? e + 1 : NULL;
+    }
+    Vi(SL(0x46d1c8)) = arr; free(t);
+}
+
 void stage_enter(int n)
 {
     int32_t *s = STG[n];
@@ -129,6 +146,7 @@ void stage_enter(int n)
     load_spr(s[1]);
     for (int l = 0; l < 3; l++) load_map(l, s[2 + l], s[5 + l]);
     load_ev(n);
+    load_tk(n);
 }
 
 /* FUN_0044db5c: tile at (x,y) of a layer (layer handles are the tags set in data_init) */

@@ -2,7 +2,6 @@
 #include "vmcode.h"
 #include "platform.h"
 
-#define IN32(off) (*(int32_t *)(INP + (off)))
 static uint32_t held;
 
 /* start of frame: direction, key states, "any new press" flag */
@@ -33,5 +32,5 @@ void input_end(void)
 }
 int input_pressed_ok(void)     /* FUN_00466e4c: confirm button just pressed */
 {
-    return INP[0x1c] == 1 && INP[0x20] == 0;
+    return (INP[0x1c] == 1 && INP[0x20] == 0) || (INP[0x1d] == 1 && INP[0x21] == 0);
 }

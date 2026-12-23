@@ -94,6 +94,21 @@ def gen_func(addr, src):
     # body only
     bstart = body.index('{', msig.start())
     inner = body[bstart:]
+    # Ghidra loses stack-slot temporaries: Copy(..., (int*)(esp-N)); x = StrToInt(unaff_reg)  -> a real scratch variable
+    inner = re.sub(r'(FUN_00403eb4\((?:[^;]*?),\s*)\(int \*\)\(\(int\)register0x00000010 \+ -0x([0-9a-f]+)\)\);(\s*\w+ = FUN_00407fa4\()\w+\)',
+                   lambda m: '%s&local_1%s);%slocal_1%s)' % (m.group(1), m.group(2), m.group(3), m.group(2)), inner)
+    def _lcall(m):
+        a = [x.strip() for x in m.group(3).split(',')] if m.group(3).strip() else ['']
+        rest = (a[1:] + ['0', '0'])[:2]
+        return 'LCALL(%s,%s,%s,%s);' % (m.group(1), m.group(2), rest[0], rest[1])
+    inner = re.sub(r'\(\*\*\(code \*\*\)\(\*(\w+) \+ (0x[0-9a-f]+)\)\)\(([^;]*?)\);', _lcall, inner)
+    inner = re.sub(r'\*\((undefined\d?|u?int|char|byte) \*\*\)', '*(undefined4 *)', inner)
+    inner = re.sub(r'\(byte\)FUN_00455080', '1', inner)
+    inner = re.sub(r'&(_?DAT_[0-9a-f]{8})', lambda m: 'ADDR_' + m.group(1).lstrip('_'), inner)
+    inner = re.sub(r'\bHANDLE\b', 'uint32_t', inner)
+    inner = re.sub(r'\(\*\*\(code \*\*\)\*\*\(undefined4 \*\*\)PTR_DAT_0046d1f0\)\s*\([^;]*?,\s*([^,;]+)\);', r'PICFILE(\1);', inner)
+    inner = re.sub(r'\(\*\*\(code \*\*\)\(\*\*\(int \*\*\)PTR_DAT_0046d1f0 \+ 4\)\)\s*\([^;]*?,\s*"bmp.qda",\s*([^,;]+)\);', r'PICQDA(\1);', inner)
+    inner = re.sub(r'(?<![\w"])"((?:[^"\\]|\\.)*)"', lambda m: 'VS("%s")' % m.group(1), inner)
     # declarations: pointer locals -> uint32_t
     def decl_sub(m):
         t = m.group(1).strip(); n = m.group(2)
@@ -116,9 +131,15 @@ def gen_func(addr, src):
     inner = re.sub(r'^  (\w+) (\w+);$', decl2, inner, flags=re.M)
     inner = '\n'.join(l for l in inner.split('\n') if 'in_FS_OFFSET' not in l and not re.match(r'\s*undefined\d? auStack_\w+ ?\[', l)
                       and not re.match(r'\s*(undefined\d?|code|int) \*?(local_\w+|pcStack_\w+|uStack_\w+|puStack_\w+);', l) or re.match(r'\s*int local_', l))
+    # fixed-size array locals (rect buffers): live in the VM scratch area like address-taken locals
+    for m in re.finditer(r'^  (?:int|uint|undefined\d?|byte|char) (local_([0-9a-f]+)) \[(\d+)\];\n', inner, flags=re.M):
+        inner = re.sub(r'\b%s\b' % m.group(1), 'LC(0x%s)' % m.group(2), inner)
+    inner = re.sub(r'^  (?:int|uint|undefined\d?|byte|char) LC\(0x[0-9a-f]+\) \[\d+\];\n', '', inner, flags=re.M)
+    inner = '\n'.join(l for l in inner.split('\n') if 'auStack_' not in l and 'in_stack_' not in l)
     inner = convert(inner, ptrvars)
     # slots and data
     inner = re.sub(r'\b(?:PTR_DAT|PTR_PTR|PTR_LAB|PTR_FUN)_([0-9a-f]{8})\b', lambda m: 'SL(0x%s)' % m.group(1)[1:], inner)
+    inner = re.sub(r'\bADDR_DAT_([0-9a-f]{8})\b', lambda m: '0x%s' % m.group(1)[1:], inner)
     inner = re.sub(r'\b_?DAT_([0-9a-f]{8})\b', lambda m: 'Vi(0x%s)' % m.group(1)[1:], inner)
     # byte arrays through slots: SL(x)[e] -> Vb(SL(x)+(e)) ; *SL(x) -> Vb(SL(x))
     while True:
@@ -160,6 +181,11 @@ def gen_func(addr, src):
     inner = re.sub(r'\breturn;', 'return 0;', inner)
     inner = re.sub(r'\n\}\s*$', '\n  return 0;\n}', inner.rstrip() + '\n')
     sig = '%s %s(%s)' % (r, name, ', '.join(newparams) if newparams else 'void')
+    if 'LC(' in inner:      # address-taken locals live in a per-call frame of the VM stack
+        isig = 'static %s %s_i(%s)' % (r, name, ', '.join(['uint32_t LCB'] + newparams))
+        names = ', '.join(['b'] + [x.split()[-1] for x in newparams])
+        wrap = '%s\n{\n  uint32_t b = vm_sp; vm_sp += 0x100;\n  %s r_ = %s_i(%s);\n  vm_sp = b;\n  return r_;\n}\n' % (sig, r, name, names)
+        return sig, '%s\n%s\n%s' % (isig, inner, wrap)
     return sig, '%s\n%s\n' % (sig, inner)
 
 def main():

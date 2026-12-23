@@ -374,7 +374,7 @@ int32_t FUN_004576b4(int32_t param_1, int32_t param_2)
   return 0;
 }
 
-int32_t FUN_00457880(int32_t param_1)
+static int32_t FUN_00457880_i(uint32_t LCB, int32_t param_1)
 {
   uint32_t uVar1;
   uint32_t uVar2;
@@ -465,8 +465,15 @@ int32_t FUN_00457880(int32_t param_1)
   return local_34;
   return 0;
 }
+int32_t FUN_00457880(int32_t param_1)
+{
+  uint32_t b = vm_sp; vm_sp += 0x100;
+  int32_t r_ = FUN_00457880_i(b, param_1);
+  vm_sp = b;
+  return r_;
+}
 
-int32_t FUN_00457ab4(int32_t param_1)
+static int32_t FUN_00457ab4_i(uint32_t LCB, int32_t param_1)
 {
   uint32_t uVar1;
   uint32_t uVar2;
@@ -628,6 +635,13 @@ int32_t FUN_00457ab4(int32_t param_1)
   return 0;
   return 0;
 }
+int32_t FUN_00457ab4(int32_t param_1)
+{
+  uint32_t b = vm_sp; vm_sp += 0x100;
+  int32_t r_ = FUN_00457ab4_i(b, param_1);
+  vm_sp = b;
+  return r_;
+}
 
 int32_t FUN_004580bc(int32_t param_1, int32_t param_2)
 {
@@ -703,7 +717,7 @@ int32_t FUN_00458138(int32_t param_1)
   return 0;
 }
 
-int32_t FUN_00458274(int32_t param_1)
+static int32_t FUN_00458274_i(uint32_t LCB, int32_t param_1)
 {
   int32_t iVar1;
   uint32_t uStack_1c;
@@ -746,6 +760,13 @@ int32_t FUN_00458274(int32_t param_1)
   return 0;
   return 0;
 }
+int32_t FUN_00458274(int32_t param_1)
+{
+  uint32_t b = vm_sp; vm_sp += 0x100;
+  int32_t r_ = FUN_00458274_i(b, param_1);
+  vm_sp = b;
+  return r_;
+}
 
 int32_t FUN_004583fe(void)
 {
@@ -773,7 +794,7 @@ int32_t FUN_00458404(int32_t param_1)
   return 0;
 }
 
-int32_t FUN_00458490(int32_t param_1)
+static int32_t FUN_00458490_i(uint32_t LCB, int32_t param_1)
 {
   int32_t iVar1;
   uint32_t uStack_18;
@@ -794,6 +815,13 @@ int32_t FUN_00458490(int32_t param_1)
   FUN_00403a2c(LC(0x8));
   return 0;
   return 0;
+}
+int32_t FUN_00458490(int32_t param_1)
+{
+  uint32_t b = vm_sp; vm_sp += 0x100;
+  int32_t r_ = FUN_00458490_i(b, param_1);
+  vm_sp = b;
+  return r_;
 }
 
 int32_t FUN_0045856a(void)
@@ -5077,7 +5105,7 @@ int32_t FUN_0045ea40(int32_t param_1)
   return 0;
 }
 
-int32_t FUN_0045eb1c(int32_t param_1)
+static int32_t FUN_0045eb1c_i(uint32_t LCB, int32_t param_1)
 {
   uint32_t uVar1;
   uint32_t uVar2;
@@ -5113,6 +5141,13 @@ int32_t FUN_0045eb1c(int32_t param_1)
   FUN_00403a2c(LC(0x8));
   return 0;
   return 0;
+}
+int32_t FUN_0045eb1c(int32_t param_1)
+{
+  uint32_t b = vm_sp; vm_sp += 0x100;
+  int32_t r_ = FUN_0045eb1c_i(b, param_1);
+  vm_sp = b;
+  return r_;
 }
 
 int32_t FUN_0045ec46(void)
@@ -6315,7 +6350,7 @@ LAB_004611ee:
   return 0;
 }
 
-int32_t FUN_00461400(int32_t param_1, int32_t param_2)
+static int32_t FUN_00461400_i(uint32_t LCB, int32_t param_1, int32_t param_2)
 {
   uint32_t pcVar1;
   int32_t iVar2;
@@ -6375,6 +6410,13 @@ int32_t FUN_00461400(int32_t param_1, int32_t param_2)
   FUN_00403a2c(LC(0x8));
   return 0;
   return 0;
+}
+int32_t FUN_00461400(int32_t param_1, int32_t param_2)
+{
+  uint32_t b = vm_sp; vm_sp += 0x100;
+  int32_t r_ = FUN_00461400_i(b, param_1, param_2);
+  vm_sp = b;
+  return r_;
 }
 
 int32_t FUN_0046159f(void)
@@ -6647,7 +6689,7 @@ int32_t FUN_004513e0(int32_t param_1, int32_t param_2, int32_t param_3, int32_t 
   return 0;
 }
 
-int32_t FUN_00456b4c(int32_t param_1, int32_t param_2, int32_t param_3, int32_t param_4, int32_t param_5)
+static int32_t FUN_00456b4c_i(uint32_t LCB, int32_t param_1, int32_t param_2, int32_t param_3, int32_t param_4, int32_t param_5)
 {
   uint32_t uVar1;
   uint32_t uVar2;
@@ -6751,8 +6793,15 @@ int32_t FUN_00456b4c(int32_t param_1, int32_t param_2, int32_t param_3, int32_t 
   return local_5;
   return 0;
 }
+int32_t FUN_00456b4c(int32_t param_1, int32_t param_2, int32_t param_3, int32_t param_4, int32_t param_5)
+{
+  uint32_t b = vm_sp; vm_sp += 0x100;
+  int32_t r_ = FUN_00456b4c_i(b, param_1, param_2, param_3, param_4, param_5);
+  vm_sp = b;
+  return r_;
+}
 
-int32_t FUN_00456e0c(int32_t param_1, int32_t param_2, int32_t param_3, int32_t param_4, int32_t param_5)
+static int32_t FUN_00456e0c_i(uint32_t LCB, int32_t param_1, int32_t param_2, int32_t param_3, int32_t param_4, int32_t param_5)
 {
   uint32_t uVar1;
   uint32_t uVar2;
@@ -6880,4 +6929,11 @@ int32_t FUN_00456e0c(int32_t param_1, int32_t param_2, int32_t param_3, int32_t 
   }
   return local_5;
   return 0;
+}
+int32_t FUN_00456e0c(int32_t param_1, int32_t param_2, int32_t param_3, int32_t param_4, int32_t param_5)
+{
+  uint32_t b = vm_sp; vm_sp += 0x100;
+  int32_t r_ = FUN_00456e0c_i(b, param_1, param_2, param_3, param_4, param_5);
+  vm_sp = b;
+  return r_;
 }

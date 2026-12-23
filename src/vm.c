@@ -3,7 +3,7 @@
 #include <stdlib.h>
 
 uint8_t *vm_mem;
-static uint32_t heap_next = VM_HEAP + 0x40000;   /* below that: fixed arrays (see game.h) */
+static uint32_t heap_next = VM_HEAP + 0x40000;   // heap 0x540000..0x5d0000   /* below that: fixed arrays (see game.h) */
 static uint32_t tmp_next, tmp_lo, tmp_hi;
 
 static uint32_t rd32(const uint8_t *p) { return p[0] | p[1] << 8 | p[2] << 16 | (uint32_t)p[3] << 24; }
@@ -32,14 +32,15 @@ int vm_load_exe(const char *path)
         got |= code ? 1 : 2;
     }
     free(e);
-    tmp_lo = tmp_next = VM_HEAP + 0x200000; tmp_hi = tmp_lo + 0x40000;
+    tmp_lo = tmp_next = 0x5d0000; tmp_hi = 0x5e0000;
     return got == 3 ? 0 : -3;
 }
 
+uint32_t vm_sp = 0x5e0000;      /* frames for address-taken locals of translated functions: 0x5e0000..0x5fd000 */
 uint32_t vm_alloc(uint32_t size)
 {
     uint32_t a = heap_next; heap_next += (size + 15) & ~15u;
-    if (heap_next > VM_HEAP + 0x200000) { fprintf(stderr, "vm heap exhausted\n"); exit(1); }
+    if (heap_next > 0x5d0000) { fprintf(stderr, "vm heap exhausted\n"); exit(1); }
     return a;
 }
 static uint32_t put_str(uint32_t a, const char *s)
@@ -56,3 +57,7 @@ uint32_t vm_tmp_str(const char *s)
     uint32_t a = tmp_next; tmp_next += need; return put_str(a, s);
 }
 const char *vm_str(uint32_t a) { return a ? (const char *)VMP(a) : NULL; }
+
+/* the original reaches Delphi list objects through their virtual table; the only lists left in the translated code are
+ * read-only string lists, which are not needed any more: kept as a stub */
+int32_t vm_lcall(uint32_t self, int off, int32_t a, int32_t b) { (void)self; (void)off; (void)a; (void)b; return 0; }

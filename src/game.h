@@ -18,6 +18,7 @@
 #define FLAG(n)   (SAVE[(n) + 10])
 #define LI     ((int32_t (*)[8])VMP(SL(0x46d144)))   /* layer info: x, y, vx, vy, tw, th, w, h (ints) */
 #define INP    (VMP(SL(0x46cc58)))                   /* input state block */
+#define IN32(off) (*(int32_t *)(INP + (off)))
 #define STG    ((int32_t (*)[19])VMP(SL(0x46cfb4)))  /* stage table */
 #define G_mode   Vi(SL(0x46d06c))
 #define G_solid  Vi(SL(0x46cc44))
