@@ -1,0 +1,193 @@
+U01	NUEVO JUEGO
+U02	CONTINUAR
+U03	OPCIONES
+U04	SALIR
+U05	- OPCIONES -
+U06	DIFICULTAD
+U07	VOLUMEN EFECTOS
+U08	VOLUMEN MÚSICA
+U09	IDIOMA
+U10	GALERÍA
+U11	SÍ
+U12	NO
+U13	FÁCIL
+U14	NORMAL
+U15	DIFÍCIL
+U16	TIEMPO
+U17	MANA
+U18	---- RESULTADO ----
+U19	REINICIAR
+U20	Sí
+U21	No
+U22	¡[%s] descubierto!
+U23	Disparo
+U24	Fuego+
+U25	Carga
+U26	Salto alto
+U27	Carrera
+U28	Salto en pared
+U29	Nube
+U30	Murciélago
+U31	Un demonio gobernaba esta tierra...
+U32	su nombre era Akuji.
+U33	A Akuji le gustaban las travesuras...
+U34	¡Eso preocupaba a la gente!
+U35	Entonces, un día, un gran héroe
+U36	visitó este país..
+U37	Tras mucho combatir, Akuji
+U38	fue derrotado por el Héroe.
+U39	El Héroe fue alabado en toda
+U40	la tierra y llegó a ser rey.
+U41	Los poderes de Akuji fueron
+U42	sellados en nueve piedras....
+U43	Y fue desterrado a un oscuro
+U44	Laberinto.
+U45	Sin embargo...
+U46	¡Para que Akuji se vengue del
+U47	héroe, debe hallar sus nueve
+U48	poderes en este laberinto
+U49	subterráneo!
+U50	La luz envolvió a Akuji cuando
+U51	rompió el último sello...
+U52	¡Está volviendo a su forma!
+U53	¡¿Qué está pasando?!
+U54	¡Solo le crecieron los cuernos..!
+U55	Akuji aprendió la lección.
+U56	Asqueado, decide no volver
+U57	a hacer travesuras.
+P001	¡El [Héroe] te ha capturado! ¡Debes encontrar tus [9 Poderes] para escapar!
+P002	Estas son [Piedras de Maná].
+P003	Si reúnes suficientes, aumentará tu barra de vida.
+P004	Si pulsas dos veces una dirección, podrás hacer una [Carrera].
+P005	¡Pruébalo ahora mismo!
+P006	Ya no están aquí...
+P007	Necesitas rango "S" para abrir esta puerta.
+P008	¿Guardar partida?
+P009	Tu partida se ha guardado.
+P010	Si hablas con la [Estatua del Diablo], podrás guardar tu partida.
+P011	Deberías guardar, porque más adelante hay peligro.
+P012	¿Guardar partida?
+P013	A los ojos verdes los llaman [Herohero].
+P014	No podrás pasar junto a ellos sin cierto objeto...
+P015	Ahora puedes disparar con la tecla de Fuego.
+P016	Al derrotar a un enemigo, a veces suelta un [Objeto de Curación].
+P017	Puedes ajustar el salto soltando el botón antes.
+P018	¿Guardar?
+P019	¡Has encontrado el [Libro de Galería #1]!
+P020	Míralo en la pantalla OPCIONES cuando termines el juego.
+P021	¡Reúne los siete!
+P022	¿Guardar tu progreso?
+P023	Datos guardados.
+P024	Más adelante hay un jefe.
+P025	Asegúrate de guardar tu partida.
+P026	¿Guardar aquí?
+P027	La partida se ha guardado.
+P028	¡Tu [Poder de Salto] ha aumentado!
+P029	Ahora puedes explorar zonas que no habías visto.
+P030	¿Guardar partida?
+P031	Este bloque duro se llama [Gashi-gashi].
+P032	No podrás romperlo sin suficiente potencia de fuego.
+P033	Listo. Guardado completo.
+P034	La puerta está cerrada, como ves.
+P035	Tiene que haber un [Interruptor] por aquí.
+P036	Partida guardada.
+P037	¡Has encontrado el [Libro de Galería #2]!
+P038	Hecho.
+P039	Este bulto azul se llama [Poyo-Poyo].
+P040	¡Si saltas sobre él, rebotarás muy alto!
+P041	¡Hecho!
+P042	También puedes cambiar tu trayectoria con las flechas.
+P043	Eso sí, si lo haces en el momento justo.
+P044	Guardado completo.
+P045	¡Tu [Poder de Fuego] ha aumentado!
+P046	Tu fuego llega más lejos y ahora es el doble de fuerte.
+P047	¿Guardar progreso?
+P048	Terminado.
+P049	Se encenderá una llama si aplicas fuego al [Candelabro].
+P050	Cuando todos estén encendidos...
+P051	En lo alto de este acantilado hay dos [Piedras de Maná Doradas].
+P052	Por ahora no podrás alcanzarlas.
+P053	Repaso de la [Habilidad 1]:
+P054	Puedes hacer una Carrera si pulsas dos veces la dirección.
+P055	Repaso de la [Habilidad 2]:
+P056	Con el botón de fuego lanzas dos bolas de fuego.
+P057	¡Has encontrado el [Libro de Galería #3]!
+P058	¡Cuidado con la cabeza!
+P059	¡Si caes al agua, se acabó el juego!
+P060	Ve con mucho cuidado.
+P061	La puerta se abrirá si pulsas todos los interruptores.
+P062	Con el [Salto en pared] podrás subir más alto.
+P063	Pulsa el botón de salto al tocar una pared para hacer un salto en pared.
+P064	Por aquí se va a la sala del jefe.
+P065	¡Prepárate para el combate!
+P066	Una de estas [Piedras de Maná] es falsa.
+P067	Si te fijas bien, notarás la diferencia.
+P068	La respuesta correcta es [NNY].
+P069	Piénsalo.
+P070	Podrás pasar esta verja con la [Nube].
+P071	Cuando la tengas, pulsa [Abajo] mientras saltas para transformarte.
+P072	Así también te camuflarás de los enemigos.
+P073	Ahora puedes disfrazarte de [Nube].
+P074	Pulsa [Abajo] mientras saltas para transformarte.
+P075	Volver a la forma normal lleva tiempo, así que úsalo con cuidado.
+P076	Los [HenaHena] tiemblan.
+P077	Esta puerta se abrirá cuando los destruyas.
+P078	El fuego no les hace daño...
+P081	¡Has encontrado el [Libro de Galería #4]!
+P082	Este camino es para principiantes.
+P083	Repaso de la [Habilidad 3]:
+P084	Repaso de la [Habilidad 4]:
+P085	Pulsa [Abajo] mientras saltas para transformarte en nube.
+P086	Repaso de la [Habilidad 4b]:
+P087	¡Has encontrado el [Libro de Galería #5]!
+P088	Este bulto rojo se llama [Boyo-Boyo].
+P089	Ten cuidado al acercarte.
+P090	Prueba a usar la [Nube].
+P091	Usa la [Nube], Luke...
+P092	Es inútil, aunque empujes.
+P093	¡Has encontrado el [Libro de Galería #6]!
+P094	Este bloque duro se llama [Goti-goti].
+P095	Pista: usa la [Nube].
+P096	El [Dodo] desaparece si le disparas.
+P097	Es más vulnerable mientras reaparece.
+P098	¡Aprovecha para acabar con él!
+P099	Te sugiero probar la [Nube].
+P100	Date una oportunidad con la [Nube].
+P101	¿Seguro que quieres guardar?
+P102	Guardado correcto.
+P103	Esta cosa redonda se llama [GoroGoro].
+P104	Si le disparas, rodará de un lado a otro.
+P105	Hay algo allí arriba.
+P106	Seguramente llegues si tienes el [Murciélago].
+P107	Por cierto...
+P108	Si pulsas arriba mientras saltas, te transformarás.
+P109	¡Vuela pulsando repetidamente el botón de salto!
+P110	No intentes llegar a esa sala de arriba saltando. Simplemente no funciona.
+P111	Pero con el [Murciélago]...
+P112	Por cierto.
+P113	Prueba aquí la [Nube]..
+P114	Usa al enemigo a tu favor en esta sala.
+P115	Una pista: [Nube].
+P116	¡Has encontrado el [Libro de Galería #7]!
+P117	¡Akuji ha adquirido la habilidad de transformarse en [Murciélago]!
+P118	Pulsa la tecla [Arriba] mientras saltas para transformarte.
+P119	Pulsa repetidamente la tecla [Salto] para volar.
+P120	Akuji seguirá disfrazado hasta que choque con una pared.
+P121	El poder de fuego de Akuji se carga mientras mantienes la tecla [Fuego].
+P122	Con la carga al máximo, Akuji lanza una poderosa llamarada.
+P123	También [atraviesa enemigos y rompe ciertos objetos].
+P124	[1]
+P125	[2]
+P126	[3]
+P127	[4]
+P128	[5]
+P129	La puerta se abrirá si eliminas a todos los enemigos.
+P130	¡Pero de nada sirve si no los derrotas en un orden concreto!
+P131	Más allá se encuentra el [Héroe].
+P132	¡Ha llegado la hora de rendir cuentas!
+P133	¡Has adquirido la habilidad de transformarte en [Murciélago]!
+P134	Seguirás disfrazado hasta que choques con una pared.
+P135	Tu poder de fuego se carga mientras mantienes la tecla [Fuego].
+P136	Con la carga al máximo, puedes lanzar una poderosa llamarada.
+P137	También atraviesa enemigos y rompe ciertos objetos.
+P138	↑ Salida del laberinto.

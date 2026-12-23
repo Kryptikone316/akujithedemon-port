@@ -1,0 +1,193 @@
+U01	NUOVO GIOCO
+U02	CONTINUA
+U03	OPZIONI
+U04	ESCI
+U05	- OPZIONI -
+U06	DIFFICOLTÀ
+U07	VOLUME EFFETTI
+U08	VOLUME MUSICA
+U09	LINGUA
+U10	GALLERIA
+U11	SÌ
+U12	NO
+U13	FACILE
+U14	NORMALE
+U15	DIFFICILE
+U16	TEMPO
+U17	MANA
+U18	---- RISULTATO ----
+U19	RICOMINCIA
+U20	Sì
+U21	No
+U22	[%s] scoperto!
+U23	Sparo
+U24	Fuoco+
+U25	Carica
+U26	Salto alto
+U27	Scatto
+U28	Salto a muro
+U29	Nuvola
+U30	Pipistrello
+U31	Un demone governava questa terra...
+U32	il suo nome era Akuji.
+U33	Ad Akuji piaceva fare dispetti...
+U34	La gente era preoccupata!
+U35	Poi, un giorno, un grande eroe
+U36	visitò questo paese..
+U37	Dopo un lungo combattimento,
+U38	Akuji fu sconfitto dall'Eroe.
+U39	L'Eroe fu lodato in tutta la
+U40	terra e divenne re.
+U41	I poteri di Akuji furono
+U42	sigillati in nove pietre....
+U43	E lui fu esiliato in un oscuro
+U44	Labirinto.
+U45	Comunque...
+U46	Perché Akuji si vendichi dell'eroe
+U47	deve trovare i suoi nove poteri
+U48	in questo labirinto
+U49	sotterraneo!
+U50	La luce avvolse Akuji quando
+U51	spezzò l'ultimo sigillo...
+U52	Sta tornando com'era!
+U53	Cosa sta succedendo?!?
+U54	Gli sono cresciute solo le corna..!
+U55	Akuji ha imparato la lezione.
+U56	Disgustato, decide di non
+U57	fare più dispetti.
+P001	L'[Eroe] ti ha catturato! Devi trovare i tuoi [9 Poteri] per fuggire!
+P002	Queste sono [Pietre di Mana].
+P003	Raccoglierne abbastanza aumenta la tua barra della vita.
+P004	Se premi 2 volte una direzione, puoi fare uno [Scatto].
+P005	Provalo subito!
+P006	Non ci sono più...
+P007	Serve il grado "S" per aprire questa porta.
+P008	Salvare la partita?
+P009	La partita è stata salvata.
+P010	Parlando con la [Statua del Diavolo] puoi salvare la partita.
+P011	Meglio salvare: più avanti è pericoloso.
+P012	Salvare la partita?
+P013	Gli occhi verdi si chiamano [Herohero].
+P014	Non puoi superarli senza un certo oggetto...
+P015	Ora puoi sparare con il tasto Fuoco.
+P016	Sconfiggendo un nemico, a volte lascia un [Oggetto curativo].
+P017	Puoi regolare il salto rilasciando prima il pulsante.
+P018	Salvare?
+P019	Hai trovato il [Libro della Galleria n.1]!
+P020	Guardalo nella schermata OPZIONI dopo aver finito il gioco.
+P021	Raccoglili tutti e sette!
+P022	Salvare i progressi?
+P023	Dati salvati.
+P024	Più avanti c'è un boss.
+P025	Ricordati di salvare la partita.
+P026	Salvare qui?
+P027	La partita è stata salvata.
+P028	Il tuo [Potere di salto] è aumentato!
+P029	Ora puoi esplorare zone mai viste prima.
+P030	Salvare la partita?
+P031	Questo blocco duro si chiama [Gashi-gashi].
+P032	Non puoi romperlo senza abbastanza potenza di fuoco.
+P033	OK. Salvataggio completato.
+P034	La porta è chiusa a chiave, come vedi.
+P035	Da qualche parte qui dentro ci dev'essere un [Interruttore].
+P036	Partita salvata.
+P037	Hai trovato il [Libro della Galleria n.2]!
+P038	Fatto.
+P039	Questa massa blu si chiama [Poyo-Poyo].
+P040	Se ci salti sopra, rimbalzi molto in alto!
+P041	Fatto!
+P042	Puoi anche cambiare traiettoria con le frecce.
+P043	Cioè, se scegli bene il momento.
+P044	Salvataggio completato.
+P045	Il tuo [Potere di fuoco] è aumentato!
+P046	Il tuo fuoco arriva più lontano ed è due volte più forte.
+P047	Salvare i progressi?
+P048	Finito.
+P049	Si accende una fiamma se colpisci il [Candelabro] con il fuoco.
+P050	Quando saranno tutti accesi...
+P051	In cima a questa scogliera ci sono due [Pietre di Mana Dorate].
+P052	Per ora non riesci a raggiungerle.
+P053	Ripasso dell'[Abilità 1]:
+P054	Puoi fare uno Scatto premendo due volte la direzione.
+P055	Ripasso dell'[Abilità 2]:
+P056	Il pulsante di fuoco lancia due palle di fuoco.
+P057	Hai trovato il [Libro della Galleria n.3]!
+P058	Attento alla testa!
+P059	Se cadi in acqua, è game over!
+P060	Procedi con molta cautela.
+P061	La porta si aprirà se premi tutti gli interruttori.
+P062	Con il [Salto a muro] puoi salire più in alto.
+P063	Premi salto mentre tocchi un muro per fare un salto a muro.
+P064	Da questa parte c'è la stanza del boss.
+P065	Preparati al combattimento!
+P066	Una di queste [Pietre di Mana] è falsa.
+P067	Se guardi bene, noterai la differenza.
+P068	La risposta giusta è [NNY].
+P069	Pensaci.
+P070	Puoi passare questo cancello con la [Nuvola].
+P071	Quando ce l'hai, premi [Giù] mentre salti per trasformarti.
+P072	Così ti camuffi anche dai nemici.
+P073	Ora puoi camuffarti da [Nuvola].
+P074	Premi [Giù] mentre salti per trasformarti.
+P075	Tornare normali richiede tempo, quindi usala con attenzione.
+P076	Gli [HenaHena] tremano.
+P077	Questa porta si aprirà quando saranno distrutti.
+P078	Il fuoco non fa loro male...
+P081	Hai trovato il [Libro della Galleria n.4]!
+P082	Questa strada è per i principianti.
+P083	Ripasso dell'[Abilità 3]:
+P084	Ripasso dell'[Abilità 4]:
+P085	Premi [Giù] mentre salti per trasformarti in nuvola.
+P086	Ripasso dell'[Abilità 4b]:
+P087	Hai trovato il [Libro della Galleria n.5]!
+P088	Questa massa rossa si chiama [Boyo-Boyo].
+P089	Fai attenzione quando ti avvicini.
+P090	Prova a usare la [Nuvola].
+P091	Usa la [Nuvola], Luke...
+P092	È inutile, anche se spingi.
+P093	Hai trovato il [Libro della Galleria n.6]!
+P094	Questo blocco duro si chiama [Goti-goti].
+P095	Suggerimento: usa la [Nuvola].
+P096	Il [Dodo] sparisce se gli spari.
+P097	È più vulnerabile mentre riappare.
+P098	Approfittane per eliminarlo!
+P099	Ti consiglio di provare la [Nuvola].
+P100	Dai una possibilità alla [Nuvola].
+P101	Vuoi davvero salvare?
+P102	Salvataggio riuscito.
+P103	Questa cosa rotonda si chiama [GoroGoro].
+P104	Si può far rotolare sparandogli.
+P105	C'è qualcosa lassù.
+P106	Probabilmente ci arrivi se hai preso il [Pipistrello].
+P107	A proposito...
+P108	Se premi Su mentre salti, ti trasformi.
+P109	Vola premendo ripetutamente il pulsante di salto!
+P110	Non provare a raggiungere quella stanza lassù saltando. Non funzionerà.
+P111	Ma con il [Pipistrello]...
+P112	A proposito.
+P113	Prova qui la [Nuvola]..
+P114	Usa il nemico a tuo vantaggio in questa stanza.
+P115	Un suggerimento: [Nuvola].
+P116	Hai trovato il [Libro della Galleria n.7]!
+P117	Akuji ha ottenuto l'abilità di trasformarsi in [Pipistrello]!
+P118	Premi il tasto [Su] mentre salti per trasformarti.
+P119	Premi ripetutamente il tasto [Salto] per volare.
+P120	Akuji resterà camuffato finché non urta un muro.
+P121	Il fuoco di Akuji si carica tenendo premuto il tasto [Fuoco].
+P122	Alla massima carica, Akuji lancia una potente fiamma.
+P123	[Attraversa i nemici e rompe certi oggetti].
+P124	[1]
+P125	[2]
+P126	[3]
+P127	[4]
+P128	[5]
+P129	La porta si aprirà se annienti tutti i nemici.
+P130	Ma è inutile se non li sconfiggi in un certo ordine!
+P131	Oltre questo punto si trova l'[Eroe].
+P132	È giunta l'ora della resa dei conti!
+P133	Hai ottenuto l'abilità di trasformarti in [Pipistrello]!
+P134	Resterai camuffato finché non urti un muro.
+P135	Il tuo fuoco si carica tenendo premuto il tasto [Fuoco].
+P136	Alla massima carica, puoi lanciare una potente fiamma.
+P137	Attraversa i nemici e rompe certi oggetti.
+P138	↑ Uscita del labirinto.

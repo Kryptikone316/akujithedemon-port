@@ -2,6 +2,7 @@
 #include "game.h"
 #include <ctype.h>
 #include "overlay.h"
+#include "lang.h"
 
 Layer LAY[3];
 Cell *CELL; int ncell;
@@ -136,12 +137,16 @@ static void load_tk(int no)
     int k = 0; char *p = t;
     while (p && k < n) {
         char *e = strchr(p, '\n'); size_t l = e ? (size_t)(e - p) : strlen(p);
-        char *line = malloc(l + 1); memcpy(line, p, l); line[l] = 0; if (l && line[l - 1] == '\r') line[l - 1] = 0;
+        char *line = malloc(l * 3 + 8); memcpy(line, p, l); line[l] = 0; if (l && line[l - 1] == '\r') line[l - 1] = 0;
+        const char *tr = lang_tk(no, k);                                   /* a translation pack wins */
+        if (tr) { free(line); line = strdup(tr); }
+        else { char *u = malloc(strlen(line) * 3 + 8); sjis_to_utf8(line, u, strlen(line) * 3 + 8); free(line); line = u; }   /* the Japanese originals */
         Vi(arr + 4 * k++) = vm_str_new(line); free(line);
         p = e ? e + 1 : NULL;
     }
     Vi(SL(0x46d1c8)) = arr; free(t);
 }
+
 
 void stage_enter(int n)
 {

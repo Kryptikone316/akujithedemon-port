@@ -1,0 +1,193 @@
+U01	NEUES SPIEL
+U02	WEITER
+U03	OPTIONEN
+U04	ENDE
+U05	- OPTIONEN -
+U06	SCHWIERIGKEIT
+U07	EFFEKT-LAUTSTÄRKE
+U08	MUSIK-LAUTSTÄRKE
+U09	SPRACHE
+U10	GALERIE
+U11	AN
+U12	AUS
+U13	LEICHT
+U14	NORMAL
+U15	SCHWER
+U16	ZEIT
+U17	MANA
+U18	---- ERGEBNIS ----
+U19	NEUSTART
+U20	Ja
+U21	Nein
+U22	[%s] entdeckt!
+U23	Schießen
+U24	Feuer+
+U25	Aufladen
+U26	Hochsprung
+U27	Sprint
+U28	Wandsprung
+U29	Wolke
+U30	Fledermaus
+U31	Ein Dämon herrschte über dieses Land...
+U32	sein Name war Akuji.
+U33	Akuji liebte Unfug...
+U34	Das beunruhigte die Menschen!
+U35	Eines Tages besuchte ein großer
+U36	Held dieses Land..
+U37	Nach langem Kampf wurde Akuji
+U38	von diesem Helden besiegt.
+U39	Der Held wurde im ganzen Land
+U40	gefeiert und wurde König.
+U41	Akujis Kräfte wurden in
+U42	neun Steinen versiegelt....
+U43	Und er wurde in ein dunkles
+U44	Labyrinth verbannt.
+U45	Doch...
+U46	Damit Akuji sich am Helden
+U47	rächen kann, muss er seine
+U48	neun Kräfte finden, hier in
+U49	diesem unterirdischen Labyrinth!
+U50	Licht umhüllte Akuji, als
+U51	er das letzte Siegel brach...
+U52	Er verwandelt sich zurück!
+U53	Was ist da los?!?
+U54	Nur seine Hörner sind gewachsen..!
+U55	Akuji hat eine Lektion gelernt.
+U56	Angewidert beschließt er,
+U57	keinen Unfug mehr zu treiben.
+P001	Der [Held] hat dich gefangen! Du musst deine [9 Kräfte] finden, um zu entkommen!
+P002	Das sind [Manasteine].
+P003	Wenn du genug davon sammelst, wächst deine Lebensanzeige.
+P004	Drückst du zweimal in eine Richtung, kannst du [sprinten].
+P005	Probier es gleich aus!
+P006	Sie sind nicht mehr hier...
+P007	Für diese Tür brauchst du den Rang "S".
+P008	Spiel speichern?
+P009	Dein Spiel wurde gespeichert.
+P010	Sprichst du mit der [Teufelsstatue], kannst du dein Spiel speichern.
+P011	Du solltest speichern, denn weiter vorn wird es gefährlich.
+P012	Spiel speichern?
+P013	Die grünen Augen heißen [Herohero].
+P014	Ohne einen bestimmten Gegenstand kommst du nicht an ihnen vorbei...
+P015	Mit der Feuertaste kannst du jetzt schießen.
+P016	Besiegte Gegner lassen manchmal einen [Heilgegenstand] fallen.
+P017	Du kannst deinen Sprung feinsteuern, indem du die Taste früher loslässt.
+P018	Speichern?
+P019	Du hast [Galeriebuch #1] gefunden!
+P020	Sieh im OPTIONEN-Menü nach, wenn du das Spiel beendet hast.
+P021	Sammle alle sieben!
+P022	Fortschritt speichern?
+P023	Daten gespeichert.
+P024	Weiter vorn wartet ein Boss.
+P025	Speichere unbedingt dein Spiel.
+P026	Hier speichern?
+P027	Das Spiel wurde gespeichert.
+P028	Deine [Sprungkraft] ist gestiegen!
+P029	Jetzt kannst du Bereiche erkunden, die du noch nicht gesehen hast.
+P030	Spiel speichern?
+P031	Dieser harte Block heißt [Gashi-gashi].
+P032	Ohne genug Feuerkraft kannst du ihn nicht zerstören.
+P033	OK. Speichern abgeschlossen.
+P034	Die Tür ist verschlossen, wie du siehst.
+P035	Irgendwo hier muss ein [Schalter] sein.
+P036	Spiel gespeichert.
+P037	Du hast [Galeriebuch #2] gefunden!
+P038	Fertig.
+P039	Dieser blaue Klumpen heißt [Poyo-Poyo].
+P040	Springst du darauf, hüpfst du sehr hoch!
+P041	Fertig!
+P042	Mit den Pfeiltasten kannst du außerdem deine Flugbahn ändern.
+P043	Das heißt, wenn dein Timing stimmt.
+P044	Speichern abgeschlossen.
+P045	Deine [Feuerkraft] ist gestiegen!
+P046	Dein Feuer fliegt weiter und ist jetzt doppelt so stark.
+P047	Fortschritt speichern?
+P048	Erledigt.
+P049	Eine Flamme geht an, wenn du Feuer auf den [Kerzenhalter] richtest.
+P050	Wenn alle brennen...
+P051	Oben auf dieser Klippe liegen zwei [Goldene Manasteine].
+P052	Im Moment kommst du nicht an sie heran.
+P053	Rückblick auf [Fähigkeit 1]:
+P054	Drückst du die Richtungstaste zweimal, kannst du sprinten.
+P055	Rückblick auf [Fähigkeit 2]:
+P056	Mit der Feuertaste schießt du zwei Feuerbälle.
+P057	Du hast [Galeriebuch #3] gefunden!
+P058	Pass auf deinen Kopf auf!
+P059	Wer ins Wasser fällt, hat verloren!
+P060	Gehe sehr vorsichtig vor.
+P061	Die Tür öffnet sich, wenn alle Schalter gedrückt sind.
+P062	Mit dem [Wandsprung] kommst du höher hinaus.
+P063	Drücke die Sprungtaste an einer Wand, um einen Wandsprung auszuführen.
+P064	Hier geht es zum Boss-Raum.
+P065	Mach dich bereit für den Kampf!
+P066	Einer dieser [Manasteine] ist eine Fälschung.
+P067	Wenn du genau hinsiehst, erkennst du den Unterschied.
+P068	Die richtige Antwort ist [NNY].
+P069	Denk darüber nach.
+P070	Mit der [Wolke] kommst du durch dieses Tor.
+P071	Wenn du sie hast, drücke beim Springen [Unten], um dich zu verwandeln.
+P072	So tarnst du dich auch vor Feinden.
+P073	Jetzt kannst du dich als [Wolke] tarnen.
+P074	Drücke beim Springen [Unten], um dich zu verwandeln.
+P075	Die Rückverwandlung dauert, setze sie also mit Bedacht ein.
+P076	Die [HenaHena] zittern.
+P077	Diese Tür öffnet sich, wenn sie zerstört sind.
+P078	Feuer schadet ihnen nicht...
+P081	Du hast [Galeriebuch #4] gefunden!
+P082	Dieser Weg ist für Anfänger.
+P083	Rückblick auf [Fähigkeit 3]:
+P084	Rückblick auf [Fähigkeit 4]:
+P085	Drücke beim Springen [Unten], um dich in eine Wolke zu verwandeln.
+P086	Rückblick auf [Fähigkeit 4b]:
+P087	Du hast [Galeriebuch #5] gefunden!
+P088	Dieser rote Klumpen heißt [Boyo-Boyo].
+P089	Sei vorsichtig, wenn du dich näherst.
+P090	Versuch es mit der [Wolke].
+P091	Nutze die [Wolke], Luke...
+P092	Es ist zwecklos, selbst wenn du drückst.
+P093	Du hast [Galeriebuch #6] gefunden!
+P094	Dieser harte Block heißt [Goti-goti].
+P095	Tipp: Nutze die [Wolke].
+P096	Der [Dodo] verschwindet, wenn du auf ihn schießt.
+P097	Am verwundbarsten ist er, während er wieder auftaucht.
+P098	Nutze diese Gelegenheit, um ihn zu besiegen!
+P099	Ich schlage vor, du probierst die [Wolke].
+P100	Versuch es mal mit der [Wolke].
+P101	Willst du wirklich speichern?
+P102	Erfolgreich gespeichert.
+P103	Dieses runde Ding heißt [GoroGoro].
+P104	Wenn du darauf schießt, rollt es umher.
+P105	Dort oben ist etwas.
+P106	Mit der [Fledermaus] kommst du wohl hinauf.
+P107	Übrigens...
+P108	Drückst du beim Springen nach oben, verwandelst du dich.
+P109	Flieg, indem du die Sprungtaste antippst!
+P110	Versuche nicht, den Raum dort oben per Sprung zu erreichen. Es klappt einfach nicht.
+P111	Aber mit der [Fledermaus]...
+P112	Übrigens.
+P113	Versuch hier die [Wolke]..
+P114	Nutze in diesem Raum den Gegner zu deinem Vorteil.
+P115	Ein Tipp: [Wolke].
+P116	Du hast [Galeriebuch #7] gefunden!
+P117	Akuji kann sich jetzt in eine [Fledermaus] verwandeln!
+P118	Drücke beim Springen die Taste [Oben], um dich zu verwandeln.
+P119	Tippe wiederholt die [Sprung]-Taste, um zu fliegen.
+P120	Akuji bleibt getarnt, bis er gegen eine Wand stößt.
+P121	Akujis Feuerkraft lädt sich auf, solange die [Feuer]-Taste gedrückt ist.
+P122	Voll aufgeladen kann Akuji eine mächtige Flamme abfeuern.
+P123	Sie [durchschlägt Gegner und zerstört bestimmte Objekte].
+P124	[1]
+P125	[2]
+P126	[3]
+P127	[4]
+P128	[5]
+P129	Die Tür öffnet sich, wenn alle Gegner vernichtet sind.
+P130	Aber es nützt nichts, wenn du sie nicht in einer bestimmten Reihenfolge besiegst!
+P131	Hinter dieser Tür wartet der [Held].
+P132	Die Stunde der Abrechnung ist gekommen!
+P133	Du kannst dich jetzt in eine [Fledermaus] verwandeln!
+P134	Du bleibst getarnt, bis du gegen eine Wand stößt.
+P135	Deine Feuerkraft lädt sich auf, solange die [Feuer]-Taste gedrückt ist.
+P136	Voll aufgeladen kannst du eine mächtige Flamme abfeuern.
+P137	Sie durchschlägt Gegner und zerstört bestimmte Objekte.
+P138	↑ Labyrinth-Ausgang.

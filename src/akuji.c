@@ -3,6 +3,7 @@
 #include "platform.h"
 #include "font.h"
 #include "overlay.h"
+#include "lang.h"
 #include <unistd.h>
 #include <time.h>
 void settings_load(void); void game_frame(uint32_t keys); void game_init(const char *dir); void music_frame(void); int music_init(const char *sf2);
@@ -40,9 +41,10 @@ int main(int argc, char **argv)
     { char sd[640]; snprintf(sd, sizeof sd, "%s/save", exedir); fs_set_save_dir(sd); }
     char ovp[640]; snprintf(ovp, sizeof ovp, "%s/english.ovl", exedir); G_ovl_path = ovp;
     if (data_init(dir)) { fprintf(stderr, "akuji: cannot load the game files from %s\n", dir); show_error(fontp, dir, "a usable akuji.exe (v1.01)"); return 1; }
-    game_init(dir); settings_load();
+    game_init(dir);
     if (font_init(fontp)) fprintf(stderr, "akuji: no font at %s (text will not show)\n", fontp);
     { char sf[640]; snprintf(sf, sizeof sf, "%s/soundfont.sf2", exedir); if (music_init(sf)) fprintf(stderr, "akuji: no soundfont at %s (no music)\n", sf); }
+    lang_init(exedir); settings_load();                               /* language, volumes, unlocks */
     G_mode = 10;
     /* timing log, one line per 10 s: how long the game + drawing take per frame, and how often a frame ran over 16.7 / 25 ms */
     struct timespec ta, tb, t0; clock_gettime(CLOCK_MONOTONIC, &t0);

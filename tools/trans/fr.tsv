@@ -1,0 +1,193 @@
+U01	NOUVEAU JEU
+U02	CONTINUER
+U03	OPTIONS
+U04	QUITTER
+U05	- OPTIONS -
+U06	DIFFICULTÉ
+U07	VOLUME EFFETS
+U08	VOLUME MUSIQUE
+U09	LANGUE
+U10	GALERIE
+U11	OUI
+U12	NON
+U13	FACILE
+U14	NORMAL
+U15	DIFFICILE
+U16	TEMPS
+U17	MANA
+U18	---- RÉSULTAT ----
+U19	RECOMMENCER
+U20	Oui
+U21	Non
+U22	[%s] découvert !
+U23	Tir
+U24	Feu+
+U25	Charge
+U26	Saut haut
+U27	Course
+U28	Saut mural
+U29	Nuage
+U30	Chauve-souris
+U31	Un démon régnait sur ce pays...
+U32	il s'appelait Akuji.
+U33	Akuji aimait faire des farces...
+U34	Cela inquiétait la population !
+U35	Puis, un jour, un grand héros
+U36	visita ce pays..
+U37	Après un rude combat, Akuji
+U38	fut vaincu par ce Héros.
+U39	Le Héros fut acclamé dans tout
+U40	le pays et devint roi.
+U41	Les pouvoirs d'Akuji furent
+U42	scellés dans neuf pierres....
+U43	Et il fut banni dans un sombre
+U44	Labyrinthe.
+U45	Mais...
+U46	Pour qu'Akuji se venge du héros,
+U47	il doit retrouver ses neuf
+U48	pouvoirs dans ce labyrinthe
+U49	souterrain !
+U50	La lumière enveloppa Akuji quand
+U51	il brisa le dernier sceau...
+U52	Il reprend sa forme !
+U53	Que se passe-t-il ?!?
+U54	Seules ses cornes ont poussé..!
+U55	Akuji a appris sa leçon.
+U56	Dégoûté, il décide de ne plus
+U57	faire de bêtises.
+P001	Le [Héros] vous a capturé ! Trouvez vos [9 Pouvoirs] pour vous échapper !
+P002	Voici des [Pierres de Mana].
+P003	En ramasser assez fait grandir votre jauge de vie.
+P004	Si vous appuyez 2 fois dans une direction, vous pouvez faire une [Course].
+P005	Essayez tout de suite !
+P006	Elles ne sont plus ici...
+P007	Il faut le rang « S » pour ouvrir cette porte.
+P008	Sauvegarder ?
+P009	Votre partie a été sauvegardée.
+P010	Parlez à la [Statue du Diable] pour sauvegarder votre partie.
+P011	Sauvegardez : c'est dangereux plus loin.
+P012	Sauvegarder ?
+P013	Les yeux verts s'appellent des [Herohero].
+P014	Impossible de les passer sans un certain objet...
+P015	Vous pouvez désormais tirer avec la touche Feu.
+P016	Un ennemi vaincu laisse parfois un [Objet de soin].
+P017	Réglez votre saut en relâchant le bouton plus tôt.
+P018	Sauvegarder ?
+P019	Vous avez trouvé le [Livre de galerie n°1] !
+P020	Consultez-le dans l'écran OPTIONS après avoir fini le jeu.
+P021	Trouvez les sept !
+P022	Sauvegarder la progression ?
+P023	Données sauvegardées.
+P024	Il y a un boss plus loin.
+P025	Pensez à sauvegarder votre partie.
+P026	Sauvegarder ici ?
+P027	La partie a été sauvegardée.
+P028	Votre [Puissance de saut] a augmenté !
+P029	Vous pouvez explorer des zones encore inconnues.
+P030	Sauvegarder ?
+P031	Ce bloc dur s'appelle [Gashi-gashi].
+P032	Impossible de le briser sans assez de puissance de feu.
+P033	OK. Sauvegarde terminée.
+P034	La porte est verrouillée, comme vous le voyez.
+P035	Il doit y avoir un [Interrupteur] quelque part ici.
+P036	Partie sauvegardée.
+P037	Vous avez trouvé le [Livre de galerie n°2] !
+P038	Terminé.
+P039	Cette boule bleue s'appelle [Poyo-Poyo].
+P040	Si vous sautez dessus, vous rebondirez très haut !
+P041	Terminé !
+P042	Vous pouvez aussi changer de trajectoire avec les flèches.
+P043	À condition de bien synchroniser.
+P044	Sauvegarde terminée.
+P045	Votre [Puissance de feu] a augmenté !
+P046	Votre feu va plus loin et est deux fois plus fort.
+P047	Sauvegarder la progression ?
+P048	Terminé.
+P049	Une flamme s'allume si vous visez le [Chandelier] avec du feu.
+P050	Quand ils seront tous allumés...
+P051	Au sommet de cette falaise, il y a deux [Pierres de Mana dorées].
+P052	Vous ne pouvez pas les atteindre pour l'instant.
+P053	Rappel de la [Capacité 1] :
+P054	Vous pouvez courir en appuyant deux fois sur la direction.
+P055	Rappel de la [Capacité 2] :
+P056	Le bouton de tir lance deux boules de feu.
+P057	Vous avez trouvé le [Livre de galerie n°3] !
+P058	Attention à votre tête !
+P059	Si vous tombez dans l'eau, c'est perdu !
+P060	Avancez avec précaution.
+P061	La porte s'ouvrira quand tous les interrupteurs seront enfoncés.
+P062	Le [Saut mural] vous permet de grimper plus haut.
+P063	Appuyez sur saut contre un mur pour faire un saut mural.
+P064	Par ici, la salle du boss.
+P065	Préparez-vous au combat !
+P066	L'une de ces [Pierres de Mana] est fausse.
+P067	En regardant bien, vous verrez la différence.
+P068	La bonne réponse est [NNY].
+P069	Réfléchissez-y.
+P070	Le [Nuage] permet de passer cette grille.
+P071	Une fois obtenu, appuyez sur [Bas] en sautant pour vous transformer.
+P072	Cela vous camoufle aussi aux yeux des ennemis.
+P073	Vous pouvez désormais vous déguiser en [Nuage].
+P074	Appuyez sur [Bas] en sautant pour vous transformer.
+P075	Reprendre forme prend du temps : utilisez-le avec soin.
+P076	Les [HenaHena] tremblent.
+P077	Cette porte s'ouvrira quand ils seront détruits.
+P078	Le feu ne leur fait aucun mal...
+P081	Vous avez trouvé le [Livre de galerie n°4] !
+P082	Ce chemin est pour les débutants.
+P083	Rappel de la [Capacité 3] :
+P084	Rappel de la [Capacité 4] :
+P085	Appuyez sur [Bas] en sautant pour devenir un nuage.
+P086	Rappel de la [Capacité 4b] :
+P087	Vous avez trouvé le [Livre de galerie n°5] !
+P088	Cette boule rouge s'appelle [Boyo-Boyo].
+P089	Approchez-vous avec prudence.
+P090	Essayez d'utiliser le [Nuage].
+P091	Utilise le [Nuage], Luke...
+P092	C'est inutile, même en poussant.
+P093	Vous avez trouvé le [Livre de galerie n°6] !
+P094	Ce bloc dur s'appelle [Goti-goti].
+P095	Indice : utilisez le [Nuage].
+P096	Le [Dodo] disparaît si vous lui tirez dessus.
+P097	Il est le plus vulnérable quand il réapparaît.
+P098	Profitez-en pour l'achever !
+P099	Je vous conseille d'essayer le [Nuage].
+P100	Tentez le [Nuage].
+P101	Voulez-vous vraiment sauvegarder ?
+P102	Sauvegarde réussie.
+P103	Ce truc rond s'appelle [GoroGoro].
+P104	On peut le faire rouler en lui tirant dessus.
+P105	Il y a quelque chose là-haut.
+P106	Vous pourrez sans doute l'atteindre avec la [Chauve-souris].
+P107	Au fait...
+P108	Si vous appuyez sur Haut en sautant, vous vous transformez.
+P109	Volez en tapotant le bouton de saut !
+P110	N'essayez pas d'atteindre cette salle là-haut en sautant. Ça ne marchera pas.
+P111	Mais avec la [Chauve-souris]...
+P112	Au fait.
+P113	Essayez le [Nuage] ici..
+P114	Servez-vous de l'ennemi dans cette salle.
+P115	Un indice : [Nuage].
+P116	Vous avez trouvé le [Livre de galerie n°7] !
+P117	Akuji peut désormais se transformer en [Chauve-souris] !
+P118	Appuyez sur [Haut] en sautant pour vous transformer.
+P119	Tapotez la touche [Saut] pour voler.
+P120	Akuji reste déguisé jusqu'à ce qu'il heurte un mur.
+P121	Le feu d'Akuji se charge tant que la touche [Feu] est maintenue.
+P122	Chargé au maximum, Akuji lance une puissante flamme.
+P123	Elle [traverse les ennemis et brise certains objets].
+P124	[1]
+P125	[2]
+P126	[3]
+P127	[4]
+P128	[5]
+P129	La porte s'ouvrira si tous les ennemis sont anéantis.
+P130	Mais c'est inutile si vous ne les battez pas dans un certain ordre !
+P131	Au-delà se trouve le [Héros].
+P132	L'heure des comptes a sonné !
+P133	Vous pouvez désormais vous transformer en [Chauve-souris] !
+P134	Vous resterez déguisé jusqu'à ce que vous heurtiez un mur.
+P135	Votre feu se charge tant que la touche [Feu] est maintenue.
+P136	Chargé au maximum, vous lancez une puissante flamme.
+P137	Elle traverse les ennemis et brise certains objets.
+P138	↑ Sortie du labyrinthe.

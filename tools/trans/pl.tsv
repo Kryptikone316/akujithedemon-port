@@ -1,0 +1,193 @@
+U01	NOWA GRA
+U02	KONTYNUUJ
+U03	OPCJE
+U04	WYJŚCIE
+U05	- OPCJE -
+U06	POZIOM TRUDNOŚCI
+U07	GŁOŚNOŚĆ EFEKTÓW
+U08	GŁOŚNOŚĆ MUZYKI
+U09	JĘZYK
+U10	GALERIA
+U11	WŁ.
+U12	WYŁ.
+U13	ŁATWY
+U14	NORMALNY
+U15	TRUDNY
+U16	CZAS
+U17	MANA
+U18	---- WYNIK ----
+U19	OD NOWA
+U20	Tak
+U21	Nie
+U22	Odkryto [%s]!
+U23	Strzał
+U24	Ogień+
+U25	Ładowanie
+U26	Wysoki skok
+U27	Bieg
+U28	Skok od ściany
+U29	Chmura
+U30	Nietoperz
+U31	Demon władał tą krainą...
+U32	nazywał się Akuji.
+U33	Akuji lubił psoty...
+U34	To niepokoiło ludzi!
+U35	Aż pewnego dnia wielki bohater
+U36	odwiedził ten kraj..
+U37	Po długiej walce Akuji
+U38	został pokonany przez Bohatera.
+U39	Bohatera wychwalano w całym
+U40	kraju i został królem.
+U41	Moce Akuji zostały zapieczętowane
+U42	w dziewięciu kamieniach....
+U43	A jego samego zesłano do
+U44	mrocznego Labiryntu.
+U45	Mimo to...
+U46	Aby Akuji mógł się zemścić
+U47	na bohaterze, musi odnaleźć
+U48	swoje dziewięć mocy w tym
+U49	podziemnym labiryncie!
+U50	Światło otoczyło Akuji, gdy
+U51	złamał ostatnią pieczęć...
+U52	Znów się zmienia!
+U53	Co się dzieje?!?
+U54	Urosły mu tylko rogi..!
+U55	Akuji odebrał lekcję.
+U56	Zniesmaczony postanawia
+U57	już nie psocić.
+P001	[Bohater] cię pojmał! Musisz odnaleźć swoje [9 Mocy], by uciec!
+P002	To są [Kamienie Many].
+P003	Zebranie odpowiedniej ilości zwiększy twój pasek życia.
+P004	Jeśli naciśniesz kierunek dwa razy, wykonasz [Bieg].
+P005	Wypróbuj to od razu!
+P006	Już ich tu nie ma...
+P007	Aby otworzyć te drzwi, potrzebujesz rangi „S”.
+P008	Zapisać grę?
+P009	Twoja gra została zapisana.
+P010	Porozmawiaj z [Posągiem Diabła], aby zapisać grę.
+P011	Warto zapisać grę, bo dalej jest niebezpiecznie.
+P012	Zapisać grę?
+P013	Zielone oczy nazywają się [Herohero].
+P014	Nie przejdziesz obok nich bez pewnego przedmiotu...
+P015	Teraz możesz strzelać klawiszem ognia.
+P016	Pokonany wróg czasem upuszcza [Przedmiot leczący].
+P017	Skok możesz dostroić, puszczając przycisk wcześniej.
+P018	Zapisać?
+P019	Znalazłeś [Księgę Galerii nr 1]!
+P020	Zajrzyj do niej w ekranie OPCJE po ukończeniu gry.
+P021	Zbierz wszystkie siedem!
+P022	Zapisać postęp?
+P023	Dane zapisane.
+P024	Dalej czeka boss.
+P025	Koniecznie zapisz grę.
+P026	Zapisać tutaj?
+P027	Gra została zapisana.
+P028	Twoja [Moc skoku] wzrosła!
+P029	Możesz teraz zwiedzać miejsca, których wcześniej nie widziałeś.
+P030	Zapisać grę?
+P031	Ten twardy blok nazywa się [Gashi-gashi].
+P032	Nie rozbijesz go bez dostatecznej siły ognia.
+P033	OK. Zapis zakończony.
+P034	Drzwi są zamknięte, jak widzisz.
+P035	Gdzieś tu musi być [Przełącznik].
+P036	Gra zapisana.
+P037	Znalazłeś [Księgę Galerii nr 2]!
+P038	Gotowe.
+P039	Ta niebieska kulka nazywa się [Poyo-Poyo].
+P040	Jeśli na nią wskoczysz, odbijesz się bardzo wysoko!
+P041	Gotowe!
+P042	Strzałkami możesz też zmienić tor lotu.
+P043	Oczywiście, jeśli dobrze wyczujesz moment.
+P044	Zapis zakończony.
+P045	Twoja [Moc ognia] wzrosła!
+P046	Twój ogień leci dalej i jest dwa razy silniejszy.
+P047	Zapisać postęp?
+P048	Zakończono.
+P049	Płomień zapali się, gdy skierujesz ogień na [Świecznik].
+P050	Gdy wszystkie będą zapalone...
+P051	Na szczycie tego klifu są dwa [Złote Kamienie Many].
+P052	Na razie nie możesz ich dosięgnąć.
+P053	Przypomnienie: [Umiejętność 1]:
+P054	Bieg wykonasz, naciskając dwa razy klawisz kierunku.
+P055	Przypomnienie: [Umiejętność 2]:
+P056	Przyciskiem ognia wystrzelisz dwie kule ognia.
+P057	Znalazłeś [Księgę Galerii nr 3]!
+P058	Uważaj na głowę!
+P059	Jeśli wpadniesz do wody, koniec gry!
+P060	Stąpaj bardzo ostrożnie.
+P061	Drzwi otworzą się, gdy naciśniesz wszystkie przełączniki.
+P062	[Skokiem od ściany] wejdziesz wyżej.
+P063	Naciśnij skok, dotykając ściany, aby wykonać skok od ściany.
+P064	Tędy do komnaty bossa.
+P065	Szykuj się do walki!
+P066	Jeden z tych [Kamieni Many] jest fałszywy.
+P067	Jeśli się dobrze przyjrzysz, zauważysz różnicę.
+P068	Poprawna odpowiedź to [NNY].
+P069	Pomyśl o tym.
+P070	Przez tę bramę przejdziesz dzięki [Chmurze].
+P071	Gdy ją masz, naciśnij [Dół] podczas skoku, aby się przemienić.
+P072	To także ukryje cię przed wrogami.
+P073	Możesz się teraz zamaskować jako [Chmura].
+P074	Naciśnij [Dół] podczas skoku, aby się przemienić.
+P075	Powrót do normalnej postaci trwa, więc używaj tego z rozwagą.
+P076	[HenaHena] drżą.
+P077	Te drzwi otworzą się, gdy je zniszczysz.
+P078	Ogień im nie szkodzi...
+P081	Znalazłeś [Księgę Galerii nr 4]!
+P082	Ta droga jest dla początkujących.
+P083	Przypomnienie: [Umiejętność 3]:
+P084	Przypomnienie: [Umiejętność 4]:
+P085	Naciśnij [Dół] podczas skoku, aby zmienić się w chmurę.
+P086	Przypomnienie: [Umiejętność 4b]:
+P087	Znalazłeś [Księgę Galerii nr 5]!
+P088	Ta czerwona kulka nazywa się [Boyo-Boyo].
+P089	Zbliżaj się ostrożnie.
+P090	Spróbuj użyć [Chmury].
+P091	Użyj [Chmury], Luke...
+P092	To bez sensu, nawet jeśli będziesz pchać.
+P093	Znalazłeś [Księgę Galerii nr 6]!
+P094	Ten twardy blok nazywa się [Goti-goti].
+P095	Podpowiedź: użyj [Chmury].
+P096	[Dodo] znika, gdy w niego strzelisz.
+P097	Najłatwiej go zranić, gdy się pojawia.
+P098	Wykorzystaj tę chwilę, by go zabić!
+P099	Radzę wypróbować [Chmurę].
+P100	Daj szansę [Chmurze].
+P101	Na pewno chcesz zapisać?
+P102	Zapis udany.
+P103	Ta okrągła rzecz nazywa się [GoroGoro].
+P104	Można ją toczyć, strzelając do niej.
+P105	Coś tam jest na górze.
+P106	Pewnie tam dotrzesz, jeśli zdobyłeś [Nietoperza].
+P107	A tak przy okazji...
+P108	Jeśli naciśniesz w górę podczas skoku, przemienisz się.
+P109	Lataj, stukając w przycisk skoku!
+P110	Nie próbuj dostać się do tamtej komnaty skokiem. To po prostu nie zadziała.
+P111	Ale z [Nietoperzem]...
+P112	A tak przy okazji.
+P113	Spróbuj tu [Chmury]..
+P114	Wykorzystaj wroga na swoją korzyść w tej komnacie.
+P115	Podpowiedź: [Chmura].
+P116	Znalazłeś [Księgę Galerii nr 7]!
+P117	Akuji zyskał umiejętność przemiany w [Nietoperza]!
+P118	Naciśnij [Górę] podczas skoku, aby się przemienić.
+P119	Naciskaj wielokrotnie klawisz [Skok], aby latać.
+P120	Akuji pozostanie zamaskowany, dopóki nie uderzy w ścianę.
+P121	Ogień Akuji ładuje się, gdy trzymasz klawisz [Ogień].
+P122	Przy pełnym naładowaniu Akuji wystrzeli potężny płomień.
+P123	[Przebija wrogów i niszczy niektóre obiekty].
+P124	[1]
+P125	[2]
+P126	[3]
+P127	[4]
+P128	[5]
+P129	Drzwi otworzą się, gdy wszyscy wrogowie zostaną zgładzeni.
+P130	Ale to na nic, jeśli nie pokonasz ich w ustalonej kolejności!
+P131	Za tymi drzwiami czeka [Bohater].
+P132	Nadeszła godzina rozrachunku!
+P133	Zyskałeś umiejętność przemiany w [Nietoperza]!
+P134	Pozostaniesz zamaskowany, dopóki nie uderzysz w ścianę.
+P135	Twój ogień ładuje się, gdy trzymasz klawisz [Ogień].
+P136	Przy pełnym naładowaniu wystrzelisz potężny płomień.
+P137	Przebija wrogów i niszczy niektóre obiekty.
+P138	↑ Wyjście z labiryntu.

@@ -2,6 +2,7 @@
 #include "vmcode.h"
 #include "platform.h"
 #include "font.h"
+#include "lang.h"
 #include <math.h>
 
 void script_next(void); void fade_start(int dir); int fade_active(void);
@@ -36,7 +37,11 @@ void item_screen_start(void)
     int32_t evi = Vi(SL(0x46ce7c)); int32_t ob = EVARR(evi)->obj;
     int id = O[ob][6];
     uint32_t names = SL(0x46d1ec);
-    char msg[160]; snprintf(msg, sizeof msg, "%s%s%s", vm_str(0x4568b0), vm_str(Vu(names + id * 4)) ? vm_str(Vu(names + id * 4)) : "", vm_str(0x4568bc));
+    char msg[200], nm[100];
+    { const char *n0 = vm_str(Vu(names + id * 4)); snprintf(nm, sizeof nm, "%s", n0 ? n0 : ""); char *a = nm; while (*a == ' ') a++; memmove(nm, a, strlen(a) + 1);
+      size_t l = strlen(nm); while (l && nm[l - 1] == ' ') nm[--l] = 0; }
+    { const char *tpl = L("[%s] is discovered!"); char *pc = strstr(tpl, "%s");
+      if (pc) { snprintf(msg, sizeof msg, "%.*s%s%s", (int)(pc - tpl), tpl, nm, pc + 2); } else snprintf(msg, sizeof msg, "[%s] is discovered!", nm); }
     Vu(SL(0x46cff4)) = vm_str_new(msg); Vu(SL(0x46cff8)) = 0; Vu(SL(0x46cffc)) = 0;
     Vi(SL(0x46cd00)) = 1; Vi(SL(0x46cda0)) = 1;
     if (id == 0 && SV32(0x11cc) == 0) SV32(0x11cc) = 1;
@@ -53,7 +58,7 @@ void item_step_draw(void)
     if (Vi(SL(0x46cda0)) == 1) {
         pic_draw(0, 0, 0);
         const char *m = vm_str(Vu(SL(0x46cff4)));
-        if (m) ttf_text((320 - (int)strlen(m) * 6) >> 1, 0xd8, m, rgb565(255, 255, 255), rgb565(0, 0, 255));
+        if (m) { char mm[200]; snprintf(mm, sizeof mm, "%s", m); char *q = mm; while (*q == ' ') q++; ttf_text_fit((320 - ttf_width_fit(q, 308)) >> 1, 0xd8, q, rgb565(255, 255, 255), rgb565(0, 0, 255), 308); }
     }
     if (!music_busy()) {
         music_restore();
@@ -189,8 +194,8 @@ void ending_step(void)
             if (Vi(pn + IDX * 4 - 4) != -1) pic_draw_rect(0x28, 8, 0, 0, 0xf0, 0xb4);
             int t = Vi(ti + IDX * 4 - 4);
             const char *a = vm_str(Vu(strs + t * 4)), *b2 = vm_str(Vu(strs + t * 4 + 4));
-            if (a) ttf_text(0x38, 200, a, fillc, outl);
-            if (b2) ttf_text(0x38, 0xd8, b2, fillc, outl);
+            if (a) ttf_text_fit(0x38, 200, a, fillc, outl, 250);
+            if (b2) ttf_text_fit(0x38, 0xd8, b2, fillc, outl, 250);
         }
     }
 }

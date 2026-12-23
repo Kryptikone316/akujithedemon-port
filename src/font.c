@@ -50,12 +50,22 @@ int font_init(const char *path)
 /* This handheld's CPU now and then returns a wrong float result (see the SF3500 notes), and a glyph is rasterised once and kept for
  * good: one bad render would leave a letter missing for the whole run (seen: the R of "README"). So each glyph is rendered
  * until two renders agree, and an empty render of a letter that has ink is never accepted. */
+/* a second font (Chinese/Japanese letters) fills in what the main font does not have */
+static stbtt_fontinfo FI2[2]; static unsigned char *FB2[2]; static float FS2[2]; static int cjk_pref;   /* slot 0 Chinese, 1 Japanese */
+static const float SQF[4] = {1.0f, 0.88f, 0.78f, 0.68f};   /* horizontal squeeze steps, for a line that is a little too long */
+static int SQ;
+static stbtt_fontinfo *font_for(int cp, float *scale)
+{
+    if (stbtt_FindGlyphIndex(&FI, cp)) { *scale = FS; return &FI; }
+    for (int k = 0; k < 2; k++) { int s = k ? 1 - cjk_pref : cjk_pref; if (FB2[s] && stbtt_FindGlyphIndex(&FI2[s], cp)) { *scale = FS2[s]; return &FI2[s]; } }
+    return NULL;
+}
 static void render_glyph(int cp, Glyph *g)
 {
     memset(g, 0, sizeof *g);
-    int gi = stbtt_FindGlyphIndex(&FI, cp);
-    if (!gi) return;
-    g->bm = stbtt_GetGlyphBitmap(&FI, FS, FS, gi, &g->w, &g->h, &g->xo, &g->yo);
+    float sc; stbtt_fontinfo *fi = font_for(cp, &sc); if (!fi) return;
+    int gi = stbtt_FindGlyphIndex(fi, cp);
+    g->bm = stbtt_GetGlyphBitmap(fi, sc * SQF[SQ], sc, gi, &g->w, &g->h, &g->xo, &g->yo);
 }
 static int same_glyph(const Glyph *a, const Glyph *b)
 {
@@ -67,14 +77,16 @@ static void free_glyph(Glyph *g) { if (g->bm) stbtt_FreeBitmap(g->bm, NULL); g->
 static Glyph *glyph(int cp)
 {
     if (cp < 32 || cp == 0x7f) cp = '?';
-    unsigned h = (unsigned)cp * 2654435761u >> 20 & (GT_N - 1);
+    float sc; stbtt_fontinfo *fi = font_for(cp, &sc);
+    if (!fi) { if (cp == '?') return &GT[0]; return glyph('?'); }                  /* no such letter in any font */
+    int key = cp | SQ << 24 | cjk_pref << 27;
+    unsigned h = (unsigned)key * 2654435761u >> 20 & (GT_N - 1);
     for (int n = 0; n < GT_N; n++, h = (h + 1) & (GT_N - 1)) {
         Glyph *g = &GT[h];
-        if (g->cp == cp) return g;
+        if (g->cp == key) return g;
         if (g->cp) continue;
-        int gi = stbtt_FindGlyphIndex(&FI, cp);
-        if (!gi && cp != '?') return glyph('?');                  /* no such letter in the font */
-        int adv, lsb; stbtt_GetGlyphHMetrics(&FI, gi, &adv, &lsb);
+        int gi = stbtt_FindGlyphIndex(fi, cp);
+        int adv, lsb; stbtt_GetGlyphHMetrics(fi, gi, &adv, &lsb);
         int ink = cp != ' ' && cp != 0xa0 && cp != 0x3000;
         Glyph a, b; render_glyph(cp, &a);
         for (int tries = 0; tries < 8; tries++) {
@@ -83,12 +95,26 @@ static Glyph *glyph(int cp)
             font_retries++; fprintf(stderr, "font: glyph U+%04X rendered differently (try %d)\n", cp, tries + 1);
             free_glyph(&a); a = b;                     /* keep the newest render and compare it with the next */
         }
-        *g = a; g->cp = cp; g->adv = (int)(adv * FS + 0.5f); if (!g->adv) g->adv = 1;
+        *g = a; g->cp = key; g->adv = (int)(adv * sc * SQF[SQ] + 0.5f); if (!g->adv) g->adv = 1;
         return g;
     }
     return &GT[0];
 }
 
+static int cjk_font[2];
+int font_has_cjk(int slot) { return cjk_font[slot & 1]; }
+void font_cjk_prefer(int slot) { cjk_pref = slot & 1; }
+int font_init_cjk(const char *path, int slot)
+{
+    slot &= 1;
+    FILE *f = fopen(path, "rb"); if (!f) return -1;
+    fseek(f, 0, SEEK_END); long n = ftell(f); fseek(f, 0, SEEK_SET);
+    unsigned char *b = malloc(n); if (fread(b, 1, n, f) != (size_t)n) { fclose(f); free(b); return -1; }
+    fclose(f);
+    if (!stbtt_InitFont(&FI2[slot], b, 0)) { free(b); return -1; }
+    FB2[slot] = b; FS2[slot] = stbtt_ScaleForMappingEmToPixels(&FI2[slot], PX);
+    cjk_font[slot] = 1; return 0;
+}
 void font_warm(void) { for (int c = 32; c < 127; c++) glyph(c); }   /* render the plain alphabet up front, so any retry shows in the log */
 
 int ttf_width(const char *s) { int w = 0; if (!FB) return 0; for (int c; (c = utf8_next(&s)); ) w += glyph(c)->adv; return w; }
@@ -119,3 +145,14 @@ void ttf_text(int x, int y, const char *s, uint16_t fill, uint16_t outline)
     draw_run(x, y - 1, s, outline); draw_run(x, y + 1, s, outline);
     draw_run(x, y, s, fill);
 }
+
+/* a line that is a little too long for its place is squeezed sideways instead of running out of it */
+void ttf_text_fit(int x, int y, const char *s, uint16_t fill, uint16_t outline, int maxw)
+{
+    if (!FB || !s || !*s) return;
+    int q = 0; SQ = 0;
+    while (q < 3 && ttf_width(s) > maxw) { q++; SQ = q; }
+    ttf_text(x, y, s, fill, outline);
+    SQ = 0;
+}
+int ttf_width_fit(const char *s, int maxw) { int q = 0, w; SQ = 0; while ((w = ttf_width(s)) > maxw && q < 3) { q++; SQ = q; } SQ = 0; return w; }

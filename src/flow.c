@@ -4,6 +4,7 @@
 #include "vmcode.h"
 #include "platform.h"
 #include "font.h"
+#include "lang.h"
 
 void fade_start(int dir); int fade_active(void);
 void script_step(void); void msgbox_step_draw(void); void item_step_draw(void);
@@ -17,7 +18,8 @@ int input_pressed_ok(void);
 static void text(int x, int y, int style, const char *s, int center)           /* FUN_004511ec */
 {
     if (!s) return;
-    if (center) x = (320 - (int)strlen(s) * 8) / 2;
+    extern int font_text_width(const char *);
+    if (center) x = (320 - font_text_width(s)) / 2;
     font_text(x, y, style, s);
 }
 static void fill_black(void) { gfx_clear(0); }
@@ -70,7 +72,7 @@ void settings_save(void)
 {
     uint8_t *cfg = VMP(SL(0x46d0e8));
     FILE *f = fopen(fs_file_path("settings.txt", G_dir), "w"); if (!f) return;
-    fprintf(f, "level %d\nse_volume %d\nmusic_volume %d\nunlocked", *(int32_t *)(cfg + 4), *(int32_t *)(cfg + 0x24), music_level);
+    fprintf(f, "language %s\nlevel %d\nse_volume %d\nmusic_volume %d\nunlocked", LANGS[lang_current()].code, *(int32_t *)(cfg + 4), *(int32_t *)(cfg + 0x24), music_level);
     for (int i = 0; i < 7; i++) fprintf(f, " %d", cfg[0x1c + i] ? 1 : 0);      /* what the ending unlocked: Normal/Hard ranks ... */
     fprintf(f, "\ngallery");
     for (int i = 0; i < 7; i++) fprintf(f, " %d", cfg[0x2c + i] ? 1 : 0);
@@ -90,6 +92,7 @@ void settings_load(void)
                 for (int i = 0; i < 7; i++) { if (fscanf(f, "%d", &v) != 1) break; cfg[base + i] = v ? 1 : 0; }
                 continue;
             }
+            if (!strcmp(k, "language")) { char lc[16]; if (fscanf(f, "%15s", lc) == 1) lang_set_code(lc); continue; }
             if (fscanf(f, "%d", &v) != 1) break;
             if (!strcmp(k, "level") && v >= 0 && v <= 2) *(int32_t *)(cfg + 4) = v;
             else if (!strcmp(k, "se_volume") && v >= 0 && v <= 10) *(int32_t *)(cfg + 0x24) = v;
@@ -109,18 +112,20 @@ static void options(void)
     text(0, 0x20, 2, S(0x462df8), 1);
     text(0x28, 0x38, 2, S(0x462e0c), 0);
     text(0x28, 0x48, 2, S(0x462eb0), 0);
-    text(0x28, 0x58, 2, "MUSIC VOLUME", 0);
-    text(0x28, 0x68, 1, S(0x462ec4), 0);
-    text(0x28, 0x78, 2, S(0x462ed4), 0);
+    text(0x28, 0x58, 2, L("MUSIC VOLUME"), 0);
+    text(0x28, 0x68, 2, L("LANGUAGE"), 0);
+    text(0x28, 0x78, 1, S(0x462ec4), 0);
+    text(0x28, 0x88, 2, S(0x462ed4), 0);
     {   uint32_t nm = Vu(SL(0x46d1a0) + *level * 4); int st = Vi(SL(0x46d348) + *level * 4);
         text(0xe8, 0x38, st, S(nm) ? S(nm) : LEVELS[*level], 0); }
     char b[16]; snprintf(b, sizeof b, "%3d%%", *vol * 10);
     text(0xe8, 0x48, 0, b, 0);
     snprintf(b, sizeof b, "%3d%%", music_level * 10);
     text(0xe8, 0x58, 0, b, 0);
+    text(0xd0, 0x68, 0, lang_name(lang_current()), 0);
     uint32_t gn = Vu(SL(0x46d010) + *gal * 4);
-    text(0xe8, 0x68, 2, S(gn), 0);
-    if (cfg[*gal + 0x2c] == 1) text(0x108, 0x68, 0, S(0x462f04), 0); else text(0x108, 0x68, 2, S(0x462f10), 0);
+    text(0xe8, 0x78, 2, S(gn), 0);
+    if (cfg[*gal + 0x2c] == 1) text(0x108, 0x78, 0, S(0x462f04), 0); else text(0x108, 0x78, 2, S(0x462f10), 0);
     text(0xe0, (G_sel * 2 + 7) * 8, 1, S(0x462f1c), 0);
     int dx = IN32(0), dy = IN32(4);
     if (INP[0x10] == 0) {
@@ -129,18 +134,23 @@ static void options(void)
         case 0: if (dx && *level + dx >= 0 && *level + dx <= 2) { sound_play(1); *level += dx; settings_save(); } break;
         case 1: if (dx && *vol + dx >= 0 && *vol + dx <= 10) { sound_play(1); *vol += dx; audio_set_volume(*vol * 10); settings_save(); } break;
         case 2: if (dx && music_level + dx >= 0 && music_level + dx <= 10) { sound_play(1); music_level += dx; music_set_volume(music_level * 10); settings_save(); } break;
-        case 3: if (dx && *gal + dx >= 0 && *gal + dx <= 6) { sound_play(0); *gal += dx; } break;
+        case 3: if (dx) {
+                int i = lang_current();
+                do { i = (i + dx + NLANGS) % NLANGS; } while (!lang_available(i));
+                sound_play(1); lang_set(i); settings_save();
+            } break;
+        case 4: if (dx && *gal + dx >= 0 && *gal + dx <= 6) { sound_play(0); *gal += dx; } break;
         }
-        G_sel += dy; if (G_sel < 0) G_sel = 4; if (G_sel > 4) G_sel = 0;
+        G_sel += dy; if (G_sel < 0) G_sel = 5; if (G_sel > 5) G_sel = 0;
     }
     if (input_pressed_ok()) {
-        if (G_sel == 3) {
+        if (G_sel == 4) {
             if (cfg[*gal + 0x2c] == 1) {
                 char nm[32]; snprintf(nm, sizeof nm, "omake%.02d.bmp", *gal + 1);
                 pic_load(nm); sound_play(1); G_sub = 2;
             } else sound_play(2);
         }
-        if (G_sel == 4) { sound_play(1); G_sub = 0; G_sel = 2; }
+        if (G_sel == 5) { sound_play(1); G_sub = 0; G_sel = 2; }
     }
 }
 
@@ -167,7 +177,7 @@ static void title(void)                                                         
     } else if (G_sub == 1) options();
     else if (G_sub == 2) {
         pic_draw(0, 0, 0x11);
-        if (input_pressed_ok()) { pic_free(); G_sub = 1; G_sel = 3; }
+        if (input_pressed_ok()) { pic_free(); G_sub = 1; G_sel = 4; }
     }
 }
 
@@ -206,8 +216,8 @@ draw:
     {
         int ti = Vi(txt + IDX * 4 - 4);
         const char *a = S(Vu(strs + ti * 4)), *b = S(Vu(strs + ti * 4 + 4));
-        if (a) ttf_text(0x38, 200, a, fillc, outl);
-        if (b) ttf_text(0x38, 0xd8, b, fillc, outl);
+        if (a) ttf_text_fit(0x38, 200, a, fillc, outl, 250);
+        if (b) ttf_text_fit(0x38, 0xd8, b, fillc, outl, 250);
     }
     return ret;
 }
@@ -240,8 +250,8 @@ static void pause_menu(void)
      * "CTRL+R ... RESET" and "ESC ... EXIT" key hints are for the PC keyboard and are left out */
     char row[5][40];
     snprintf(row[0], sizeof row[0], "%s", S(0x4620d4) ? S(0x4620d4) : "CONTINUE");
-    snprintf(row[1], sizeof row[1], "SE VOLUME %3d%%", *vol * 10);
-    snprintf(row[2], sizeof row[2], "MUSIC VOLUME %3d%%", music_level * 10);
+    snprintf(row[1], sizeof row[1], "%s %3d%%", L("SE VOLUME"), *vol * 10);
+    snprintf(row[2], sizeof row[2], "%s %3d%%", L("MUSIC VOLUME"), music_level * 10);
     snprintf(row[3], sizeof row[3], "%s", S(0x4620e8) ? S(0x4620e8) : "RESET");
     snprintf(row[4], sizeof row[4], "%s", S(0x4620f8) ? S(0x4620f8) : "EXIT");
     for (int i = 0; i < 5; i++) text(0, 0x38 + i * 0x14, 2, row[i], 1);

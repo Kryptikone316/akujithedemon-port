@@ -1,0 +1,193 @@
+U01	YENİ OYUN
+U02	DEVAM ET
+U03	SEÇENEKLER
+U04	ÇIKIŞ
+U05	- SEÇENEKLER -
+U06	ZORLUK
+U07	EFEKT SESİ
+U08	MÜZİK SESİ
+U09	DİL
+U10	GALERİ
+U11	AÇIK
+U12	KAPALI
+U13	KOLAY
+U14	NORMAL
+U15	ZOR
+U16	SÜRE
+U17	MANA
+U18	---- SONUÇ ----
+U19	YENİDEN BAŞLAT
+U20	Evet
+U21	Hayır
+U22	[%s] keşfedildi!
+U23	Ateş Etme
+U24	Ateş+
+U25	Şarj
+U26	Yüksek Zıplama
+U27	Atılma
+U28	Duvar Zıplaması
+U29	Bulut
+U30	Yarasa
+U31	Bir Şeytan bu diyarı yönetirdi...
+U32	adı Akuji'ydi.
+U33	Akuji yaramazlığı severdi...
+U34	Bu halk için dert olmuştu!
+U35	Sonra bir gün büyük bir kahraman
+U36	bu ülkeyi ziyaret etti..
+U37	Uzun bir savaştan sonra Akuji
+U38	bu Kahraman tarafından yenildi.
+U39	Kahraman ülkede göklere çıkarıldı
+U40	ve kral oldu.
+U41	Akuji'nin güçleri dokuz taşa
+U42	mühürlendi....
+U43	Kendisi de karanlık bir
+U44	Labirent'e sürüldü.
+U45	Neyse...
+U46	Akuji'nin kahramandan intikam
+U47	alabilmesi için dokuz gücünü bu
+U48	yeraltı labirentinde
+U49	bulması gerek!
+U50	Akuji son mührü kırınca
+U51	ışık onu sardı...
+U52	Eski haline dönüyor!
+U53	Neler oluyor?!?
+U54	Sadece boynuzları büyümüş..!
+U55	Akuji bir ders aldı.
+U56	İğrenerek, artık yaramazlık
+U57	yapmamaya karar verdi.
+P001	[Kahraman] seni yakaladı! Kaçmak için [9 Gücünü] bulmalısın!
+P002	Bunlar [Mana Taşları].
+P003	Yeterince toplarsan can çubuğun uzar.
+P004	Bir yöne 2 kez basarsan [Atılma] yapabilirsin.
+P005	Hemen dene!
+P006	Artık burada değiller...
+P007	Bu kapıyı açmak için "S" derecesi gerekir.
+P008	Oyun kaydedilsin mi?
+P009	Oyunun kaydedildi.
+P010	[Şeytan Heykeli] ile konuşursan oyunu kaydedebilirsin.
+P011	İlerisi tehlikeli, oyunu kaydetsen iyi olur.
+P012	Oyun kaydedilsin mi?
+P013	Yeşil gözlere [Herohero] denir.
+P014	Belirli bir eşya olmadan yanlarından geçemezsin...
+P015	Artık Ateş tuşuyla ateş edebilirsin.
+P016	Bir düşmanı yenince bazen [İyileştirme Eşyası] bırakır.
+P017	Düğmeyi erken bırakarak zıplamayı ayarlayabilirsin.
+P018	Kaydedilsin mi?
+P019	[Galeri Kitabı #1] buldun!
+P020	Oyunu bitirdikten sonra SEÇENEKLER ekranına bak.
+P021	Yedisini de topla!
+P022	İlerleme kaydedilsin mi?
+P023	Veriler kaydedildi.
+P024	İlerde bir boss var.
+P025	Oyunu kaydettiğinden emin ol.
+P026	Burada kaydedilsin mi?
+P027	Oyun kaydedildi.
+P028	[Zıplama Gücün] arttı!
+P029	Artık daha önce görmediğin yerleri keşfedebilirsin.
+P030	Oyun kaydedilsin mi?
+P031	Bu sert bloğa [Gashi-gashi] denir.
+P032	Yeterli ateş gücü olmadan onu kıramazsın.
+P033	Tamam. Kayıt tamamlandı.
+P034	Gördüğün gibi kapı kilitli.
+P035	Burada bir yerde bir [Anahtar] olmalı.
+P036	Oyun kaydedildi.
+P037	[Galeri Kitabı #2] buldun!
+P038	Tamam.
+P039	Bu mavi topağa [Poyo-Poyo] denir.
+P040	Üstüne zıplarsan çok yükseğe sıçrarsın!
+P041	Tamam!
+P042	Ok tuşlarıyla yörüngeni de değiştirebilirsin.
+P043	Yani zamanlamayı tutturursan.
+P044	Kayıt tamamlandı.
+P045	[Ateş Gücün] arttı!
+P046	Ateşin daha uzağa gidiyor ve artık iki kat güçlü.
+P047	İlerleme kaydedilsin mi?
+P048	Bitti.
+P049	[Şamdan]a ateş tutarsan bir alev yanar.
+P050	Hepsi yandığında...
+P051	Bu uçurumun tepesinde iki [Altın Mana Taşı] var.
+P052	Şu an onlara ulaşamazsın.
+P053	[Yetenek 1] tekrarı:
+P054	Yön tuşuna iki kez basarsan Atılma yapabilirsin.
+P055	[Yetenek 2] tekrarı:
+P056	Ateş düğmesi iki ateş topu fırlatır.
+P057	[Galeri Kitabı #3] buldun!
+P058	Başına dikkat et!
+P059	Suya düşersen oyun biter!
+P060	Çok dikkatli ilerle.
+P061	Tüm anahtarlara basılırsa kapı açılır.
+P062	[Duvar Zıplaması] ile daha yükseğe çıkabilirsin.
+P063	Duvara değerken zıplama düğmesine basarak duvar zıplaması yap.
+P064	Boss odasına bu yoldan gidilir.
+P065	Dövüşe hazırlan!
+P066	Bu [Mana Taşları]ndan biri sahte.
+P067	Dikkatli bakarsan farkı görebilirsin.
+P068	Doğru cevap [NNY].
+P069	Bir düşün.
+P070	Bu kapıdan [Bulut] ile geçebilirsin.
+P071	Ona sahipken zıplarken [Aşağı] tuşuna bas, dönüşürsün.
+P072	Bu seni düşmanlardan da gizler.
+P073	Artık [Bulut] kılığına girebilirsin.
+P074	Dönüşmek için zıplarken [Aşağı] tuşuna bas.
+P075	Geri dönüşmek zaman alır, bu yüzden dikkatli kullan.
+P076	[HenaHena] titriyor.
+P077	Bunlar yok edilince bu kapı açılır.
+P078	Ateş onlara zarar vermez...
+P081	[Galeri Kitabı #4] buldun!
+P082	Bu yol yeni başlayanlar için.
+P083	[Yetenek 3] tekrarı:
+P084	[Yetenek 4] tekrarı:
+P085	Bulut olmak için zıplarken [Aşağı] tuşuna bas.
+P086	[Yetenek 4b] tekrarı:
+P087	[Galeri Kitabı #5] buldun!
+P088	Bu kırmızı topağa [Boyo-Boyo] denir.
+P089	Yaklaşırken dikkatli ol.
+P090	[Bulut]u kullanmayı dene.
+P091	[Bulut]u kullan, Luke...
+P092	İtsen bile faydasız.
+P093	[Galeri Kitabı #6] buldun!
+P094	Bu sert bloğa [Goti-goti] denir.
+P095	İpucu: [Bulut]u kullan.
+P096	[Dodo] ona ateş edersen kaybolur.
+P097	Yeniden belirirken en savunmasızdır.
+P098	Bu fırsatı onu öldürmek için kullan!
+P099	[Bulut]u denemeni öneririm.
+P100	[Bulut]a bir şans ver.
+P101	Kaydetmek istediğine emin misin?
+P102	Kayıt başarılı.
+P103	Bu yuvarlak şeye [GoroGoro] denir.
+P104	Ona ateş edersen yuvarlanır.
+P105	Orada yukarıda bir şey var.
+P106	[Yarasa]yı aldıysan muhtemelen oraya ulaşabilirsin.
+P107	Bu arada...
+P108	Zıplarken Yukarı'ya basarsan dönüşürsün.
+P109	Zıplama düğmesine tekrar tekrar basarak uç!
+P110	Şuradaki odaya zıplayarak çıkmaya çalışma. Olmaz.
+P111	Ama [Yarasa] olsaydı...
+P112	Bu arada.
+P113	Burada [Bulut]u dene..
+P114	Bu odada düşmanı kendi yararına kullan.
+P115	İpucu: [Bulut].
+P116	[Galeri Kitabı #7] buldun!
+P117	Akuji [Yarasa]ya dönüşme yeteneğini kazandı!
+P118	Dönüşmek için zıplarken [Yukarı] tuşuna bas.
+P119	Uçmak için [Zıplama] tuşuna tekrar tekrar bas.
+P120	Akuji bir duvara çarpana kadar kılıkta kalır.
+P121	[Ateş] tuşu basılı tutuldukça Akuji'nin ateş gücü dolar.
+P122	Tam dolunca Akuji güçlü bir alev püskürtebilir.
+P123	Ayrıca [düşmanları deler ve bazı nesneleri kırar].
+P124	[1]
+P125	[2]
+P126	[3]
+P127	[4]
+P128	[5]
+P129	Tüm düşmanlar yok edilirse kapı açılır.
+P130	Ama onları belirli bir sırayla yenmezsen işe yaramaz!
+P131	Burada [Kahraman] seni bekliyor.
+P132	Hesaplaşma saati geldi çattı!
+P133	[Yarasa]ya dönüşme yeteneğini kazandın!
+P134	Bir duvara çarpana kadar kılıkta kalırsın.
+P135	[Ateş] tuşu basılı tutuldukça ateş gücün dolar.
+P136	Tam dolunca güçlü bir alev püskürtebilirsin.
+P137	Düşmanları deler ve bazı nesneleri kırar.
+P138	↑ Labirent çıkışı.

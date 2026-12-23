@@ -1,0 +1,8 @@
+@code ja
+# Japanese: the game's own Japanese text is shown (from the player's original files); only the port's own words are here.
+[ui]
+MUSIC VOLUME = 音楽音量
+LANGUAGE = 言語
+Yes = はい
+No = いいえ
+TIME = TIME

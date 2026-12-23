@@ -15,6 +15,7 @@ cp "package-src/Akuji the Demon.sh" "$STAGE/"
 cp "$BIN" "$P/akuji.mipsel"
 cp package-src/run.sh package-src/README.txt package-src/NOTICE.md package-src/boxart.png "$P/"
 cp package-src/licenses/*.txt "$P/licenses/"
+mkdir -p "$P/lang"; for f in lang/*.txt lang/*.ttf; do cp "$f" "$P/lang/"; done
 cp english.ovl "$P/"; cp soundfont/TimGM6mb.sf2 "$P/soundfont.sf2"; cp "$FONT" "$P/font.ttf"
 cp package-src/boxart.png "$STAGE/.res/Akuji the Demon.png"
 echo "Copy the game's download (akuji.zip or akuji_ver101.zip) into this folder. See ../README.txt." > "$P/gamedata/PUT-THE-GAME-HERE.txt"

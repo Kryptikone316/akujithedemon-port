@@ -9,6 +9,7 @@ typedef struct { int w, h; uint16_t *px; } Image;   /* RGB565 */
 
 int  qda_open(const char *path);                       /* 0 = ok */
 void qda_close(void);
+void qda_reload(void);                                 /* re-decode loaded pictures (language switch) */
 Image *qda_image(const char *name);                    /* case-insensitive; cached; NULL if missing */
 
 extern uint16_t gfx_fb[320 * 240];

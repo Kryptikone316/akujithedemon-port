@@ -16,9 +16,14 @@ SETTING UP
   Nothing is installed or unpacked on the card: the port reads the game straight out of the download.
 
 LANGUAGE
-  The original is in Japanese. The port shows it in English: the text and the redrawn title, options and ending
-  pictures follow the English translation by Do-jin Nyuu (translator Nobuyuki), applied in memory to your copy
+  The original is in Japanese. The port shows it in English by default: the text and the redrawn title, options and
+  ending pictures follow the English translation by Do-jin Nyuu (translator Nobuyuki), applied in memory to your copy
   while the game starts. Your files are not changed. If your copy already has that English patch it is used as it is.
+  OPTION > LANGUAGE (left/right) switches between English, Deutsch, Espanol, Francais, Italiano, Polski,
+  Portugues (BR), Russian, Turkce, Simplified Chinese and Japanese. The Japanese choice shows your copy's own
+  Japanese text and pictures. The other translations were made for this port from the English text, are not
+  checked by native speakers, and will gladly take corrections: they are plain text files in the lang/ folder
+  (lang/en.tk.txt lists every message, with its number). The title, option and ending pictures stay as drawn.
 
 HOW TO PLAY
   Akuji must regain his power. Explore the Lost Underground, collect Mana (every set amount adds one to your life),
@@ -35,8 +40,8 @@ SAVING
   The game saves at the save points. Your save is kept in roms/ports/akujithedemon/save/, not in the game folder.
 
 OPTIONS
-  On the title screen, OPTION has GAME LEVEL, SE VOLUME, MUSIC VOLUME (the port's own, 0-100%), GALLERY and EXIT.
-  The level and both volumes are kept in save/settings.txt, with what the ending has unlocked.
+  On the title screen, OPTION has GAME LEVEL, SE VOLUME, MUSIC VOLUME (the port's own, 0-100%), LANGUAGE, GALLERY and EXIT.
+  The level, both volumes and the language are kept in save/settings.txt, with what the ending has unlocked.
 
 MUSIC
   The original plays MIDI files. The port plays them with soundfont.sf2 (TimGM6mb). You can put another

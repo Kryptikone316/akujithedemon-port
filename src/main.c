@@ -3,6 +3,7 @@
 #include "platform.h"
 #include "font.h"
 #include "overlay.h"
+#include "lang.h"
 void input_begin(uint32_t); void input_end(void);
 
 void world_init(void);
@@ -16,8 +17,22 @@ int main(int argc, char **argv)
     G_ovl_path = getenv("AKUJI_OVL");
     char root[640]; if (fs_open_game(argv[1], root, sizeof root)) { fprintf(stderr, "no game in %s\n", argv[1]); return 1; }
     if (data_init(root)) return 1;
-    game_init(root); settings_load();
+    game_init(root); { const char *ld = getenv("AKUJI_LANGDIR"); lang_init(ld ? ld : "."); } settings_load(); if (getenv("AKUJI_LANG")) lang_set_code(getenv("AKUJI_LANG"));
     font_init(getenv("AKUJI_FONT") ? getenv("AKUJI_FONT") : "/usr/share/fonts/liberation-fonts/LiberationSans-Regular.ttf");
+    if (getenv("AKUJI_TABLES")) {
+        uint32_t t[][2] = {{0x46d1ec, 12}, {0x46d010, 8}, {0x46d2f0, 6}, {0x46d1a0, 4}, {0x46cedc, 24}};
+        for (int k = 0; k < 5; k++) { printf("table %x\n", t[k][0]); for (uint32_t i = 0; i < t[k][1]; i++) { uint32_t a = Vu(SL(t[k][0]) + i * 4); printf("  %u %06x %s\n", i, a, a >= 0x451000 && a < 0x468000 ? (const char *)VMP(a) : "-"); } }
+        return 0;
+    }
+    if (getenv("AKUJI_STRDUMP")) {                       /* every Delphi string constant of the program: address, text */
+        for (uint32_t a = 0x451000; a < 0x470000; a += 4) {
+            if (Vu(a) != 0xffffffffu) continue;
+            uint32_t n = Vu(a + 4); if (n == 0 || n > 120 || Vb(a + 8 + n) != 0) continue;
+            int ok = 1; for (uint32_t i = 0; i < n; i++) { uint8_t c = Vb(a + 8 + i); if (c < 32 || c > 126) ok = 0; }
+            if (ok) printf("%06x %.*s\n", a + 8, (int)n, VMP(a + 8));
+        }
+        return 0;
+    }
     if (getenv("AKUJI_MSGDUMP")) {
         extern void msg_dump(const char *raw);
         for (int no = 0; no < 100; no++) {
@@ -27,7 +42,10 @@ int main(int argc, char **argv)
             else { snprintf(p, sizeof p, "%s/%s", root, rel); FILE *f = ci_fopen(p, "rb"); if (!f) continue;
                 fseek(f, 0, SEEK_END); n = ftell(f); fseek(f, 0, SEEK_SET); buf = malloc(n + 1); n = fread(buf, 1, n, f); buf[n] = 0; fclose(f); }
             printf("tk%03d\n", no);
-            for (char *ln = strtok(buf, "\n"); ln; ln = strtok(NULL, "\n")) { printf(" line:\n"); msg_dump(ln); }
+            int li = 0; for (char *ln = strtok(buf, "\n"); ln; ln = strtok(NULL, "\n"), li++) {
+                const char *tr = lang_tk(no, li); char u[4096];
+                if (!tr) { sjis_to_utf8(ln, u, sizeof u); tr = u; }
+                printf(" line %d:\n", li); msg_dump(tr); }
             free(buf);
         }
         return 0;

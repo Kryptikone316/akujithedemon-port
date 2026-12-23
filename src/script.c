@@ -5,6 +5,7 @@
 #include "vmcode.h"
 #include "platform.h"
 #include "font.h"
+#include "lang.h"
 
 #define NL 128
 static char *LN[NL]; static int nln, cur;
@@ -380,7 +381,7 @@ void msgbox_step_draw(void)                               /* FUN_00456038 */
             if (V_SEL < 0) V_SEL = 0; if (V_SEL > 1) V_SEL = 1;
         }
         if (++cur_cnt > 8) { cur_cnt = 0; cur_idx = (cur_idx + 1) & 1; cur_x = cur_idx << 4; }
-        ttf_text(0x70, by + 0x3c, "Yes         No", WHITE, OUTLN);
+        ttf_text(0x70, by + 0x3c, L("Yes"), WHITE, OUTLN); ttf_text(0xa4, by + 0x3c, L("No"), WHITE, OUTLN);
         if (sys) gfx_blit(sys, cur_x + 0x20, 0x10, 0x10, 0x10, V_SEL * 0x34 + 0x60, by + 0x3c, 1);
         if (input_pressed_ok()) {
             sound_play(1);

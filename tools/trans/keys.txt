@@ -1,0 +1,195 @@
+[ui]
+U01	NEW GAME
+U02	CONTINUE
+U03	OPTION
+U04	EXIT
+U05	- OPTION -
+U06	GAME LEVEL
+U07	SE VOLUME
+U08	MUSIC VOLUME
+U09	LANGUAGE
+U10	GALLERY
+U11	ON
+U12	OFF
+U13	EASY
+U14	NORMAL
+U15	HARD
+U16	TIME
+U17	MANA
+U18	---- RESULT ----
+U19	RESET
+U20	Yes
+U21	No
+U22	[%s] is discovered!
+U23	Firing
+U24	Fire Plus
+U25	Charging
+U26	Hi-Jumping
+U27	Dashing
+U28	Wall Jumping
+U29	Cloud
+U30	Bat
+U31	A Demon ruled this land...
+U32	his name was Akuji.
+U33	Akuji liked mischief...
+U34	This troubled the people!
+U35	Then, one day, a great hero
+U36	visited this country..
+U37	After much fighting, Akuji
+U38	was defeated by this Hero.
+U39	The Hero was praised through
+U40	-out the land and became King.
+U41	Akuji's powers were sealed
+U42	into nine stones....
+U43	And he was banished into a
+U44	dark Labyrinth.
+U45	Anyways.
+U46	In order for Akuji to
+U47	have his revenge on the hero
+U48	He must find his nine powers
+U49	in this underground labyrinth!
+U50	Light covered Akuji as
+U51	he broke the last seal...
+U52	He's transforming back!
+U53	What's going on?!?
+U54	His horns are all that grew..!
+U55	Akuji learned a lesson.
+U56	Disgusted, he decides to
+U57	not cause mischief anymore.
+[pages]
+P001	The [Hero] has captured you! You must find your [9 Powers] in order to escape!
+P002	These are [Mana Stones].
+P003	Collecting enough of these can increase your life meter.
+P004	If you push 2x in a direction, Then you can [Dash].
+P005	Try using it right away!
+P006	They're no longer here...
+P007	You need an "S" ranking to open this door.
+P008	Save Game?
+P009	Your game has been saved.
+P010	If you talk to the [Devil Statue], then you can Save your game.
+P011	You should save your game since it's dangerous up ahead.
+P012	Save your game?
+P013	The green eyes are called [Herohero].
+P014	You can't get past them without a certain item...
+P015	You can now shoot using the Fire key.
+P016	When you defeat an enemy, it will sometimes drop a [Recovery Item].
+P017	You can fine-tune your jump if you let go of the button earlier.
+P018	Wanna Save?
+P019	You found [Gallery Book #1]!
+P020	Check on the OPTION screen after you finish the game.
+P021	Collect all seven!
+P022	Save your progress?
+P023	Data Saved.
+P024	There's a boss up ahead.
+P025	Make sure to save your game.
+P026	Save here?
+P027	The game has been saved.
+P028	[Jump Power] has increased!
+P029	You can now explore areas that you haven't seen before.
+P030	Save game?
+P031	This hard block is called [Gashi-gashi].
+P032	You can't break it without sufficient firepower.
+P033	OK. Save Complete.
+P034	The door's locked, as you can see.
+P035	A [Switch] must be in here somewhere.
+P036	Game Saved.
+P037	You found [Gallery Book #2]!
+P038	Done.
+P039	This blue blob is called a [Poyo-Poyo].
+P040	If you jump on top of it you can bounce very high!
+P041	Done!
+P042	You can also change your trajectory with the arrow keys.
+P043	That is, if you time it just right.
+P044	Save Complete.
+P045	Your [Fire Power] has increased!
+P046	Your fire can travel further and is now twice as strong.
+P047	Save Progress?
+P048	Finished.
+P049	A flame will light up if fire is applied to the [Candle Holder].
+P050	When all of them are lit...
+P051	On the top of this cliff there are two [Golden Mana Stones].
+P052	You won't be able to reach them right now.
+P053	Review of [Ability 1]:
+P054	You can do a Dash if the Direction Key is pushed twice.
+P055	Review of [Ability 2]:
+P056	Dual fireballs can be shot out by pressing the fire button.
+P057	You found [Gallery Book #3]!
+P058	Watch your head!
+P059	If you fall in the water, it's game over!
+P060	Tread very carefully.
+P061	The door will open if all switches are pushed.
+P062	You can climb higher with the [Wall Jump].
+P063	Press the jump button while touching a wall to perform a wall jump.
+P064	This way to the Boss room.
+P065	Let's get ready to rumble!
+P066	One of these [Mana Stones] are a fake.
+P067	If you look closely enough then you can spot the difference.
+P068	The correct answer is [NNY].
+P069	Think about it.
+P070	You can pass this gate with the [Cloud].
+P071	When you have it, push [Down] while jumping to transform.
+P072	This will also disguise you from enemies.
+P073	You can now be disguised as a [Cloud].
+P074	Press [Down] while jumping to transform.
+P075	Since it takes time to transform back, use it carefully.
+P076	The [HenaHena] tremble.
+P077	This door will open when they are destroyed.
+P078	Fire will not harm them...
+P081	You found [Gallery Book #4]!
+P082	This way's for beginners.
+P083	Review of [Ability 3]:
+P084	Review of [Ability 4]:
+P085	Press [Down] while jumping to transform into a cloud.
+P086	Review of [Ability 4b]:
+P087	You found [Gallery Book #5]!
+P088	This red blob is called a [Boyo-Boyo].
+P089	be careful while approaching it.
+P090	Try using the [Cloud].
+P091	Use the [Cloud], Luke...
+P092	It's useless, even if you push.
+P093	You found [Gallery Book #6]!
+P094	This hard block is called [Goti-goti].
+P095	Hint: Use the [Cloud].
+P096	The [Dodo] will disappear if you shoot at it.
+P097	it's most vurnerable while it's still reappearing.
+P098	Use that chance to kill it!
+P099	I suggest you try the [Cloud].
+P100	Give the [Cloud] a shot.
+P101	Are you sure you want to save?
+P102	Save successful.
+P103	This round thing is called [GoroGoro].
+P104	It can be rolled around if you fire on it.
+P105	There's something up there.
+P106	You can probably reach it if you've obtained the [Bat].
+P107	By the way...
+P108	If you press Up while jumping, you will transform.
+P109	Fly by tapping the jump button!
+P110	Don't try to get to that room up there by jumping. It just won't work.
+P111	If you had the [Bat], though...
+P112	By the way.
+P113	Try the [Cloud] here..
+P114	Try using the enemy to your advantage in this room.
+P115	A hint is [Cloud].
+P116	You found [Gallery Book #7]!
+P117	Akuji has acquired the ability to transform into a [Bat]!
+P118	Press the [Up] key while jumping to perform the transformation.
+P119	Repeatedly tap the [Jump] key to fly.
+P120	Akuji will remain disguised until he hits a wall.
+P121	Akuji's fire power can be charged as the [Fire] key is held down.
+P122	When charged to the maximum, Akuji can fire a powerful flame.
+P123	It can also [penetrate enemies and break certain types of objects].
+P124	[1]
+P125	[2]
+P126	[3]
+P127	[4]
+P128	[5]
+P129	The door will open if all enemies are annihilated.
+P130	But, it's useless if you don't defeat them in a certain order!
+P131	Beyond here lies the [Hero].
+P132	The hour of reckoning is upon you!
+P133	You have acquired the ability to transform into a [Bat]!
+P134	You will remain disguised until you hit a wall.
+P135	Your fire power can be charged as the [Fire] key is held down.
+P136	When charged to the maximum, You can fire a powerful flame.
+P137	It can also penetrate enemies and break certain types of objects.
+P138	↑ Labyrinth exit.

@@ -1,0 +1,193 @@
+U01	NOVO JOGO
+U02	CONTINUAR
+U03	OPÇÕES
+U04	SAIR
+U05	- OPÇÕES -
+U06	DIFICULDADE
+U07	VOLUME DOS EFEITOS
+U08	VOLUME DA MÚSICA
+U09	IDIOMA
+U10	GALERIA
+U11	LIG
+U12	DESL
+U13	FÁCIL
+U14	NORMAL
+U15	DIFÍCIL
+U16	TEMPO
+U17	MANA
+U18	---- RESULTADO ----
+U19	REINICIAR
+U20	Sim
+U21	Não
+U22	[%s] descoberto!
+U23	Tiro
+U24	Fogo+
+U25	Carga
+U26	Pulo alto
+U27	Corrida
+U28	Pulo na parede
+U29	Nuvem
+U30	Morcego
+U31	Um demônio governava esta terra...
+U32	seu nome era Akuji.
+U33	Akuji gostava de travessuras...
+U34	Isso preocupava o povo!
+U35	Então, um dia, um grande herói
+U36	visitou este país..
+U37	Depois de muita luta, Akuji
+U38	foi derrotado pelo Herói.
+U39	O Herói foi aclamado em toda
+U40	a terra e se tornou rei.
+U41	Os poderes de Akuji foram
+U42	selados em nove pedras....
+U43	E ele foi banido para um
+U44	Labirinto sombrio.
+U45	Enfim...
+U46	Para que Akuji se vingue do
+U47	herói, ele precisa encontrar seus
+U48	nove poderes neste labirinto
+U49	subterrâneo!
+U50	A luz envolveu Akuji quando
+U51	ele quebrou o último selo...
+U52	Ele está voltando ao normal!
+U53	O que está acontecendo?!?
+U54	Só os chifres dele cresceram..!
+U55	Akuji aprendeu uma lição.
+U56	Enojado, ele decide não
+U57	fazer mais travessuras.
+P001	O [Herói] capturou você! Você precisa encontrar seus [9 Poderes] para escapar!
+P002	Estas são [Pedras de Mana].
+P003	Coletar o bastante delas aumenta sua barra de vida.
+P004	Se apertar 2x numa direção, você faz uma [Corrida].
+P005	Experimente agora mesmo!
+P006	Elas não estão mais aqui...
+P007	Você precisa do rank "S" para abrir esta porta.
+P008	Salvar o jogo?
+P009	Seu jogo foi salvo.
+P010	Fale com a [Estátua do Diabo] para salvar seu jogo.
+P011	Salve seu jogo, pois mais à frente é perigoso.
+P012	Salvar o jogo?
+P013	Os olhos verdes se chamam [Herohero].
+P014	Você não passa por eles sem um certo item...
+P015	Agora você pode atirar com a tecla de Fogo.
+P016	Ao derrotar um inimigo, ele às vezes solta um [Item de Recuperação].
+P017	Você controla o pulo soltando o botão mais cedo.
+P018	Salvar?
+P019	Você achou o [Livro da Galeria nº 1]!
+P020	Veja na tela OPÇÕES depois de terminar o jogo.
+P021	Colete os sete!
+P022	Salvar seu progresso?
+P023	Dados salvos.
+P024	Há um chefe mais à frente.
+P025	Não deixe de salvar seu jogo.
+P026	Salvar aqui?
+P027	O jogo foi salvo.
+P028	Seu [Poder de Pulo] aumentou!
+P029	Agora você pode explorar áreas que ainda não viu.
+P030	Salvar o jogo?
+P031	Este bloco duro se chama [Gashi-gashi].
+P032	Você não consegue quebrá-lo sem poder de fogo suficiente.
+P033	OK. Salvamento concluído.
+P034	A porta está trancada, como você pode ver.
+P035	Deve haver um [Interruptor] por aqui.
+P036	Jogo salvo.
+P037	Você achou o [Livro da Galeria nº 2]!
+P038	Pronto.
+P039	Esta gosma azul se chama [Poyo-Poyo].
+P040	Se pular em cima dela, você quica bem alto!
+P041	Pronto!
+P042	Você também pode mudar sua trajetória com as setas.
+P043	Isto é, se acertar o tempo.
+P044	Salvamento concluído.
+P045	Seu [Poder de Fogo] aumentou!
+P046	Seu fogo vai mais longe e agora é duas vezes mais forte.
+P047	Salvar progresso?
+P048	Concluído.
+P049	Uma chama acende se você atingir o [Candelabro] com fogo.
+P050	Quando todos estiverem acesos...
+P051	No topo deste penhasco há duas [Pedras de Mana Douradas].
+P052	Por enquanto você não consegue alcançá-las.
+P053	Revisão da [Habilidade 1]:
+P054	Você faz uma Corrida apertando a direção duas vezes.
+P055	Revisão da [Habilidade 2]:
+P056	O botão de fogo lança duas bolas de fogo.
+P057	Você achou o [Livro da Galeria nº 3]!
+P058	Cuidado com a cabeça!
+P059	Se cair na água, é fim de jogo!
+P060	Ande com muito cuidado.
+P061	A porta abre se todos os interruptores forem pressionados.
+P062	Com o [Pulo na parede] você sobe mais alto.
+P063	Aperte o botão de pulo tocando uma parede para fazer um pulo na parede.
+P064	Por aqui fica a sala do chefe.
+P065	Prepare-se para a luta!
+P066	Uma destas [Pedras de Mana] é falsa.
+P067	Se olhar bem de perto, você nota a diferença.
+P068	A resposta certa é [NNY].
+P069	Pense nisso.
+P070	Você passa por este portão com a [Nuvem].
+P071	Quando a tiver, aperte [Baixo] durante o pulo para se transformar.
+P072	Isso também disfarça você dos inimigos.
+P073	Agora você pode se disfarçar de [Nuvem].
+P074	Aperte [Baixo] durante o pulo para se transformar.
+P075	Voltar ao normal leva tempo, então use com cuidado.
+P076	Os [HenaHena] tremem.
+P077	Esta porta abre quando eles forem destruídos.
+P078	O fogo não os machuca...
+P081	Você achou o [Livro da Galeria nº 4]!
+P082	Este caminho é para iniciantes.
+P083	Revisão da [Habilidade 3]:
+P084	Revisão da [Habilidade 4]:
+P085	Aperte [Baixo] durante o pulo para virar uma nuvem.
+P086	Revisão da [Habilidade 4b]:
+P087	Você achou o [Livro da Galeria nº 5]!
+P088	Esta gosma vermelha se chama [Boyo-Boyo].
+P089	Tenha cuidado ao se aproximar.
+P090	Tente usar a [Nuvem].
+P091	Use a [Nuvem], Luke...
+P092	É inútil, mesmo empurrando.
+P093	Você achou o [Livro da Galeria nº 6]!
+P094	Este bloco duro se chama [Goti-goti].
+P095	Dica: use a [Nuvem].
+P096	O [Dodo] some se você atirar nele.
+P097	Ele fica mais vulnerável enquanto reaparece.
+P098	Aproveite para acabar com ele!
+P099	Sugiro que tente a [Nuvem].
+P100	Dê uma chance à [Nuvem].
+P101	Tem certeza de que quer salvar?
+P102	Salvo com sucesso.
+P103	Esta coisa redonda se chama [GoroGoro].
+P104	Ela rola se você atirar nela.
+P105	Tem algo lá em cima.
+P106	Você provavelmente chega lá se tiver o [Morcego].
+P107	A propósito...
+P108	Se apertar para cima durante o pulo, você se transforma.
+P109	Voe apertando o botão de pulo repetidamente!
+P110	Não tente chegar àquela sala lá em cima pulando. Simplesmente não funciona.
+P111	Mas com o [Morcego]...
+P112	A propósito.
+P113	Tente a [Nuvem] aqui..
+P114	Use o inimigo a seu favor nesta sala.
+P115	Uma dica: [Nuvem].
+P116	Você achou o [Livro da Galeria nº 7]!
+P117	Akuji adquiriu a habilidade de se transformar em [Morcego]!
+P118	Aperte a tecla [Cima] durante o pulo para se transformar.
+P119	Aperte a tecla [Pulo] repetidamente para voar.
+P120	Akuji fica disfarçado até bater numa parede.
+P121	O fogo de Akuji carrega enquanto a tecla [Fogo] é mantida pressionada.
+P122	Com a carga máxima, Akuji solta uma poderosa chama.
+P123	Ela [atravessa inimigos e quebra certos objetos].
+P124	[1]
+P125	[2]
+P126	[3]
+P127	[4]
+P128	[5]
+P129	A porta abre se todos os inimigos forem aniquilados.
+P130	Mas de nada adianta se você não os derrotar em uma certa ordem!
+P131	Além daqui está o [Herói].
+P132	A hora do acerto de contas chegou!
+P133	Você adquiriu a habilidade de se transformar em [Morcego]!
+P134	Você fica disfarçado até bater numa parede.
+P135	Seu fogo carrega enquanto a tecla [Fogo] é mantida pressionada.
+P136	Com a carga máxima, você solta uma poderosa chama.
+P137	Atravessa inimigos e quebra certos objetos.
+P138	↑ Saída do labirinto.

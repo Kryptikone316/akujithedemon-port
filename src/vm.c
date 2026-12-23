@@ -57,7 +57,13 @@ uint32_t vm_tmp_str(const char *s)
     if (tmp_next + need > tmp_hi) tmp_next = tmp_lo;
     uint32_t a = tmp_next; tmp_next += need; return put_str(a, s);
 }
-const char *vm_str(uint32_t a) { return a ? (const char *)VMP(a) : NULL; }
+const char *lang_vm_string(uint32_t addr, const char *raw);
+const char *vm_str(uint32_t a)
+{
+    if (!a) return NULL;
+    const char *r = (const char *)VMP(a), *t = lang_vm_string(a, r);
+    return t ? t : r;
+}
 
 /* the original reaches Delphi list objects through their virtual table; the only lists left in the translated code are
  * read-only string lists, which are not needed any more: kept as a stub */

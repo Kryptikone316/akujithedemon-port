@@ -61,6 +61,19 @@ Image *qda_image(const char *name)
     return NULL;
 }
 
+/* decode every loaded picture again (after the overlay was switched); the Image structs stay where they are, so pointers held elsewhere remain valid */
+void qda_reload(void)
+{
+    for (int i = 0; i < nents; i++) if (ents[i].loaded) {
+        uint16_t *old = ents[i].img.px;
+        Image n;
+        if (decode_bmp(qda_data + ents[i].off, ents[i].size, &n)) continue;
+        if (n.w == ents[i].img.w && n.h == ents[i].img.h) { memcpy(old, n.px, (size_t)n.w * n.h * 2); free(n.px); }
+        else { ents[i].img = n; free(old); }
+        ovl_fix_image(ents[i].name, &ents[i].img);
+    }
+}
+
 void gfx_clear(uint16_t c) { for (int i = 0; i < 320 * 240; i++) gfx_fb[i] = c; }
 
 void gfx_fillrect(int x, int y, int w, int h, uint16_t c)
