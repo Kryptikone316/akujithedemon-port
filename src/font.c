@@ -54,6 +54,7 @@ int font_init(const char *path)
 static stbtt_fontinfo FI2[2]; static unsigned char *FB2[2]; static float FS2[2]; static int cjk_pref;   /* slot 0 Chinese, 1 Japanese */
 static const float SQF[4] = {1.0f, 0.88f, 0.78f, 0.68f};   /* horizontal squeeze steps, for a line that is a little too long */
 static int SQ;
+int ttf_bold;                       /* menu text: every stroke one pixel wider, so it reads on a busy picture */
 static stbtt_fontinfo *font_for(int cp, float *scale)
 {
     if (stbtt_FindGlyphIndex(&FI, cp)) { *scale = FS; return &FI; }
@@ -66,6 +67,13 @@ static void render_glyph(int cp, Glyph *g)
     float sc; stbtt_fontinfo *fi = font_for(cp, &sc); if (!fi) return;
     int gi = stbtt_FindGlyphIndex(fi, cp);
     g->bm = stbtt_GetGlyphBitmap(fi, sc * SQF[SQ], sc, gi, &g->w, &g->h, &g->xo, &g->yo);
+    if (ttf_bold && g->bm && g->w > 0 && g->h > 0) {
+        int nw = g->w + 1; unsigned char *nb = calloc((size_t)nw * g->h, 1);
+        for (int j = 0; j < g->h; j++) for (int i = 0; i < nw; i++) {
+            int a = i < g->w ? g->bm[j * g->w + i] : 0, b = i > 0 ? g->bm[j * g->w + i - 1] : 0; nb[j * nw + i] = (unsigned char)(a > b ? a : b);
+        }
+        stbtt_FreeBitmap(g->bm, NULL); g->bm = nb; g->w = nw;
+    }
 }
 static int same_glyph(const Glyph *a, const Glyph *b)
 {
@@ -79,7 +87,7 @@ static Glyph *glyph(int cp)
     if (cp < 32 || cp == 0x7f) cp = '?';
     float sc; stbtt_fontinfo *fi = font_for(cp, &sc);
     if (!fi) { if (cp == '?') return &GT[0]; return glyph('?'); }                  /* no such letter in any font */
-    int key = cp | SQ << 24 | cjk_pref << 27;
+    int key = cp | SQ << 24 | cjk_pref << 27 | ttf_bold << 28;
     unsigned h = (unsigned)key * 2654435761u >> 20 & (GT_N - 1);
     for (int n = 0; n < GT_N; n++, h = (h + 1) & (GT_N - 1)) {
         Glyph *g = &GT[h];
@@ -95,7 +103,7 @@ static Glyph *glyph(int cp)
             font_retries++; fprintf(stderr, "font: glyph U+%04X rendered differently (try %d)\n", cp, tries + 1);
             free_glyph(&a); a = b;                     /* keep the newest render and compare it with the next */
         }
-        *g = a; g->cp = key; g->adv = (int)(adv * sc * SQF[SQ] + 0.5f); if (!g->adv) g->adv = 1;
+        *g = a; g->cp = key; g->adv = (int)(adv * sc * SQF[SQ] + 0.5f) + (ttf_bold ? 1 : 0); if (!g->adv) g->adv = 1;
         return g;
     }
     return &GT[0];

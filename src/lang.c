@@ -103,11 +103,11 @@ static void am_build(void)
         if (Vu(a) != 0xffffffffu) continue;
         uint32_t n = Vu(a + 4); if (n == 0 || n > 200 || Vb(a + 8 + n) != 0) continue;
         const char *s = (const char *)VMP(a + 8);
-        if (cur != 0 && lang_is_japanese() == 0) {                  /* a translation for this text? */
+        if (cur != 0 && !has_high(s)) {                             /* a translation for this text? (also in Japanese: the program's menu words are English) */
             char key[256]; snprintf(key, sizeof key, "%s", s); trim(key);
             int hit = 0; for (int i = 0; i < nui; i++) if (!strcmp(ui[i].k, key)) { am_put(a + 8, ui[i].v); hit = 1; break; }
             if (getenv("AKUJI_LANGDEBUG") && !hit) fprintf(stderr, "lang: no text for %06x [%s]\n", a + 8, key);
-        } else if (lang_is_japanese() && has_high(s)) {
+        } else if (lang_is_japanese()) {
             char *u = malloc(n * 3 + 8); sjis_to_utf8(s, u, n * 3 + 8); am_put(a + 8, u);
         }
         a += (n + 8) & ~3u;
@@ -121,7 +121,7 @@ const char *lang_vm_string(uint32_t addr, const char *raw)
 }
 int lang_is_japanese(void) { return !strcmp(LANGS[cur].code, "ja"); }
 int lang_current(void) { return cur; }
-int lang_ttf_menus(void) { return cur != 0 && !lang_is_japanese(); }
+int lang_ttf_menus(void) { return cur != 0; }
 
 const char *L(const char *english)
 {

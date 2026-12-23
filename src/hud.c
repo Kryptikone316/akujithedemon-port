@@ -30,8 +30,10 @@ static void sample_styles(void)
         if (best >= 0) { sty_fill[st] = col[best]; sty_out[st] = dark; }
     }
 }
+int hud_force_ttf;                                 /* draw the next text with the outline font (language names are mixed case) */
 static int wants_ttf(const char *s)
 {
+    if (hud_force_ttf) return 1;
     for (; *s; s++) {
         unsigned char c = (unsigned char)*s;
         if (c >= 0x80) return 1;
@@ -39,13 +41,16 @@ static int wants_ttf(const char *s)
     }
     return 0;
 }
-int font_text_width(const char *s) { return wants_ttf(s) ? ttf_width(s) : (int)strlen(s) * 8; }
+extern int ttf_bold;
+int font_text_width(const char *s) { if (!wants_ttf(s)) return (int)strlen(s) * 8; ttf_bold = 1; int w = ttf_width(s); ttf_bold = 0; return w; }
 void font_text(int x, int y, int style, const char *s)
 {
     if (wants_ttf(s)) {
         if (!sty_ready) sample_styles();
         if (style < 0 || style > 3) style = 0;
-        ttf_text_fit(x, y - 2, s, sty_fill[style], sty_out[style], x == 0xee ? 74 : 318 - x);    /* title menu: inside its frame */
+        ttf_bold = 1;
+        ttf_text_fit(x, y - 5, s, sty_fill[style], sty_out[style], x == 0xee ? 74 : 318 - x);    /* title menu: inside its frame */
+        ttf_bold = 0;
         return;
     }
     for (int i = 0; s[i]; i++) {
