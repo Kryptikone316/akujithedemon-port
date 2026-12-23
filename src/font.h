@@ -4,6 +4,7 @@
 #include <stdint.h>
 int  font_init(const char *ttf_path);                 /* 0 = ok; without a font, text is skipped */
 /* draw a line; (x,y) = top-left of the text cell; 1px outline like the original (4 offset draws + centre) */
+void font_warm(void);
 void ttf_text(int x, int y, const char *s, uint16_t fill, uint16_t outline);
 int  ttf_width(const char *s);
 #endif
