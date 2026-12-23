@@ -65,6 +65,8 @@ void sound_play(int id)
     VOICE[slot].id = id + 1; VOICE[slot].pos = 0;
     pthread_mutex_unlock(&mtx);
 }
+void audio_lock(void) { pthread_mutex_lock(&mtx); }
+void audio_unlock(void) { pthread_mutex_unlock(&mtx); }
 void audio_set_volume(int v) { se_vol = v < 0 ? 0 : v > 100 ? 100 : v; }
 
 static void sfx_mix(int16_t *out, int frames)

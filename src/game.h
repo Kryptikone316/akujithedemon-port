@@ -3,6 +3,7 @@
 #ifndef GAME_H
 #define GAME_H
 #include <stdint.h>
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

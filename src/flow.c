@@ -234,6 +234,8 @@ static void game_over(void)
 int g_shake;
 void game_frame(uint32_t keys)
 {
+    static int lastm = -1, fr; fr++;
+    if (G_mode != lastm) { if (getenv("AKUJI_MODELOG")) fprintf(stderr, "frame %d: mode %x stage %d\n", fr, G_mode, G_stage); lastm = G_mode; }
     LI[0][2] = LI[0][3] = 0;
     input_begin(keys);
     int mode = G_mode;

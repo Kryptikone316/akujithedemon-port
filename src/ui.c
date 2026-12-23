@@ -2,6 +2,7 @@
 #include "vmcode.h"
 #include "platform.h"
 #include "font.h"
+#include <math.h>
 
 void script_next(void); void fade_start(int dir); int fade_active(void);
 int msg_box_y(void); void ui_box(int x0, int y0, int rows, int cols);
@@ -63,10 +64,133 @@ void item_step_draw(void)
     }
 }
 
-/* ---- ending (the full ending sequence is not done yet: a short fade back to the title) ---- */
-void ending_begin(void) { Vi(SL(0x46cc14)) = 0; G_mode = 0x96; Vi(SL(0x46d298)) = 0; Vi(SL(0x46d174)) = 0; }
+/* ---- ending (FUN_00463624, mode 0x96): picture slides, credits scroll, "complete" reveal, results screen ---- */
+void play_music_idx(int idx, int loop);
+void music_play_name(const char *name, int loop);
+void stage_enter(int n);
+
+void ending_begin(void)
+{
+    stage_enter(0);
+    G_phase = 0; G_sub = 0; G_mode = 0x96; Vi(SL(0x46d298)) = 0; Vi(SL(0x46d174)) = 0;
+}
+
+typedef struct { int y, h, w, sy, sx; } Scroll;
+static Scroll SC[17] = {
+    {0xf0, 0x10, 0xb0, 0, 0}, {0x130, 0x10, 0x50, 0, 0xb0}, {0x140, 0x10, 0x50, 0x10, 0xc0}, {0x160, 0x4b, 100, 0x40, 0},
+    {0x1f0, 0x10, 0x40, 0, 0x100}, {0x200, 0x10, 0x50, 0x10, 0xc0}, {0x220, 0x4b, 100, 0x40, 100}, {0x2b0, 0x10, 0x40, 0x10, 0x30},
+    {0x2c0, 0x10, 0x30, 0x10, 0x110}, {0x2e0, 0x4b, 100, 0x40, 200}, {0x370, 0x10, 0x50, 0x10, 0x70}, {0x380, 0x10, 0x40, 0x20, 0},
+    {0x3a0, 0x4b, 100, 0x8b, 0}, {0x430, 0x10, 0x30, 0x10, 0}, {0x440, 0x10, 0x50, 0x10, 0xc0}, {0x460, 0x4b, 100, 0x8b, 100},
+    {0x550, 0x10, 0x10, 0x30, 0} };
+static Scroll scr[17]; static int scr_tick, scr_done;
+
+static void scroll_step(void)                                           /* FUN_004515b4 */
+{
+    int move = 0;
+    if (!scr_done && ++scr_tick > 2) { move = 1; scr_tick = 0; }
+    for (int i = 0; i < 17; i++) {
+        if (move) scr[i].y--;
+        if (scr[i].y < -scr[i].h && i == 16) move = 1;
+        if (-scr[i].h <= scr[i].y && scr[i].y < 0xf1) pic_draw_rect((320 - scr[i].w) >> 1, scr[i].y, scr[i].sx, scr[i].sy, scr[i].w, scr[i].h);
+    }
+    if (scr[16].y < 0x78 - (scr[16].h >> 1)) scr_done = 1;
+}
+
 void ending_step(void)
 {
-    if (G_phase == 0) { G_phase = 1; fade_start(1); }
-    if (G_phase == 1 && !fade_active()) { G_phase = 0; G_mode = 10; }
+    #define IDX Vi(SL(0x46d298))
+    #define TMR Vi(SL(0x46d174))
+    uint16_t fillc = rgb565(0xff, 0xdf, 0xa3), outl = rgb565(0x7e, 0x5b, 0x35);
+    uint32_t pn = SL(0x46d018), ti = SL(0x46d038), strs = SL(0x46cedc), dur = SL(0x46d260);
+    uint32_t tab = SL(0x46d154);
+    if (G_phase == 0) { G_phase = 1; IDX = 0; TMR = 0; music_stop(); }
+    if (G_phase == 2) {
+        if (IDX == 0) {
+            IDX = 1; pic_free(); pic_load("ed005.bmp");
+            memcpy(scr, SC, sizeof scr); scr_tick = 0; scr_done = 0;
+            play_music_idx(14, 1);
+        }
+        scroll_step();
+        if (scr_done) { pic_free(); G_phase = 3; IDX = 0; TMR = 0; pic_load("ed005.bmp"); }
+    } else if (G_phase == 3) {
+        static const int R[5] = {0, 0x5c, 0x7a, 0x93, 0xb3};
+        if (IDX >= 1 && IDX <= 4) pic_draw_rect(0x66, 0x68, 0x40, 0x20, R[IDX] - 0x40, 0x20);
+        if (++TMR > 0x3c) {
+            TMR = 0;
+            if (IDX < 4) {
+                IDX++;
+                if (IDX == 4) { FUN_00450fd8(0, 0xc, 1); G_phase = 4; IDX = 0; TMR = 0; }
+                else FUN_00450fd8(0, 0xe, 1);
+            }
+        }
+    } else if (G_phase == 4) {
+        if (IDX == 0) {
+            pic_draw_rect(0x66, 0x68, 0x40, 0x20, 0xb3 - 0x40, 0x20);
+            if (++TMR > 600) { IDX = 1; TMR = 0; music_stop(); }
+        }
+        if (IDX == 1 && !music_busy()) { G_phase = 5; IDX = 0; TMR = 0; play_music_idx(6, 1); }
+    } else if (G_phase == 5) {
+        if (IDX == 0) { Vi(Vi(SL(0x46cb6c)) + 0x10) = 2; FUN_0044dc48(Vi(SL(0x46cb6c)), 0, 0); pic_free(); pic_load("Option.bmp"); IDX = 1; }
+        pic_draw(0, 0, 1);
+        if (++TMR > 0x3c) {
+            TMR = 0;
+            if (IDX < 6 && IDX != 999) { IDX++; FUN_00450fd8(0, IDX == 6 ? 0x2c : 1, 1); }
+        }
+        extern void font_text(int, int, int, const char *);
+        char b[48];
+        if (IDX > 1) { font_text(0x60, 0x30, 2, vm_str(0x4643c8)); font_text(0x60, 0xb8, 2, vm_str(0x4643e4)); }
+        if (IDX > 2) {
+            font_text(0x68, 0x50, 2, vm_str(0x464400));
+            int t = SV32(0x11bc); snprintf(b, sizeof b, "%.2d:%.2d:%.2d", t / 0xe10, (t / 0x3c) % 0x3c, t % 0x3c);
+            font_text(0x98, 0x50, 0, b);
+        }
+        int rate = (int)lrintf((float)SV32(0x11c4) / Vf(0x464420) * Vf(0x464424));
+        if (IDX > 3) { font_text(0x68, 0x60, 2, vm_str(0x464430)); snprintf(b, sizeof b, "%03d%%", rate); font_text(0x98, 0x60, 0, b); }
+        uint8_t *cfg = VMP(SL(0x46d0e8));
+        if (IDX > 4) {
+            extern Image *SURF[32];
+            for (int i = 0; i < 7; i++) {
+                if (SAVE[i + 0x4ac] == 0) { if (SURF[4]) gfx_blit(SURF[4], 0x120, 0xa0, 0x20, 0x20, i * 0x22 + 0x28, 0x78, 1); }
+                else { if (SURF[4]) gfx_blit(SURF[4], (i + 2) * 0x20, 0xa0, 0x20, 0x20, i * 0x22 + 0x28, 0x78, 1); cfg[0x2c + i] = 1; }
+            }
+        }
+        if (IDX > 5) {
+            int rk = rate > 0x32; if (rate > 0x46) rk = 2;
+            if (rate > 0x5a) { rk = 3; cfg[0x1c] = 1; }
+            if (SV32(0x11bc) < 0x709) { rk = 4; cfg[0x1c] = 1; cfg[0x1d] = 1; }
+            font_text(0x88, 0xa8, TMR % 3, vm_str(Vu(SL(0x46d2f0) + rk * 4)));
+            if (input_pressed_ok() && IDX != 999) { IDX = 999; Vi(Vi(SL(0x46cb6c)) + 0x10) = 2; FUN_0044dc48(Vi(SL(0x46cb6c)), 0, 1); }
+            if (IDX == 999 && !fade_active()) {
+                music_stop(); FUN_0044dc48(Vi(SL(0x46cb6c)), 0, 0); pic_free();
+                G_phase = 0; G_mode = 10; Vi(Vi(SL(0x46cb6c)) + 0x10) = 2; FUN_0044dc48(Vi(SL(0x46cb6c)), 0, 0);
+            }
+        }
+    } else {                                                           /* phase 1: the picture slides */
+        int draw = 1;
+        if (TMR == 999) {
+            if (!fade_active()) { pic_free(); music_stop(); G_phase = 2; IDX = 0; TMR = 0; draw = 0; }
+        } else {
+            if (IDX != 4 && IDX != 6) TMR--;
+            if (TMR < 1 || (!music_busy() && (IDX == 4 || IDX == 6))) {
+                IDX++; TMR = Vi(dur + IDX * 4 - 4) * 0x3c;
+                if (IDX == 1) play_music_idx(10, 1);
+                if (IDX == 3) music_stop();
+                if (IDX == 4) play_music_idx(12, 0);
+                if (IDX == 6) play_music_idx(13, 0);
+                if (IDX > 6) { IDX = 6; TMR = 999; fade_start(1); }
+                else {
+                    pic_free();
+                    int n = Vi(pn + IDX * 4 - 4);
+                    if (n != -1) { char nm[32]; snprintf(nm, sizeof nm, "ed%.3d.bmp", n); pic_load(nm); }
+                }
+            }
+        }
+        if (draw) {
+            if (Vi(pn + IDX * 4 - 4) != -1) pic_draw_rect(0x28, 8, 0, 0, 0xf0, 0xb4);
+            int t = Vi(ti + IDX * 4 - 4);
+            const char *a = vm_str(Vu(strs + t * 4)), *b2 = vm_str(Vu(strs + t * 4 + 4));
+            if (a) ttf_text(0x38, 200, a, fillc, outl);
+            if (b2) ttf_text(0x38, 0xd8, b2, fillc, outl);
+        }
+    }
 }
