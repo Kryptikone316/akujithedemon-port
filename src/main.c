@@ -88,6 +88,7 @@ int main(int argc, char **argv)
             if (blank) fprintf(stderr, " %d(x%d%s)", id, cnt[id], blank == 2 ? ",off-sheet" : ""); }
         fprintf(stderr, "\n");
     }
+    if (getenv("AKUJI_CONSTS")) fprintf(stderr, "consts: 459d98=%.6f 464420=%.6f 464424=%.6f\n", Vf(0x459d98), Vf(0x464420), Vf(0x464424));
     if (getenv("AKUJI_TILES")) {             /* AKUJI_TILES=x0,y0,x1,y1: tile ids of the three layers */
         int x0, y0, x1, y1; extern Layer LAY[3];
         if (sscanf(getenv("AKUJI_TILES"), "%d,%d,%d,%d", &x0, &y0, &x1, &y1) == 4)

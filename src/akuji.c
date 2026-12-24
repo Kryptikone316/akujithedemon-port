@@ -48,13 +48,13 @@ int main(int argc, char **argv)
     G_mode = 10;
     /* timing log, one line per 10 s: how long the game + drawing take per frame, and how often a frame ran over 16.7 / 25 ms */
     struct timespec ta, tb, t0; clock_gettime(CLOCK_MONOTONIC, &t0);
-    int nf = 0, late = 0, vlate = 0; double sum = 0, mx = 0; uint32_t last_keys = 0; int ntrace = 0, frameno = 0; struct timespec t0_all = t0;
+    int nf = 0, late = 0, vlate = 0; long sum_us = 0, mx_us = 0; uint32_t last_keys = 0; int ntrace = 0, frameno = 0; struct timespec t0_all = t0;
     while (G_mode != 999 && !plat_quit_requested()) {
         clock_gettime(CLOCK_MONOTONIC, &ta);
         uint32_t keys = plat_keys();
         if (G_mode == 0x3c && keys != last_keys && ntrace < 1500) {      /* what the pad delivered and what the player was doing (for tracking down input complaints) */
-            ntrace++; fprintf(stderr, "in: f=%d t=%.3f keys=%s%s%s%s%s%s%s st=%d vx=%d vy=%d stage=%d pos=(%ld,%ld)\n", frameno,
-                (ta.tv_sec - t0_all.tv_sec) + (ta.tv_nsec - t0_all.tv_nsec) / 1e9,
+            ntrace++; fprintf(stderr, "in: f=%d t=%ld.%03ld keys=%s%s%s%s%s%s%s st=%d vx=%d vy=%d stage=%d pos=(%ld,%ld)\n", frameno,
+                (long)(ta.tv_sec - t0_all.tv_sec) - (ta.tv_nsec < t0_all.tv_nsec), ((ta.tv_nsec - t0_all.tv_nsec + 1000000000L) % 1000000000L) / 1000000,
                 keys & PK_LEFT ? "L" : "-", keys & PK_RIGHT ? "R" : "-", keys & PK_UP ? "U" : "-", keys & PK_DOWN ? "D" : "-",
                 keys & PK_JUMP ? "A" : "-", keys & PK_FIRE ? "B" : "-", keys & PK_PAUSE ? "S" : "-", O[0][8], O[0][0x20], O[0][0x21], G_stage, diag_wx() / 32, diag_wy() / 32);
         }
@@ -64,12 +64,13 @@ int main(int argc, char **argv)
         plat_present(gfx_fb);
         music_frame();
         clock_gettime(CLOCK_MONOTONIC, &tb);
-        double ms = (tb.tv_sec - ta.tv_sec) * 1000.0 + (tb.tv_nsec - ta.tv_nsec) / 1e6;
-        sum += ms; if (ms > mx) mx = ms; if (ms > 16.7) late++; if (ms > 25) vlate++; nf++;
-        double el = (tb.tv_sec - t0.tv_sec) + (tb.tv_nsec - t0.tv_nsec) / 1e9;
-        if (el >= 10.0) {
-            fprintf(stderr, "perf: %.1f frames/s, work avg %.1f max %.1f ms, over 16.7 ms: %d, over 25 ms: %d (mode %x)\n", nf / el, sum / nf, mx, late, vlate, G_mode);
-            nf = late = vlate = 0; sum = mx = 0; t0 = tb;
+        long us = (tb.tv_sec - ta.tv_sec) * 1000000L + (tb.tv_nsec - ta.tv_nsec) / 1000;          /* integer microseconds */
+        sum_us += us; if (us > mx_us) mx_us = us; if (us > 16700) late++; if (us > 25000) vlate++; nf++;
+        long el_ms = (tb.tv_sec - t0.tv_sec) * 1000L + (tb.tv_nsec - t0.tv_nsec) / 1000000;
+        if (el_ms >= 10000) {
+            long fps10 = nf * 10000L / el_ms, avg100 = sum_us / nf / 10, mx100 = mx_us / 10;
+            fprintf(stderr, "perf: %ld.%ld frames/s, work avg %ld.%02ld max %ld.%02ld ms, over 16.7 ms: %d, over 25 ms: %d (mode %x)\n", fps10 / 10, fps10 % 10, avg100 / 100, avg100 % 100, mx100 / 100, mx100 % 100, late, vlate, G_mode);
+            nf = late = vlate = 0; sum_us = mx_us = 0; t0 = tb;
         }
         plat_wait_frame();
     }

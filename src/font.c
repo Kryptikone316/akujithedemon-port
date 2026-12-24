@@ -136,7 +136,7 @@ static void draw_run(int x, int y, const char *s, uint16_t col)
     for (int c; (c = utf8_next(&s)); ) {
         Glyph *g = glyph(c);
         for (int j = 0; j < g->h; j++) {
-            int yy = y + (ttf_small ? (int)((ASC - 1) * SMALLF + 0.5f) + 1 : ASC) + g->yo + j; if (yy < 0 || yy >= 240) continue;
+            int yy = y + (ttf_small ? ((ASC - 1) * 85 + 50) / 100 + 1 : ASC) + g->yo + j; if (yy < 0 || yy >= 240) continue;
             for (int i = 0; i < g->w; i++) {
                 int xx = x + g->xo + i; if (xx < 0 || xx >= 320) continue;
                 int a = g->bm[j * g->w + i]; if (!a) continue;

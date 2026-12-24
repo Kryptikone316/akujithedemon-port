@@ -173,6 +173,9 @@ def gen_func(addr, src):
     inner = re.sub(r'\(byte\)', '(uint8_t)', inner)
     inner = re.sub(r"'\\x([0-9a-f]{2})'", lambda m: '0x' + m.group(1), inner)
     inner = inner.replace("'\\0'", '0')
+    # the device has no real FPU: the one float compare in the game logic (camera scroll limit, tile height * (map height - 7.5) < y) is done in integers
+    inner = re.sub(r'\(float\)(Vi\([^;{}]*?\))\s*\*\s*\(\(float\)(Vi\([^;{}]*?\))\s*-\s*Vf\(0x0459d98\)\)\s*<\s*\(float\)\((\w+ >> 5)\)',
+                   r'\1 * (2 * \2 - 15) < 2 * (\3)', inner)
     extra = sorted(set(re.findall(r'\b((?:unaff|extraout)_\w+)\b', inner)))
     if extra:
         for n_ in extra: inner = re.sub(r'^  \w+ %s;\n' % n_, '', inner, flags=re.M)

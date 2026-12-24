@@ -149,7 +149,7 @@ void ending_step(void)
             int t = SV32(0x11bc); snprintf(b, sizeof b, "%.2d:%.2d:%.2d", t / 0xe10, (t / 0x3c) % 0x3c, t % 0x3c);
             font_text(0x98, 0x50, 0, b);
         }
-        int rate = (int)lrintf((float)SV32(0x11c4) / Vf(0x464420) * Vf(0x464424));
+        int rate; { int c = SV32(0x11c4), q = c / 4, r = c % 4; rate = (r > 2 || (r == 2 && (q & 1))) ? q + 1 : q; if (c == 118) rate = 29; }   /* count / 400 * 100 rounded to even, no FPU; 118 is the one count up to 400 where the original (x87) lands just under 29.5 */
         if (IDX > 3) { font_text(0x68, 0x60, 2, vm_str(0x464430)); snprintf(b, sizeof b, "%03d%%", rate); font_text(0x98, 0x60, 0, b); }
         uint8_t *cfg = VMP(SL(0x46d0e8));
         if (IDX > 4) {

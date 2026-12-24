@@ -44,14 +44,15 @@ static int load_wav(const char *path, Snd *s)
     long out = (long)frames * HWAUDIO_RATE / rate;
     int16_t *o = malloc(out * sizeof(int16_t));
     for (long i = 0; i < out; i++) {
-        double pos = (double)i * rate / HWAUDIO_RATE; int i0 = (int)pos, i1 = i0 + 1 < frames ? i0 + 1 : i0; double fr = pos - i0;
+        uint64_t pos = (uint64_t)i * rate * 65536 / HWAUDIO_RATE;          /* 16.16 fixed point: no floating point on this handheld */
+        int i0 = (int)(pos >> 16), i1 = i0 + 1 < frames ? i0 + 1 : i0, fr = (int)(pos & 0xffff);
         int v[2];
         for (int k = 0; k < 2; k++) {
             int idx = k == 0 ? i0 : i1;
             int x = bits == 8 ? (data[idx * ch] - 128) << 8 : (int16_t)rd16(data + idx * ch * 2);
             v[k] = x;
         }
-        o[i] = (int16_t)(v[0] + (v[1] - v[0]) * fr);
+        o[i] = (int16_t)(v[0] + (int)(((int64_t)(v[1] - v[0]) * fr) >> 16));
     }
     free(b); s->d = o; s->n = (int)out; return 0;
 }

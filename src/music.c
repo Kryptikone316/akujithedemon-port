@@ -21,8 +21,8 @@ void audio_lock(void); void audio_unlock(void);
 static tsf *synth; static tml_message *song; static const tml_message *cursor;
 static unsigned long long at_frame; static int loop_cur;
 static char cur[32], saved[32]; static int busy_frames;
-static float vol_music = 0.8f;
-void music_set_volume(int pct) { vol_music = (pct < 0 ? 0 : pct > 100 ? 100 : pct) / 100.0f; }
+static int vol_music = 80;                           /* percent */
+void music_set_volume(int pct) { vol_music = pct < 0 ? 0 : pct > 100 ? 100 : pct; }
 
 static void midi_event(const tml_message *m)
 {
@@ -55,7 +55,7 @@ int music_init(const char *sf2)
 }
 
 /* source frames come from the synth in blocks of 64 at 32 kHz; the pump wants 48 kHz: linear stretch */
-static short blk[64 * 2]; static int blk_n, blk_i, tail; static short p0[2], p1[2]; static float frac;
+static short blk[64 * 2]; static int blk_n, blk_i, tail; static short p0[2], p1[2]; static int frac;   /* position between two source frames in 1/48000 units (exact, integers only) */
 static int next_src(short *o)
 {
     if (blk_i >= blk_n) {
@@ -74,12 +74,13 @@ void music_mix(int16_t *out, int frames)
 {
     if (!synth || !song) return;
     for (int i = 0; i < frames; i++) {
-        frac += (float)MUSIC_RATE / 48000.0f;
-        while (frac >= 1.0f) {
-            frac -= 1.0f; p0[0] = p1[0]; p0[1] = p1[1];
+        frac += MUSIC_RATE;
+        while (frac >= 48000) {
+            frac -= 48000; p0[0] = p1[0]; p0[1] = p1[1];
             if (!next_src(p1)) { p1[0] = p1[1] = 0; }
         }
-        int l = (int)((p0[0] + (p1[0] - p0[0]) * frac) * vol_music), r = (int)((p0[1] + (p1[1] - p0[1]) * frac) * vol_music);
+        int w = (int)((uint32_t)frac * 65536u / 48000u);                  /* weight of p1, 16 bits */
+        int l = (p0[0] + (int)(((int64_t)(p1[0] - p0[0]) * w) >> 16)) * vol_music / 100, r = (p0[1] + (int)(((int64_t)(p1[1] - p0[1]) * w) >> 16)) * vol_music / 100;
         int L = out[i * 2] + l, R = out[i * 2 + 1] + r;
         out[i * 2] = L > 32767 ? 32767 : L < -32768 ? -32768 : L;
         out[i * 2 + 1] = R > 32767 ? 32767 : R < -32768 ? -32768 : R;

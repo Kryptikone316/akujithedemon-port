@@ -5,6 +5,16 @@
 
 void obj_update(int32_t type, int32_t o);
 
+/* integer helpers: the handheld has no usable FPU, so the game logic avoids floating point */
+static int floor_div(int a, int b) { int q = a / b; return (a % b != 0 && ((a < 0) != (b < 0))) ? q - 1 : q; }
+static int pct_round(int n, int pct)                /* round(n * pct / 100), halves to even */
+{
+    int v = n * pct, neg = v < 0; if (neg) v = -v;
+    int q = v / 100, r = v % 100;
+    if (r > 50 || (r == 50 && (q & 1))) q++;
+    return neg ? -q : q;
+}
+
 /* ---- tile animations (area group): FUN_004645b0 / FUN_0044e2c0 ---- */
 typedef struct { int tile, cur, cnt, timer; struct { int dur, sx, sy; } f[6]; } TileAnim;
 static TileAnim TA[2]; static int nTA;
@@ -78,7 +88,7 @@ void ev_spawn(void)
     int cx = camx / tw, cy = camy / th;
     for (int i = 0; i < nev; i++) {
         Ev *e = EVARR(i);
-        int in = (cx - 2 < e->x && e->x < cx + 0xc && cy - 2 < e->y && (float)e->y < (float)cy + 7.5f + 2.0f);
+        int in = (cx - 2 < e->x && e->x < cx + 0xc && cy - 2 < e->y && 2 * e->y < 2 * cy + 19);
         if (in || e->kind == 4) {
             if (e->flagA == 0 || FLAG(e->flagA) != 0) {
                 if (e->flagB == 0 || FLAG(e->flagB) != 1) {
@@ -142,9 +152,9 @@ void frame_update(void)
         }
         if (G_mode != 0x82 && G_mode != 0x8c) { if (o[0x1c]) o[0x1c]--; if (o[0x1d]) o[0x1d]--; }
         if (G_mode == 0x3c) {
-            double hw = o[0x26] / 2, hh = o[0x27] / 2;                    /* hit box insets, in percent of half size */
-            o[0x28] = (int)lrint(hw * o[0x3a] / 100.0f); o[0x29] = (int)lrint(hh * o[0x3b] / 100.0f);
-            o[0x2a] = (int)lrint(hw * o[0x3c] / 100.0f); o[0x2b] = (int)lrint(hh * o[0x3d] / 100.0f);
+            int hw = o[0x26] / 2, hh = o[0x27] / 2;                       /* hit box insets, in percent of half size (rounded to even, integers only) */
+            o[0x28] = pct_round(hw, o[0x3a]); o[0x29] = pct_round(hh, o[0x3b]);
+            o[0x2a] = pct_round(hw, o[0x3c]); o[0x2b] = pct_round(hh, o[0x3d]);
             if (i > 0x20 && (o[2] & 0xff) == 1) { FUN_00457880(oa); FUN_00457ab4(oa); }
             if (o[3] == 0x44 && o[8] == 3 && (o[2] & 0xff) == 1) FUN_00457880(oa);
             if ((o[2] & 0xff) == 1 && o[0x39] == 1 && (FUN_004580bc(oa, 4) & 0xff) == 1) FUN_00461400(oa, 0);
@@ -168,7 +178,7 @@ static void draw_layer(int l)
     int cx = (LI[l][0] >> 5) - 0x800, cy = (LI[l][1] >> 5) - 0x800 + shake_y;
     int tw = y->tw, th = y->th;
     int fx = ((cx % tw) + tw) % tw, fy = ((cy % th) + th) % th;
-    int tx0 = (int)floor((double)cx / tw), ty0 = (int)floor((double)cy / th);
+    int tx0 = floor_div(cx, tw), ty0 = floor_div(cy, th);
     for (int ty = 0; ty * th - fy < 240; ty++) for (int tx = 0; tx * tw - fx < 320; tx++) {
         int mx = (((tx0 + tx) % y->w) + y->w) % y->w, my = (((ty0 + ty) % y->h) + y->h) % y->h;
         uint16_t id = y->t[my * y->w + mx];
