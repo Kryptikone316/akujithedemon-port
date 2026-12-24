@@ -54,16 +54,51 @@ int main(int argc, char **argv)
     if (getenv("AKUJI_GAME")) {                      /* skip the title: straight into a new game */
         new_game();
         if (getenv("AKUJI_CAMY")) SV32(0x11b0) = atoi(getenv("AKUJI_CAMY"));
+        if (getenv("AKUJI_CAMX")) SV32(0x11ac) = atoi(getenv("AKUJI_CAMX"));
+        if (getenv("AKUJI_PX")) SV32(0x11a4) = atoi(getenv("AKUJI_PX"));
         if (getenv("AKUJI_PY")) SV32(0x11a8) = atoi(getenv("AKUJI_PY"));
         if (getenv("AKUJI_STAGE")) G_stage = atoi(getenv("AKUJI_STAGE"));
         enter_stage();
     } else G_mode = 10;
     if (getenv("AKUJI_END")) { if (!getenv("AKUJI_GAME")) { new_game(); enter_stage(); } reset_world(0); ending_begin(); }
     if (getenv("AKUJI_MSG")) { extern void msg_test_start(const char *); msg_test_start(getenv("AKUJI_MSG")); }
+    if (getenv("AKUJI_SHEET")) {             /* AKUJI_SHEET=file.ppm: tile sheet of layer 0 (transparent = magenta) */
+        extern Image *SURF[32]; extern Layer LAY[3]; Image *im = SURF[LAY[0].surf];
+        FILE *f = fopen(getenv("AKUJI_SHEET"), "wb"); fprintf(f, "P6\n%d %d\n255\n", im->w, im->h);
+        for (int i = 0; i < im->w * im->h; i++) { uint16_t c = im->px[i]; fputc(((c >> 11) & 31) << 3, f); fputc(((c >> 5) & 63) << 2, f); fputc((c & 31) << 3, f); }
+        fclose(f);
+    }
+    if (getenv("AKUJI_TYPES")) {             /* list object types whose collision flag [0xf8] is non-zero (1 = platform, 2 = wall) */
+        extern int32_t FUN_004610c4(int32_t, int32_t, int32_t, int32_t);
+        for (int t = 1; t < 100; t++) { int s = FUN_004610c4(2, t, 0, 0); if (s < 0) continue;
+            fprintf(stderr, "type %2d solid=%d box %dx%d mg %d,%d / tile mg %d,%d\n", t, O[s][0xf8 / 4], O[s][0x98 / 4], O[s][0x9c / 4], O[s][0xa8 / 4], O[s][0xac / 4], O[s][0xa0 / 4], O[s][0xa4 / 4]);
+            O[s][2] = 0; }
+    }
+    if (getenv("AKUJI_TILES")) {             /* AKUJI_TILES=x0,y0,x1,y1: tile ids of the three layers */
+        int x0, y0, x1, y1; extern Layer LAY[3];
+        if (sscanf(getenv("AKUJI_TILES"), "%d,%d,%d,%d", &x0, &y0, &x1, &y1) == 4)
+            for (int l = 0; l < 3; l++) { fprintf(stderr, "layer %d (%dx%d) solid>=%d\n", l, LAY[l].w, LAY[l].h, G_solid);
+                for (int y = y0; y <= y1; y++) { fprintf(stderr, "%3d:", y);
+                    for (int x = x0; x <= x1; x++) fprintf(stderr, " %3d", (x < 0 || y < 0 || x >= LAY[l].w || y >= LAY[l].h) ? -1 : LAY[l].t[y * LAY[l].w + x]);
+                    fprintf(stderr, "\n"); } }
+    }
     int n = atoi(argv[2]);
     for (int i = 0; i < n && G_mode != 999; i++) {
         if (getenv("AKUJI_KILL") && i == atoi(getenv("AKUJI_KILL"))) { O[0][8] = 10; O[0][0x12] = 0; }
-        game_frame(plat_keys()); music_frame();
+        uint32_t keys_now = plat_keys();
+        static int wallchk = -1;
+        if (wallchk < 0) wallchk = getenv("AKUJI_WALLS") != NULL;
+        game_frame(keys_now); music_frame();
+        if (wallchk) diag_frame(keys_now, i);
+        if (getenv("AKUJI_OBJS") && i == atoi(getenv("AKUJI_OBJS"))) fprintf(stderr, "cam %d,%d\n", (LI[0][0] - 0x10000) >> 5, (LI[0][1] - 0x10000) >> 5);
+        if (getenv("AKUJI_OBJS") && i == atoi(getenv("AKUJI_OBJS"))) for (int k = 0; k < 256; k++) if (O[k][2]) fprintf(stderr, "obj %3d on=%d type=%d/%d st=%d x=%d y=%d (px %d,%d) sz %d,%d box %d,%d mg %d,%d solid %d\n", k, O[k][2], O[k][3], O[k][6], O[k][8], O[k][0x1e], O[k][0x1f], O[k][0x1e] >> 5, O[k][0x1f] >> 5, O[k][0x1a], O[k][0x1b], O[k][0x98/4], O[k][0x9c/4], O[k][0xa8/4], O[k][0xac/4], O[k][0xf8/4]);
+        if (getenv("AKUJI_WTRACE")) {            /* world-space player and type-21 platforms: frame, player x,y (px), cam, then platform x,y */
+            int cx = (LI[0][0] - 0x10000) >> 5, cy = (LI[0][1] - 0x10000) >> 5;
+            fprintf(stderr, "w %d P(%.2f,%.2f) st=%d vx=%d vy=%d", i, cx + (O[0][0x1e] - 0x10000) / 32.0, cy + (O[0][0x1f] - 0x10000) / 32.0, O[0][8], O[0][0x20], O[0][0x21]);
+            for (int k = 33; k < 256; k++) if (O[k][2] && O[k][3] == 21) fprintf(stderr, "  plat%d(%.2f,%.2f)", k, cx + (O[k][0x1e] - 0x10000) / 32.0, cy + (O[k][0x1f] - 0x10000) / 32.0);
+            fprintf(stderr, "\n");
+        }
+        if (getenv("AKUJI_PBOX") && i == atoi(getenv("AKUJI_PBOX"))) fprintf(stderr, "player: box %d,%d objmg %d,%d tilemg %d,%d wrap %d,%d\n", O[0][0x98/4], O[0][0x9c/4], O[0][0xa8/4], O[0][0xac/4], O[0][0xa0/4], O[0][0xa4/4], O[0][0xfc/4], O[0][0x100/4]);
         if (getenv("AKUJI_TRACE")) fprintf(stderr, "t %d x=%d y=%d vx=%d vy=%d st=%d\n", i, O[0][0x1e], O[0][0x1f], O[0][0x20], O[0][0x21], O[0][8]);
         if (getenv("AKUJI_SHOTLIST")) {      /* AKUJI_SHOTLIST=100,2000 AKUJI_SHOTDIR=dir */
             for (const char *l = getenv("AKUJI_SHOTLIST"); l && *l; ) {

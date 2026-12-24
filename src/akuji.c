@@ -53,13 +53,14 @@ int main(int argc, char **argv)
         clock_gettime(CLOCK_MONOTONIC, &ta);
         uint32_t keys = plat_keys();
         if (G_mode == 0x3c && keys != last_keys && ntrace < 1500) {      /* what the pad delivered and what the player was doing (for tracking down input complaints) */
-            ntrace++; fprintf(stderr, "in: f=%d t=%.3f keys=%s%s%s%s%s%s%s st=%d vx=%d vy=%d\n", frameno,
+            ntrace++; fprintf(stderr, "in: f=%d t=%.3f keys=%s%s%s%s%s%s%s st=%d vx=%d vy=%d stage=%d pos=(%ld,%ld)\n", frameno,
                 (ta.tv_sec - t0_all.tv_sec) + (ta.tv_nsec - t0_all.tv_nsec) / 1e9,
                 keys & PK_LEFT ? "L" : "-", keys & PK_RIGHT ? "R" : "-", keys & PK_UP ? "U" : "-", keys & PK_DOWN ? "D" : "-",
-                keys & PK_JUMP ? "A" : "-", keys & PK_FIRE ? "B" : "-", keys & PK_PAUSE ? "S" : "-", O[0][8], O[0][0x20], O[0][0x21]);
+                keys & PK_JUMP ? "A" : "-", keys & PK_FIRE ? "B" : "-", keys & PK_PAUSE ? "S" : "-", O[0][8], O[0][0x20], O[0][0x21], G_stage, diag_wx() / 32, diag_wy() / 32);
         }
         last_keys = keys; frameno++;
         game_frame(keys);
+        diag_frame(keys, frameno);
         plat_present(gfx_fb);
         music_frame();
         clock_gettime(CLOCK_MONOTONIC, &tb);

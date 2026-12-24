@@ -61,4 +61,7 @@ void hud_draw(void); void hud_step(void);
 void font_text(int x, int y, int style, const char *s);
 void input_begin(uint32_t keys); void input_end(void);
 int32_t SLOT_ADDR(uint32_t slot);
+void diag_frame(uint32_t keys, int frameno);
+long diag_wx(void);
+long diag_wy(void);
 #endif

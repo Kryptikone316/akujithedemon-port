@@ -220,6 +220,14 @@ void frame_draw(void)
     if (Vi(SL(0x46cf28)) != 0) msgbox_step_draw();
     if (Vi(SL(0x46cd00)) != 0) item_step_draw();
     draw_sprites(8);
+    {   /* debug: AKUJI_HITBOX=1 outlines every object's collision box (player white, solid objects yellow, others red) */
+        static int hb = -1; if (hb < 0) hb = getenv("AKUJI_HITBOX") != NULL;
+        if (hb) for (int i = 0; i < NSLOT; i++) { int32_t *o = O[i]; if ((o[2] & 0xff) != 1) continue;
+            int x0 = o[0x1e] / 32 - 0x800 - o[0x98 / 4] / 2 + o[0xa8 / 4], y0 = o[0x1f] / 32 - 0x800 - o[0x9c / 4] / 2 + o[0xac / 4];
+            int w = o[0x98 / 4] - 2 * o[0xa8 / 4], h = o[0x9c / 4] - 2 * o[0xac / 4];
+            uint16_t c = i == 0 ? 0xffff : o[0xf8 / 4] ? 0xffe0 : 0xf800;
+            gfx_fillrect(x0, y0, w, 1, c); gfx_fillrect(x0, y0 + h - 1, w, 1, c); gfx_fillrect(x0, y0, 1, h, c); gfx_fillrect(x0 + w - 1, y0, 1, h, c); }
+    }
 }
 
 /* ---- helpers the generated code expects (hand-written) ---- */
