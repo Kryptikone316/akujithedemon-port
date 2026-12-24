@@ -61,7 +61,7 @@ static stbtt_fontinfo *font_for(int cp, float *scale)
 {
     float k = ttf_small ? SMALLF : 1.0f;
     if (stbtt_FindGlyphIndex(&FI, cp)) { *scale = FS * k; return &FI; }
-    for (int k = 0; k < 2; k++) { int s = k ? 1 - cjk_pref : cjk_pref; if (FB2[s] && stbtt_FindGlyphIndex(&FI2[s], cp)) { *scale = FS2[s] * k; return &FI2[s]; } }
+    for (int q = 0; q < 2; q++) { int s = q ? 1 - cjk_pref : cjk_pref; if (FB2[s] && stbtt_FindGlyphIndex(&FI2[s], cp)) { *scale = FS2[s] * (ttf_small ? 0.92f : 1.0f); return &FI2[s]; } }
     return NULL;
 }
 static void render_glyph(int cp, Glyph *g)
@@ -103,7 +103,7 @@ static Glyph *glyph(int cp)
         for (int tries = 0; tries < 8; tries++) {
             render_glyph(cp, &b);
             if (same_glyph(&a, &b) && (!ink || (a.w > 0 && a.h > 0))) { free_glyph(&b); break; }
-            font_retries++; fprintf(stderr, "font: glyph U+%04X rendered differently (try %d)\n", cp, tries + 1);
+            font_retries++; fprintf(stderr, "font: glyph U+%04X rendered differently (try %d)\n", cp, tries + 1); if (getenv("AKUJI_FONTDEBUG")) fprintf(stderr, "  a %dx%d+%d+%d  b %dx%d+%d+%d  small %d bold %d sq %d\n", a.w, a.h, a.xo, a.yo, b.w, b.h, b.xo, b.yo, ttf_small, ttf_bold, SQ);
             free_glyph(&a); a = b;                     /* keep the newest render and compare it with the next */
         }
         *g = a; g->cp = key; g->adv = (int)(adv * sc * SQF[SQ] + 0.5f) + (ttf_bold ? 1 : 0); if (!g->adv) g->adv = 1;

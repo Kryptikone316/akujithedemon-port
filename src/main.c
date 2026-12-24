@@ -33,6 +33,7 @@ int main(int argc, char **argv)
         }
         return 0;
     }
+    if (getenv("AKUJI_FITREPORT")) { extern void lang_fit_report(void); lang_fit_report(); return 0; }
     if (getenv("AKUJI_MSGDUMP")) {
         extern void msg_dump(const char *raw);
         for (int no = 0; no < 100; no++) {

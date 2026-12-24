@@ -172,3 +172,38 @@ void lang_set_code(const char *code)
     for (int i = 0; i < NLANGS; i++) if (!strcmp(LANGS[i].code, code)) { lang_set(i); return; }
     lang_set(0);
 }
+
+/* harness: AKUJI_FITREPORT=1 lists every menu / slide text that is wider than its place (needs squeezing, or does not fit even squeezed) */
+extern int ttf_bold, ttf_small;
+int ttf_width_fit(const char *s, int maxw);
+static void fit_one(const char *what, const char *s, int maxw, int small)
+{
+    ttf_small = small; ttf_bold = small; int w = ttf_width(s);
+    if (small && w > maxw) { ttf_bold = 0; int wp = ttf_width(s); if (wp < w) w = wp; }
+    ttf_bold = ttf_small = 0;
+    if (w <= maxw) return;
+    float r = (float)maxw / w;
+    printf("  %-5s %-10s %3d px > %3d (x%.2f%s) %s\n", LANGS[cur].code, what, w, maxw, r, r < 0.68f ? " TOO WIDE" : r < 0.8f ? " cramped" : "", s);
+}
+void lang_fit_report(void)
+{
+    static const struct { uint32_t a; const char *what; int w; } menu[] = {
+        {0x462d74, "title", 62}, {0x462d88, "title", 62}, {0x462d9c, "title", 62}, {0x462db0, "title", 62},
+        {0x462e0c, "opt label", 180}, {0x462eb0, "opt label", 180}, {0x462ec4, "opt label", 180}, {0x462ed4, "opt label", 180},
+        {0x462f04, "opt on", 52}, {0x462f10, "opt off", 52}, {0x452308, "level", 80}, {0x452318, "level", 80}, {0x452328, "level", 80},
+        {0x4620d4, "pause", 300}, {0x4620e8, "pause", 300}, {0x4620f8, "pause", 300}, {0x462df8, "opt title", 300},
+        {0x4643c8, "result", 200}, {0x464430, "result", 90}, {0x461ec4, "hud time", 56}, {0x464400, "result", 90},
+    };
+    for (int i = 1; i < NLANGS; i++) {
+        if (!lang_available(i)) continue;
+        lang_set(i);
+        for (size_t k = 0; k < sizeof menu / sizeof *menu; k++) { const char *s = vm_str(menu[k].a); if (s && *s) fit_one(menu[k].what, s, menu[k].w, 1); }
+        const char *ex[] = { "MUSIC VOLUME", "LANGUAGE" };
+        for (int k = 0; k < 2; k++) fit_one("opt label", L(ex[k]), 180, 1);
+        { char b[200]; snprintf(b, sizeof b, "%s 100%%", L("SE VOLUME")); fit_one("pause row", b, 300, 1); snprintf(b, sizeof b, "%s 100%%", L("MUSIC VOLUME")); fit_one("pause row", b, 300, 1); }
+        fit_one("lang name", lang_name(i), 86, 1);
+        for (uint32_t a = 0x451f14; a <= 0x4522e0; a += 4) { const char *s = am_get(a); if (s) fit_one("slide", s, 250, 0); }
+        for (uint32_t a = 0x451e74; a <= 0x451f04; a += 4) { const char *s = am_get(a); if (s) fit_one("item", s, 200, 0); }
+        fit_one("template", L("[%s] is discovered!"), 150, 0);
+    }
+}

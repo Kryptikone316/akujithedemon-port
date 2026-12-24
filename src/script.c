@@ -130,12 +130,12 @@ void msg_dump(const char *raw)
     for (int i = 0; i < n_mu; i++) {
         if (MU[i].kind == 0) strcat(ln, MU[i].s);
         else {
-            printf("  | %s\n", ln); lines++; if (ttf_width(ln) > w) w = ttf_width(ln); ln[0] = 0;
+            printf("  | %s%s\n", ln, ttf_width(ln) > MSG_MAXW ? "   <<< OVER" : ""); lines++; if (ttf_width(ln) > w) w = ttf_width(ln); ln[0] = 0;
             if (MU[i].kind != 1) printf("  [%s]\n", MU[i].kind == 2 ? "page" : MU[i].kind == 3 ? "end" : "yes/no");
         }
         if (MU[i].kind == 0 && 0) w = 0;
     }
-    if (ln[0]) printf("  | %s\n", ln);
+    if (ln[0]) printf("  | %s%s\n", ln, ttf_width(ln) > MSG_MAXW ? "   <<< OVER" : "");
 }
 
 void msg_test_start(const char *raw)                      /* harness: show a message as a sign would */

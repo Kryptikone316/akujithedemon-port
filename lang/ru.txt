@@ -2,7 +2,7 @@
 # Unofficial translation, not reviewed by a native speaker. Corrections welcome.
 [ui]
 NEW GAME = НОВАЯ ИГРА
-CONTINUE = ПРОДОЛЖИТЬ
+CONTINUE = ПРОДОЛЖ.
 OPTION = НАСТРОЙКИ
 EXIT = ВЫХОД
 - OPTION - = - НАСТРОЙКИ -

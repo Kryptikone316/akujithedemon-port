@@ -30,6 +30,7 @@ static void sample_styles(void)
         if (best >= 0) { sty_fill[st] = col[best]; sty_out[st] = dark; }
     }
 }
+static int ov_on; static uint16_t ov_fill, ov_out;   /* fixed colours for text drawn over the busy play field */
 int hud_force_ttf;                                 /* draw the next text with the outline font (language names are mixed case) */
 static int wants_ttf(const char *s)
 {
@@ -43,13 +44,21 @@ static int wants_ttf(const char *s)
 }
 extern int ttf_bold, ttf_small;
 int font_text_width(const char *s) { if (!wants_ttf(s)) return (int)strlen(s) * 8; ttf_bold = ttf_small = 1; int w = ttf_width(s); ttf_bold = ttf_small = 0; return w; }
+/* menu text is drawn bold; a word that is too wide for its place in bold is drawn plain before it is squeezed */
+static int has_cjk(const char *s) { for (; *s; s++) if ((unsigned char)*s >= 0xe2) return 1; return 0; }      /* UTF-8 lead byte of anything from U+2000 up */
+static int menu_bold_for(const char *s, int maxw)
+{
+    ttf_bold = ttf_small = 1; int wb = ttf_width(s); ttf_bold = 0; int wp = ttf_width(s); ttf_small = 0;
+    return !(wb > maxw && wp <= maxw);
+}
 void font_text(int x, int y, int style, const char *s)
 {
     if (wants_ttf(s)) {
         if (!sty_ready) sample_styles();
         if (style < 0 || style > 3) style = 0;
-        ttf_bold = ttf_small = 1;
-        ttf_text_fit(x, y - 5, s, sty_fill[style], sty_out[style], x == 0xee ? 62 : 318 - x);    /* title menu: inside its frame */
+        int maxw = x == 0xee ? 62 : hud_force_ttf ? 50 : 318 - x;
+        ttf_small = 1; ttf_bold = x == 0xee ? has_cjk(s) : menu_bold_for(s, maxw); ttf_small = 1;      /* the title menu words are all plain (the longest ones would not fit in bold) */
+        ttf_text_fit(x, y - 5, s, ov_on ? ov_fill : sty_fill[style], ov_on ? ov_out : sty_out[style], maxw);    /* title menu: inside its frame */
         ttf_bold = ttf_small = 0;
         return;
     }
@@ -76,7 +85,7 @@ void hud_draw(void)
     for (int e = (int)strlen(tp); e > 0 && tp[e - 1] == ' '; e--) tp[e - 1] = 0;
     snprintf(b, sizeof b, "@ %s", tp);
     font_text(8, 0x20, 0, b);
-    font_text(0xd0, 0xe0, 2, L("TIME"));
+    { const char *tl = L("TIME"); int tw = font_text_width(tl), tx = 0xd0 + 32 - tw; ov_on = 1; ov_fill = rgb565(255, 196, 120); ov_out = rgb565(36, 14, 8); font_text(tx < 150 ? 150 : tx, 0xe0, 2, tl); ov_on = 0; }   /* ends where the original word ends, so it never runs into the clock */
     int sec = SV32(0x11bc);
     snprintf(b, sizeof b, "%.2d:%.2d:%.2d", sec / 0xe10, (sec / 0x3c) % 0x3c, sec % 0x3c);
     font_text(0xf8, 0xe0, 0, b);
