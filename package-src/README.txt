@@ -48,6 +48,13 @@ MUSIC
   The original plays MIDI files. The port plays them with soundfont.sf2 (TimGM6mb). You can put another
   General MIDI SoundFont in its place under the same name; small ones work best on this handheld.
 
+QUESTIONS AND ANSWERS
+  I jumped and now I am stuck going one way, or I seem to bump into an invisible wall in mid-air. Is that a bug?
+    No, that is how the original plays. A jump commits to the direction you take off in: you cannot steer in the
+    air, stop, or turn around until you land. If you jump straight up you come straight down. Other games by Buster
+    let you steer in the air, so this takes some getting used to. Pick the direction before you jump, and use
+    the height of the jump to judge where you will land.
+
 PROBLEMS
   If a launch drops back to the front-end, read log.txt in the port folder (log.prev.txt is the run before).
   "Can't find ..." on the screen means the game files are not where the port looks for them (see SETTING UP).
