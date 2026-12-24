@@ -3,7 +3,7 @@
 #define PLATFORM_H
 #include <stdint.h>
 enum { PK_LEFT = 1, PK_RIGHT = 2, PK_UP = 4, PK_DOWN = 8, PK_JUMP = 16, PK_FIRE = 32, PK_PAUSE = 64, PK_KEY4 = 128,
-       PK_ESC = 256, PK_TITLE = 512 };
+       PK_ESC = 256, PK_TITLE = 512, PK_L1 = 1024, PK_R1 = 2048 };   /* TITLE = SELECT; L1/R1 raw (debug menu code) */
 /* button assignment (flow.c, saved in settings.txt): which pad button jumps / fires; index into A B X Y L R */
 #define BTN_N 6
 extern int G_btn_jump, G_btn_fire;

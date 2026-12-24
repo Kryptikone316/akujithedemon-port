@@ -71,6 +71,12 @@ int main(int argc, char **argv)
         if (getenv("AKUJI_STAGE")) G_stage = atoi(getenv("AKUJI_STAGE"));
         enter_stage();
     } else G_mode = 10;
+    if (getenv("AKUJI_ENTRIES")) { for (int st = 1; st <= 65; st++) { int e[4]; if (data_stage_entry(st, e)) printf("%d none\n", st); else printf("%d %d %d %d %d\n", st, e[0], e[1], e[2], e[3]); } return 0; }   /* test: the debug menu's stage entry table */
+    if (getenv("AKUJI_DBG")) {                       /* test: debug menu unlocked; value lists the overlays to switch on: inv,fly,fps,cpu,xy */
+        const char *d = getenv("AKUJI_DBG"); G_dbg_unlocked = 1;
+        G_dbg_invuln = strstr(d, "inv") != NULL; G_dbg_fly = strstr(d, "fly") != NULL; G_dbg_fps = strstr(d, "fps") != NULL;
+        G_dbg_cpu = strstr(d, "cpu") != NULL; G_dbg_coords = strstr(d, "xy") != NULL; G_dbg_fps10 = 600; G_dbg_cpu_pct = 41; G_dbg_cpu_max = 77;
+    }
     if (getenv("AKUJI_END")) { if (!getenv("AKUJI_GAME")) { new_game(); enter_stage(); } reset_world(0); ending_begin(); }
     if (getenv("AKUJI_MSG")) { extern void msg_test_start(const char *); msg_test_start(getenv("AKUJI_MSG")); }
     if (getenv("AKUJI_SHEET")) {             /* AKUJI_SHEET=file.ppm: tile sheet of layer 0 (transparent = magenta) */

@@ -126,6 +126,32 @@ static void load_ev(int no)
     free(t);
 }
 
+/* debug menu stage select: where the original puts the player when a door leads to stage n (the first "enter stage" command of any ev file:
+ * stage, player tile x/y, camera tile x/y; tiles are 32 px). Stage 1 is the new-game start. Returns 0 on success. */
+int data_stage_entry(int stage, int out[4])
+{
+    static int ready, have[66], tab[66][4];
+    if (!ready) {
+        ready = 1;
+        for (int no = 1; no <= 65; no++) {
+            char rel[64]; snprintf(rel, sizeof rel, "data/ev%03d.dat", no);
+            char *t = rdfile(rel, NULL); if (!t) continue;
+            for (char *p = t; (p = strstr(p, "-00-")) != NULL; p += 4) {
+                if (p - t < 4 || !(p[-1] >= '0' && p[-1] <= '9')) continue;
+                int st, x, y, cx, cy;
+                if (sscanf(p + 4, "%4d-%4d-%4d-%4d-%4d", &st, &x, &y, &cx, &cy) == 5 && st >= 1 && st <= 65 && !have[st]) {
+                    have[st] = 1; tab[st][0] = x * 32 + 0x10; tab[st][1] = y * 32 + 0x13; tab[st][2] = cx * 32; tab[st][3] = cy * 32;
+                }
+            }
+            free(t);
+        }
+        have[1] = 1; tab[1][0] = 0x60; tab[1][1] = 0x73; tab[1][2] = 0; tab[1][3] = 0x1c0;
+    }
+    if (stage < 1 || stage > 65 || !have[stage]) return -1;
+    for (int k = 0; k < 4; k++) out[k] = tab[stage][k];
+    return 0;
+}
+
 /* tkNNN.dat: one message per line, kept as a Delphi dynamic array of strings (length at -4) in the variable SL(0x46d1c8) */
 static void load_tk(int no)
 {

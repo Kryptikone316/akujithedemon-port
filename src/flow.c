@@ -179,13 +179,14 @@ static void title(void)                                                         
 {
     if (G_sub == 0) {
         title_draw_menu();
+        int dbg_sw = dbg_title_step();                                           /* hidden code; swallow L1/R1 confirm presses that belong to it */
         if (INP[0x10] == 0) {
             int dy = IN32(4);
             G_sel += dy;
             if (dy) sound_play(0);
             if (G_sel < 0) G_sel = 3; if (G_sel > 3) G_sel = 0;
         }
-        if (input_pressed_ok()) {
+        if (input_pressed_ok() && !dbg_sw) {
             if (G_sel < 2) {
                 sound_play(1);
                 int s = G_sel;
@@ -246,6 +247,7 @@ draw:
 /* ---- start / continue (FUN_00462f40, mode 0x28) ---- */
 static void start_or_continue(void)
 {
+    dbg_reset_game();
     if (G_sub == 0 && intro()) return;
     G_phase = 0; G_mode = 0x1e;
     new_game();
@@ -320,6 +322,7 @@ void game_frame(uint32_t keys)
     if (G_mode != lastm) { if (getenv("AKUJI_MODELOG")) fprintf(stderr, "frame %d: mode %x stage %d\n", fr, G_mode, G_stage); lastm = G_mode; }
     LI[0][2] = LI[0][3] = 0;
     input_begin(keys);
+    dbg_keys_frame(keys);
     int mode = G_mode;
     if (mode == 0x3c || mode == 0x8c) ev_spawn();
     if (G_mode == 0x8c) script_step();
@@ -336,11 +339,14 @@ void game_frame(uint32_t keys)
     case 100: game_over(); break;
     case 0x82: pause_menu(); break;
     case 0x96: ending_step(); break;
+    case 0x78: dbg_menu(); break;
     }
+    dbg_overlay();
     if (G_mode != 0x82) fade_draw_now();
-    if (!((G_mode == 0x14 && G_sub == 1) || G_mode == 0x82 || G_mode == 0x14 || G_mode == 0x28 || G_mode == 10 || G_mode == 100 || G_mode == 0x96)
+    if (!((G_mode == 0x14 && G_sub == 1) || G_mode == 0x82 || G_mode == 0x14 || G_mode == 0x28 || G_mode == 10 || G_mode == 100 || G_mode == 0x96 || G_mode == 0x78)
         && INP[0x1e] == 1 && INP[0x22] == 0 && G_mode != 0x1e) {
         Vi(SL(0x46d2c0)) = G_sel; G_sel = 0; Vi(SL(0x46cbbc)) = G_mode; G_mode = 0x82; G_phase = 0;
     }
+    dbg_play_step();
     input_end();
 }

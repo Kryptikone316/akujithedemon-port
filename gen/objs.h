@@ -7,7 +7,6 @@ int32_t FUN_004576b4(int32_t param_1, int32_t param_2);
 int32_t FUN_00457880(int32_t param_1);
 int32_t FUN_00457ab4(int32_t param_1);
 int32_t FUN_004580bc(int32_t param_1, int32_t param_2);
-int32_t FUN_00458138(int32_t param_1);
 int32_t FUN_00458274(int32_t param_1);
 int32_t FUN_004583fe(void);
 int32_t FUN_00458404(int32_t param_1);

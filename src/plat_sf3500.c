@@ -30,6 +30,8 @@ uint32_t plat_keys(void)
         if (k & (1u << bj[G_btn_fire])) r |= PK_FIRE; }
     if (k & (1u << JK_START)) r |= PK_PAUSE;
     if (k & (1u << JK_SELECT)) r |= PK_TITLE;
+    if (k & (1u << JK_L1)) r |= PK_L1;
+    if (k & (1u << JK_R1)) r |= PK_R1;
     return r;
 }
 void plat_wait_frame(void)

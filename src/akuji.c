@@ -67,6 +67,14 @@ int main(int argc, char **argv)
         long us = (tb.tv_sec - ta.tv_sec) * 1000000L + (tb.tv_nsec - ta.tv_nsec) / 1000;          /* integer microseconds */
         sum_us += us; if (us > mx_us) mx_us = us; if (us > 16700) late++; if (us > 25000) vlate++; nf++;
         long el_ms = (tb.tv_sec - t0.tv_sec) * 1000L + (tb.tv_nsec - t0.tv_nsec) / 1000000;
+        {   static long w_us, w_max, w_n, w_t0;                          /* debug menu readouts: frames/s and share of a 60 Hz frame spent working, once a second */
+            long now_ms = (tb.tv_sec - t0_all.tv_sec) * 1000L + (tb.tv_nsec - t0_all.tv_nsec) / 1000000;
+            w_us += us; w_n++; if (us > w_max) w_max = us;
+            if (now_ms - w_t0 >= 1000) {
+                G_dbg_fps10 = w_n * 10000L / (now_ms - w_t0); G_dbg_cpu_pct = (int)(w_us * 100 / (16667 * w_n)); G_dbg_cpu_max = (int)(w_max * 100 / 16667);
+                w_us = w_max = w_n = 0; w_t0 = now_ms;
+            }
+        }
         if (el_ms >= 10000) {
             long fps10 = nf * 10000L / el_ms, avg100 = sum_us / nf / 10, mx100 = mx_us / 10;
             fprintf(stderr, "perf: %ld.%ld frames/s, work avg %ld.%02ld max %ld.%02ld ms, over 16.7 ms: %d, over 25 ms: %d (mode %x)\n", fps10 / 10, fps10 % 10, avg100 / 100, avg100 % 100, mx100 / 100, mx100 % 100, late, vlate, G_mode);

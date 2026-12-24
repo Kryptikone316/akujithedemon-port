@@ -138,7 +138,7 @@ void frame_update(void)
         if ((o[2] & 0xff) != 1) continue;
         live++;
         if (o[0x34] == 0) { o[0x1e] += LI[0][2]; o[0x1f] += LI[0][3]; }
-        obj_update(o[3], oa);
+        if (i == 0 && G_dbg_fly && G_mode == 0x3c) dbg_fly_step(oa); else { if (i == 0) dbg_guard_pre(); obj_update(o[3], oa); if (i == 0) dbg_guard_post(); }
         if (o[4] != -1 && (o[2] & 0xff) == 1) {
             shown++;
             int32_t sp = SPRP(o[4]);
@@ -150,7 +150,7 @@ void frame_update(void)
             if (o[0x23] == -1) { int z = Vi(sp + 0x30); if (z < 1) z = 1; if (z > 0xf0) z = 0xf0; Vi(sp + 0x34) = z; }
             else Vi(sp + 0x34) = o[0x23];
         }
-        if (G_mode != 0x82 && G_mode != 0x8c) { if (o[0x1c]) o[0x1c]--; if (o[0x1d]) o[0x1d]--; }
+        if (G_mode != 0x82 && G_mode != 0x8c && G_mode != 0x78) { if (o[0x1c]) o[0x1c]--; if (o[0x1d]) o[0x1d]--; }
         if (G_mode == 0x3c) {
             int hw = o[0x26] / 2, hh = o[0x27] / 2;                       /* hit box insets, in percent of half size (rounded to even, integers only) */
             o[0x28] = pct_round(hw, o[0x3a]); o[0x29] = pct_round(hh, o[0x3b]);
@@ -230,7 +230,7 @@ void frame_draw(void)
     for (int l = 2; l >= 0; l--) if (st[2 + l] != -1 && st[0xb + l] == 0) draw_layer(l);
     for (int z = 1; z <= 7; z++) draw_sprites(z);
     for (int l = 2; l >= 0; l--) if (st[2 + l] != -1 && st[0xb + l] == 1) draw_layer(l);
-    if (G_mode == 0x3c || G_mode == 100 || G_mode == 0x8c) hud_draw();
+    if (G_mode == 0x3c || G_mode == 100 || G_mode == 0x8c || G_mode == 0x78) hud_draw();
     if (Vi(SL(0x46cf28)) != 0) msgbox_step_draw();
     if (Vi(SL(0x46cd00)) != 0) item_step_draw();
     draw_sprites(8);

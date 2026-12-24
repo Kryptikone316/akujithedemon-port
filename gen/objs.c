@@ -669,54 +669,6 @@ int32_t FUN_004580bc(int32_t param_1, int32_t param_2)
   return 0;
 }
 
-int32_t FUN_00458138(int32_t param_1)
-{
-  uint32_t puVar1;
-  int32_t iVar2;
-  int32_t iVar3;
-  uint32_t uVar4;
-  int32_t iVar5;
-  int32_t local_14;
-  
-  puVar1 = SL(0x046cb68);
-  if (Vi(SL(0x046cb68) + 0x20) - 6U < 2) {
-    FUN_004610c4(0x02,8,Vi(SL(0x046cb68) + 0x78) + -0x10000,
-                 Vi(SL(0x046cb68) + 0x7c) + -0x10000);
-  }
-  FUN_00450fd8(Vi(Vi(SL(0x046ce38)) + 0x2dc),0xb,0x01);
-  Vu(puVar1 + 0x70) = 0x5a;
-  Vu(puVar1 + 0x74) = 0x5a;
-  Vu(puVar1 + 0x20) = 8;
-  Vu(puVar1 + 0x84) = 0xffffffc0;
-  if (Vi(puVar1 + 0x88) == 0) {
-    Vu(puVar1 + 0x80) = 0xffffffc0;
-  }
-  else {
-    Vu(puVar1 + 0x80) = 0x40;
-  }
-  if (0 < param_1) {
-    local_14 = param_1;
-    do {
-      iVar5 = 0;
-      do {
-        iVar2 = FUN_004610c4(0x02,0xd,(Vi(SL(0x046cff0) + 0x11b4) * 0x10 + 0x14) * 0x20,
-                             0x200);
-        iVar3 = FUN_00402ac4(4);
-        Vi(puVar1 + iVar2 * 0x104 + 0x88) = iVar3 + iVar5 * 8 + 8;
-        iVar3 = FUN_00402ac4(0x10);
-        uVar4 = (int)(1U - iVar5) >> 0x1f;
-        Vu(puVar1 + iVar2 * 0x104 + 0x84) =
-             iVar3 + ((1U - iVar5 ^ uVar4) - uVar4) * 0x10 + -0x20;
-        iVar5 = iVar5 + 1;
-      } while (iVar5 != 3);
-      Vi(SL(0x046cff0) + 0x11b4) = Vi(SL(0x046cff0) + 0x11b4) + -1;
-    } while ((Vi(SL(0x046cff0) + 0x11b4) != 0) && (local_14 = local_14 + -1, local_14 != 0)
-            );
-  }
-  return 0;
-  return 0;
-}
-
 static int32_t FUN_00458274_i(uint32_t LCB, int32_t param_1)
 {
   int32_t iVar1;
