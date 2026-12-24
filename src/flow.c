@@ -56,6 +56,7 @@ static void mode10(void)                                                        
 static void title_draw_menu(void)
 {
     surf(1, 0, 0, 1);
+    gfx_dim(231, 130, 82, 71, 200);                  /* a little darker behind the menu words */
     text(0xee, 0x88, 2, S(0x462d74), 0); text(0xee, 0x98, 2, S(0x462d88), 0); text(0xee, 0xa8, 2, S(0x462d9c), 0); text(0xee, 0xb8, 2, S(0x462db0), 0);
     text(0, 0xd8, 0, S(0x462dc4), 1);
     text(0xe6, (G_sel * 2 + 0x11) * 8, 1, S(0x462de4), 0);
@@ -109,6 +110,7 @@ static void options(void)
     uint8_t *cfg = VMP(SL(0x46d0e8));
     int32_t *level = (int32_t *)(cfg + 4), *vol = (int32_t *)(cfg + 0x24), *gal = (int32_t *)(cfg + 0x28);
     surf(2, 0, 0, 1);
+    gfx_dim(0, 0, 320, 240, 208);                   /* a little darker behind the menu words */
     text(0, 0x20, 2, S(0x462df8), 1);
     text(0x28, 0x38, 2, S(0x462e0c), 0);
     text(0x28, 0x48, 2, S(0x462eb0), 0);

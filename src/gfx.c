@@ -105,3 +105,13 @@ int gfx_save_ppm(const char *path)
     }
     fclose(f); return 0;
 }
+
+/* darken a rectangle of the frame (keep = how much of each colour stays, out of 256) */
+void gfx_dim(int x, int y, int w, int h, int keep)
+{
+    for (int j = y < 0 ? 0 : y; j < y + h && j < 240; j++) for (int i = x < 0 ? 0 : x; i < x + w && i < 320; i++) {
+        uint16_t p = gfx_fb[j * 320 + i];
+        int r = (p >> 11) * keep >> 8, gg = ((p >> 5) & 63) * keep >> 8, b = (p & 31) * keep >> 8;
+        gfx_fb[j * 320 + i] = (uint16_t)(r << 11 | gg << 5 | b);
+    }
+}
