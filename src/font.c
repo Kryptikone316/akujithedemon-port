@@ -1,5 +1,10 @@
 /* Akuji port: TrueType text with a 1 px outline (the original's FUN_00451004: four offset draws in the outline colour, then the text) */
 #define STB_TRUETYPE_IMPLEMENTATION
+/* floor/ceil of the rasteriser by integer truncation: the SF3500's libm floorf/ceilf give a rare wrong answer (see notes); (int) is a hardware conversion */
+static inline int akuji_ifloor(double x) { int i = (int)x; return (double)i > x ? i - 1 : i; }
+static inline int akuji_iceil(double x)  { int i = (int)x; return (double)i < x ? i + 1 : i; }
+#define STBTT_ifloor(x) akuji_ifloor(x)
+#define STBTT_iceil(x)  akuji_iceil(x)
 #include "third_party/stb_truetype.h"
 #include <stdio.h>
 #include <stdlib.h>
