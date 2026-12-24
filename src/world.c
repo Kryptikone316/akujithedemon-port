@@ -184,6 +184,10 @@ static void draw_sprites(int z)
         int32_t s = SPRP(i);
         if (Vi(s + 0x34) != z || !Vb(s + 0x3d)) continue;
         int img = Vi(s + 0x1c) + Vi(s + 0x20);
+        { static int au = -1; if (au < 0) au = getenv("AKUJI_AUDIT") != NULL;
+          if (au) { static unsigned char seen[4096]; int bad = img < 0 || img >= ncell || !SURF[CELL[img].surf] || CELL[img].w <= 0 || CELL[img].h <= 0;
+              if (bad && img >= 0 && img < 4096 && !seen[img]) { seen[img] = 1; fprintf(stderr, "audit: sprite slot %d draws unusable image %d (ncell %d) z %d\n", i, img, ncell, z); }
+              else if (bad && (img < 0 || img >= 4096)) fprintf(stderr, "audit: sprite slot %d image %d out of range\n", i, img); } }
         if (img < 0 || img >= ncell) continue;
         Cell *c = &CELL[img]; if (!SURF[c->surf]) continue;
         gfx_blit(SURF[c->surf], c->x, c->y, c->w, c->h, Vi(s + 0x2c), Vi(s + 0x30), 1);

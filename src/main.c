@@ -74,6 +74,20 @@ int main(int argc, char **argv)
             fprintf(stderr, "type %2d solid=%d box %dx%d mg %d,%d / tile mg %d,%d\n", t, O[s][0xf8 / 4], O[s][0x98 / 4], O[s][0x9c / 4], O[s][0xa8 / 4], O[s][0xac / 4], O[s][0xa0 / 4], O[s][0xa4 / 4]);
             O[s][2] = 0; }
     }
+    if (getenv("AKUJI_LAYERS")) {            /* layers of the current stage: size, sheet, how many tiles use ids 7/17/15/63/75 (animated) */
+        extern Image *SURF[32]; extern int nstage;
+        for (int l = 0; l < 3; l++) { int a = 0; if (LAY[l].t) for (int i = 0; i < LAY[l].w * LAY[l].h; i++) { int v = LAY[l].t[i]; if (v == 7 || v == 17 || v == 15 || v == 63 || v == 75) a++; }
+            fprintf(stderr, "stage %d layer %d: %dx%d surf %d anim-ids %d\n", G_stage, l, LAY[l].w, LAY[l].h, LAY[l].surf, a); }
+    }
+    if (getenv("AKUJI_BLANKTILES")) {        /* tile ids used by the map whose sheet cell is entirely transparent (black) */
+        extern Image *SURF[32]; Image *im = SURF[LAY[0].surf]; int cnt[1024] = {0};
+        for (int i = 0; i < LAY[0].w * LAY[0].h; i++) if (LAY[0].t[i] < 1024) cnt[LAY[0].t[i]]++;
+        fprintf(stderr, "stage %d blank tiles:", G_stage);
+        for (int id = 0; id < 1024; id++) if (cnt[id]) { int sx = (id % LAY[0].sheetcols) * LAY[0].tw, sy = (id / LAY[0].sheetcols) * LAY[0].th, blank = 1;
+            if (sy + LAY[0].th > im->h) blank = 2; else for (int y = 0; y < LAY[0].th && blank == 1; y++) for (int x = 0; x < LAY[0].tw; x++) if (im->px[(sy + y) * im->w + sx + x]) { blank = 0; break; }
+            if (blank) fprintf(stderr, " %d(x%d%s)", id, cnt[id], blank == 2 ? ",off-sheet" : ""); }
+        fprintf(stderr, "\n");
+    }
     if (getenv("AKUJI_TILES")) {             /* AKUJI_TILES=x0,y0,x1,y1: tile ids of the three layers */
         int x0, y0, x1, y1; extern Layer LAY[3];
         if (sscanf(getenv("AKUJI_TILES"), "%d,%d,%d,%d", &x0, &y0, &x1, &y1) == 4)
@@ -90,6 +104,15 @@ int main(int argc, char **argv)
         if (wallchk < 0) wallchk = getenv("AKUJI_WALLS") != NULL;
         game_frame(keys_now); music_frame();
         if (wallchk) diag_frame(keys_now, i);
+        {   /* AKUJI_BLIP: one-frame flashes (a frame differs from both neighbours that are equal to each other) */
+            static int bl = -1; static uint16_t *f1, *f2; static int blips;
+            if (bl < 0) bl = getenv("AKUJI_BLIP") != NULL;
+            if (bl) { if (!f1) { f1 = calloc(320 * 240, 2); f2 = calloc(320 * 240, 2); }
+                int n = 0, x0 = 999, y0 = 999, x1 = -1, y1 = -1;
+                if (i >= 2) for (int k = 0; k < 320 * 240; k++) if (gfx_fb[k] != f1[k] && f1[k] != f2[k] && gfx_fb[k] == f2[k]) { n++; int x = k % 320, y = k / 320; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+                if (n >= 60 && blips < 12 && i > 60) { blips++; fprintf(stderr, "blip f=%d (frame %d was different): %d px in x %d-%d y %d-%d\n", i, i - 1, n, x0, x1, y0, y1); }
+                memcpy(f2, f1, 320 * 240 * 2); memcpy(f1, gfx_fb, 320 * 240 * 2); }
+        }
         if (getenv("AKUJI_OBJS") && i == atoi(getenv("AKUJI_OBJS"))) fprintf(stderr, "cam %d,%d\n", (LI[0][0] - 0x10000) >> 5, (LI[0][1] - 0x10000) >> 5);
         if (getenv("AKUJI_OBJS") && i == atoi(getenv("AKUJI_OBJS"))) for (int k = 0; k < 256; k++) if (O[k][2]) fprintf(stderr, "obj %3d on=%d type=%d/%d st=%d x=%d y=%d (px %d,%d) sz %d,%d box %d,%d mg %d,%d solid %d\n", k, O[k][2], O[k][3], O[k][6], O[k][8], O[k][0x1e], O[k][0x1f], O[k][0x1e] >> 5, O[k][0x1f] >> 5, O[k][0x1a], O[k][0x1b], O[k][0x98/4], O[k][0x9c/4], O[k][0xa8/4], O[k][0xac/4], O[k][0xf8/4]);
         if (getenv("AKUJI_WTRACE")) {            /* world-space player and type-21 platforms: frame, player x,y (px), cam, then platform x,y */
