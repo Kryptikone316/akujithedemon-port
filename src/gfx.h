@@ -12,7 +12,7 @@ void qda_close(void);
 void qda_reload(void);                                 /* re-decode loaded pictures (language switch) */
 Image *qda_image(const char *name);                    /* case-insensitive; cached; NULL if missing */
 
-extern uint16_t gfx_fb[320 * 240];
+extern uint16_t gfx_fb[320 * 240] __attribute__((aligned(8)));
 void gfx_clear(uint16_t c);
 void gfx_dim(int x, int y, int w, int h, int keep);
 void gfx_fillrect(int x, int y, int w, int h, uint16_t c);

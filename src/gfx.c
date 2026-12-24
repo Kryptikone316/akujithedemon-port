@@ -5,7 +5,7 @@
 #include <strings.h>
 #include "overlay.h"
 
-uint16_t gfx_fb[320 * 240];
+uint16_t gfx_fb[320 * 240] __attribute__((aligned(8)));
 
 static uint8_t *qda_data; static size_t qda_len;
 typedef struct { char name[0x100]; uint32_t off, size; Image img; int loaded; } Ent;

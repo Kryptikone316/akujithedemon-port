@@ -23,6 +23,7 @@ static void show_error(const char *fontp, const char *dir, const char *miss)
 
 int main(int argc, char **argv)
 {
+    setvbuf(stdout, NULL, _IOLBF, 0);                                 /* driver messages land in log.txt in order with ours */
     char exedir[512] = ".";
     ssize_t n = readlink("/proc/self/exe", exedir, sizeof exedir - 1);
     if (n > 0) { exedir[n] = 0; char *s = strrchr(exedir, '/'); if (s) *s = 0; }

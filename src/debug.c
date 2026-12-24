@@ -112,7 +112,8 @@ void dbg_menu(void)
     int ok = input_pressed_ok(), close = (nw & (PK_TITLE | PK_PAUSE)) != 0;
     if (dy) { dsel = (dsel + dy + 9) % 9; sound_play(0); }
     int act = ok || dx;
-    gfx_dim(0, 0, 320, 240, 110);
+    {   uint32_t *w = (uint32_t *)gfx_fb;                         /* half brightness, two pixels per step (the general dim was ~7 ms a frame on the device) */
+        for (int i = 0; i < 320 * 240 / 2; i++) w[i] = (w[i] >> 1) & 0x7bef7bef; }
     switch (dsel) {
     case 0: if (act) { G_dbg_invuln ^= 1; sound_play(1); } break;
     case 1: if (ok) { if (SV32(0x11b4) < SV32(0x11b8)) SV32(0x11b4)++; FUN_00450fd8(Vi(Vi(SL(0x46ce38)) + 0x2dc), 0x10, 1); } break;
