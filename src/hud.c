@@ -41,16 +41,16 @@ static int wants_ttf(const char *s)
     }
     return 0;
 }
-extern int ttf_bold;
-int font_text_width(const char *s) { if (!wants_ttf(s)) return (int)strlen(s) * 8; ttf_bold = 1; int w = ttf_width(s); ttf_bold = 0; return w; }
+extern int ttf_bold, ttf_small;
+int font_text_width(const char *s) { if (!wants_ttf(s)) return (int)strlen(s) * 8; ttf_bold = ttf_small = 1; int w = ttf_width(s); ttf_bold = ttf_small = 0; return w; }
 void font_text(int x, int y, int style, const char *s)
 {
     if (wants_ttf(s)) {
         if (!sty_ready) sample_styles();
         if (style < 0 || style > 3) style = 0;
-        ttf_bold = 1;
-        ttf_text_fit(x, y - 5, s, sty_fill[style], sty_out[style], x == 0xee ? 74 : 318 - x);    /* title menu: inside its frame */
-        ttf_bold = 0;
+        ttf_bold = ttf_small = 1;
+        ttf_text_fit(x, y - 5, s, sty_fill[style], sty_out[style], x == 0xee ? 62 : 318 - x);    /* title menu: inside its frame */
+        ttf_bold = ttf_small = 0;
         return;
     }
     for (int i = 0; s[i]; i++) {

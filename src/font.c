@@ -54,11 +54,14 @@ int font_init(const char *path)
 static stbtt_fontinfo FI2[2]; static unsigned char *FB2[2]; static float FS2[2]; static int cjk_pref;   /* slot 0 Chinese, 1 Japanese */
 static const float SQF[4] = {1.0f, 0.88f, 0.78f, 0.68f};   /* horizontal squeeze steps, for a line that is a little too long */
 static int SQ;
+int ttf_small;                      /* menu text: 11 px instead of 13, about the height of the game's own letters */
+#define SMALLF 0.85f
 int ttf_bold;                       /* menu text: every stroke one pixel wider, so it reads on a busy picture */
 static stbtt_fontinfo *font_for(int cp, float *scale)
 {
-    if (stbtt_FindGlyphIndex(&FI, cp)) { *scale = FS; return &FI; }
-    for (int k = 0; k < 2; k++) { int s = k ? 1 - cjk_pref : cjk_pref; if (FB2[s] && stbtt_FindGlyphIndex(&FI2[s], cp)) { *scale = FS2[s]; return &FI2[s]; } }
+    float k = ttf_small ? SMALLF : 1.0f;
+    if (stbtt_FindGlyphIndex(&FI, cp)) { *scale = FS * k; return &FI; }
+    for (int k = 0; k < 2; k++) { int s = k ? 1 - cjk_pref : cjk_pref; if (FB2[s] && stbtt_FindGlyphIndex(&FI2[s], cp)) { *scale = FS2[s] * k; return &FI2[s]; } }
     return NULL;
 }
 static void render_glyph(int cp, Glyph *g)
@@ -87,7 +90,7 @@ static Glyph *glyph(int cp)
     if (cp < 32 || cp == 0x7f) cp = '?';
     float sc; stbtt_fontinfo *fi = font_for(cp, &sc);
     if (!fi) { if (cp == '?') return &GT[0]; return glyph('?'); }                  /* no such letter in any font */
-    int key = cp | SQ << 24 | cjk_pref << 27 | ttf_bold << 28;
+    int key = cp | SQ << 24 | cjk_pref << 27 | ttf_bold << 28 | ttf_small << 29;
     unsigned h = (unsigned)key * 2654435761u >> 20 & (GT_N - 1);
     for (int n = 0; n < GT_N; n++, h = (h + 1) & (GT_N - 1)) {
         Glyph *g = &GT[h];
@@ -133,7 +136,7 @@ static void draw_run(int x, int y, const char *s, uint16_t col)
     for (int c; (c = utf8_next(&s)); ) {
         Glyph *g = glyph(c);
         for (int j = 0; j < g->h; j++) {
-            int yy = y + ASC + g->yo + j; if (yy < 0 || yy >= 240) continue;
+            int yy = y + (ttf_small ? (int)((ASC - 1) * SMALLF + 0.5f) + 1 : ASC) + g->yo + j; if (yy < 0 || yy >= 240) continue;
             for (int i = 0; i < g->w; i++) {
                 int xx = x + g->xo + i; if (xx < 0 || xx >= 320) continue;
                 int a = g->bm[j * g->w + i]; if (!a) continue;

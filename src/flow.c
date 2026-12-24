@@ -122,7 +122,7 @@ static void options(void)
     text(0xe8, 0x48, 0, b, 0);
     snprintf(b, sizeof b, "%3d%%", music_level * 10);
     text(0xe8, 0x58, 0, b, 0);
-    { extern int hud_force_ttf; hud_force_ttf = 1; text(0xd0, 0x68, 0, lang_name(lang_current()), 0); hud_force_ttf = 0; }
+    { extern int hud_force_ttf; hud_force_ttf = 1; text(0xe8, 0x68, 0, lang_name(lang_current()), 0); hud_force_ttf = 0; }
     uint32_t gn = Vu(SL(0x46d010) + *gal * 4);
     text(0xe8, 0x78, 2, S(gn), 0);
     if (cfg[*gal + 0x2c] == 1) text(0x108, 0x78, 0, S(0x462f04), 0); else text(0x108, 0x78, 2, S(0x462f10), 0);

@@ -10,7 +10,7 @@
 
 const LangInfo LANGS[] = {
     { "en", "English", "English" }, { "de", "Deutsch", "Deutsch" }, { "es", "Español", "Espanol" }, { "fr", "Français", "Francais" },
-    { "it", "Italiano", "Italiano" }, { "pl", "Polski", "Polski" }, { "pt_BR", "Português (BR)", "Portugues (BR)" },
+    { "it", "Italiano", "Italiano" }, { "pl", "Polski", "Polski" }, { "pt_BR", "Português", "Portugues (BR)" },
     { "ru", "Русский", "Russian" }, { "tr", "Türkçe", "Turkce" }, { "zh_CN", "简体中文", "Chinese" }, { "ja", "日本語", "Japanese" },
 };
 const int NLANGS = (int)(sizeof LANGS / sizeof LANGS[0]);
