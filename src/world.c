@@ -9,10 +9,10 @@ void obj_update(int32_t type, int32_t o);
 typedef struct { int tile, cur, cnt, timer; struct { int dur, sx, sy; } f[6]; } TileAnim;
 static TileAnim TA[2]; static int nTA;
 static int ov_on[1024], ov_x[1024], ov_y[1024];
-static void anim_add(int tile, int sx, const int *ys, int n)
+static void anim_add(int tile, int sy, const int *xs, int n)
 {
     TileAnim *a = &TA[nTA++]; memset(a, 0, sizeof *a); a->tile = tile; a->cnt = n;
-    for (int i = 0; i < n; i++) { a->f[i].dur = 8; a->f[i].sx = sx; a->f[i].sy = ys[i]; }
+    for (int i = 0; i < n; i++) { a->f[i].dur = 8; a->f[i].sx = xs[i]; a->f[i].sy = sy;   /* the frames run along a sheet row: the varying value is x, the fixed one is y */ }
 }
 void anim_setup(int group)
 {
