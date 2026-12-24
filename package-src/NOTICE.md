@@ -21,7 +21,8 @@ affiliated with or endorsed by them.
 - TinySoundFont (MIT, `licenses/TinySoundFont-LICENSE.txt`) and TinyMidiLoader (zlib, `licenses/TinyMidiLoader-LICENSE.txt`),
   both by Bernhard Schelling, play the music.
 - `soundfont.sf2` is TimGM6mb by Tim Brechbill, under the GNU General Public License, version 2
-  (`licenses/GPL-2.0.txt`). It is a separate work shipped alongside the program.
+  (`licenses/GPL-2.0.txt`). It is an unmodified copy (md5 1f1ad87ae6f87033d9a591eca567d919) and a separate work shipped
+  alongside the program, not part of it; you may replace it with another General MIDI SoundFont of the same name.
 - stb_image and stb_truetype by Sean Barrett: public domain / MIT (`licenses/stb-LICENSE.txt`).
 - Chinese and Japanese letters come from `lang/zh_CN.ttf` and `lang/ja.ttf`, cut-down copies of Noto Sans CJK (SIL OFL 1.1:
   `licenses/Noto-CJK-OFL.txt`) that hold only the letters the port can show.

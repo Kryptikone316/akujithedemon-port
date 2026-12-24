@@ -58,6 +58,8 @@ His horns are all that grew..! = Nur seine Hörner sind gewachsen..!
 Akuji learned a lesson. = Akuji hat eine Lektion gelernt.
 Disgusted, he decides to = Angewidert beschließt er,
 not cause mischief anymore. = keinen Unfug mehr zu treiben.
+JUMP BUTTON = SPRUNGTASTE
+FIRE BUTTON = FEUERTASTE
 [tk001]
 0 = Der [Held] hat dich gefangen! Du musst deine [9 Kräfte] finden, um zu entkommen!\e
 1 = Das sind [Manasteine].\kWenn du genug davon sammelst, wächst deine Lebensanzeige.\e

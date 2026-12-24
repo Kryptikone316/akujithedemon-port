@@ -33,6 +33,7 @@ CONTROLS
   D-pad ........... move, choose
   A ............... jump; OK in the menus
   B ............... fire; OK in the menus
+                    (OPTION > JUMP BUTTON / FIRE BUTTON can give them to A, B, X, Y, L or R instead)
   START ........... pause: CONTINUE, SE VOLUME and MUSIC VOLUME (left/right change them), RESET (back to the title), EXIT
   SELECT + START .. hold to leave at once
 
@@ -40,8 +41,8 @@ SAVING
   The game saves at the save points. Your save is kept in roms/ports/akujithedemon/save/, not in the game folder.
 
 OPTIONS
-  On the title screen, OPTION has GAME LEVEL, SE VOLUME, MUSIC VOLUME (the port's own, 0-100%), LANGUAGE, GALLERY and EXIT.
-  The level, both volumes and the language are kept in save/settings.txt, with what the ending has unlocked.
+  On the title screen, OPTION has GAME LEVEL, SE VOLUME, MUSIC VOLUME (the port's own, 0-100%), LANGUAGE, JUMP BUTTON, FIRE BUTTON, GALLERY and EXIT.
+  The level, both volumes, the language and the buttons are kept in save/settings.txt, with what the ending has unlocked.
 
 MUSIC
   The original plays MIDI files. The port plays them with soundfont.sf2 (TimGM6mb). You can put another

@@ -58,6 +58,8 @@ His horns are all that grew..! = 只有角长出来了..！
 Akuji learned a lesson. = 阿库吉吸取了教训。
 Disgusted, he decides to = 他厌恶地决定
 not cause mischief anymore. = 不再恶作剧了。
+JUMP BUTTON = 跳跃按键
+FIRE BUTTON = 火焰按键
 [tk001]
 0 = [勇者]抓住了你！你必须找到你的[九种力量]才能逃脱！\e
 1 = 这些是[魔力石]。\k收集足够多就能增加你的生命条。\e

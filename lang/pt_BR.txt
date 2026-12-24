@@ -58,6 +58,8 @@ His horns are all that grew..! = Só os chifres dele cresceram..!
 Akuji learned a lesson. = Akuji aprendeu uma lição.
 Disgusted, he decides to = Enojado, ele decide não
 not cause mischief anymore. = fazer mais travessuras.
+JUMP BUTTON = BOTÃO DE PULO
+FIRE BUTTON = BOTÃO DE FOGO
 [tk001]
 0 = O [Herói] capturou você! Você precisa encontrar seus [9 Poderes] para escapar!\e
 1 = Estas são [Pedras de Mana].\kColetar o bastante delas aumenta sua barra de vida.\e

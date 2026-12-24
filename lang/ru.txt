@@ -58,6 +58,8 @@ His horns are all that grew..! = Выросли лишь его рога..!
 Akuji learned a lesson. = Акудзи усвоил урок.
 Disgusted, he decides to = С отвращением он решает
 not cause mischief anymore. = больше не шалить.
+JUMP BUTTON = КНОПКА ПРЫЖКА
+FIRE BUTTON = КНОПКА ОГНЯ
 [tk001]
 0 = [Герой] взял тебя в плен! Найди свои [9 Сил], чтобы сбежать!\e
 1 = Это [Камни маны].\kЕсли собрать достаточно, шкала жизни вырастет.\e

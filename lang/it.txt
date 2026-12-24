@@ -58,6 +58,8 @@ His horns are all that grew..! = Gli sono cresciute solo le corna..!
 Akuji learned a lesson. = Akuji ha imparato la lezione.
 Disgusted, he decides to = Disgustato, decide di non
 not cause mischief anymore. = fare più dispetti.
+JUMP BUTTON = TASTO SALTO
+FIRE BUTTON = TASTO FUOCO
 [tk001]
 0 = L'[Eroe] ti ha catturato! Devi trovare i tuoi [9 Poteri] per fuggire!\e
 1 = Queste sono [Pietre di Mana].\kRaccoglierne abbastanza aumenta la tua barra della vita.\e

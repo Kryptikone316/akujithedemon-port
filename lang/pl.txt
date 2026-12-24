@@ -58,6 +58,8 @@ His horns are all that grew..! = Urosły mu tylko rogi..!
 Akuji learned a lesson. = Akuji odebrał lekcję.
 Disgusted, he decides to = Zniesmaczony postanawia
 not cause mischief anymore. = już nie psocić.
+JUMP BUTTON = PRZYCISK SKOKU
+FIRE BUTTON = PRZYCISK OGNIA
 [tk001]
 0 = [Bohater] cię pojmał! Musisz odnaleźć swoje [9 Mocy], by uciec!\e
 1 = To są [Kamienie Many].\kZebranie odpowiedniej ilości zwiększy twój pasek życia.\e

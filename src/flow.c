@@ -64,16 +64,26 @@ static void title_draw_menu(void)
 
 /* options (sub-mode 1 of the title). The original lists 10 items; FULL SCREEN, WAIT and SOFTWARE VSYNC do nothing on the handheld and
  * the key assignment is the console's button layout, so those are left out here. The port adds MUSIC VOLUME (the original's MIDI
- * volume was the PC's): 0 GAME LEVEL, 1 SE VOLUME, 2 MUSIC VOLUME, 3 GALLERY, 4 EXIT. Level and both volumes are kept in save/settings.txt. */
+ * volume was the PC's), LANGUAGE, and JUMP / FIRE BUTTON (the original's key assignment, for the handheld's A B X Y L R):
+ * 0 GAME LEVEL, 1 SE VOLUME, 2 MUSIC VOLUME, 3 LANGUAGE, 4 JUMP BUTTON, 5 FIRE BUTTON, 6 GALLERY, 7 EXIT. Kept in save/settings.txt. */
 static const char *LEVELS[3] = {"EASY", "NORMAL", "HARD"};
 static int music_level = 8;                                                       /* 0..10 */
+/* button assignment (the original's JUMP / FIRE BUTTON ASSIGN): index into BTN_NAMES, read by the platform layer; START stays pause */
+int G_btn_jump = 0, G_btn_fire = 1;
+const char *const BTN_NAMES[BTN_N] = {"A", "B", "X", "Y", "L", "R"};
+static void btn_change(int *me, int *other, int dx)
+{
+    int old = *me, v = (old + dx + BTN_N) % BTN_N;
+    if (v == *other) *other = old;                                                 /* taking the other action's button swaps the two */
+    *me = v;
+}
 void music_set_volume(int pct);
 
 void settings_save(void)
 {
     uint8_t *cfg = VMP(SL(0x46d0e8));
     FILE *f = fopen(fs_file_path("settings.txt", G_dir), "w"); if (!f) return;
-    fprintf(f, "language %s\nlevel %d\nse_volume %d\nmusic_volume %d\nunlocked", LANGS[lang_current()].code, *(int32_t *)(cfg + 4), *(int32_t *)(cfg + 0x24), music_level);
+    fprintf(f, "language %s\nlevel %d\nse_volume %d\nmusic_volume %d\njump_button %d\nfire_button %d\nunlocked", LANGS[lang_current()].code, *(int32_t *)(cfg + 4), *(int32_t *)(cfg + 0x24), music_level, G_btn_jump, G_btn_fire);
     for (int i = 0; i < 7; i++) fprintf(f, " %d", cfg[0x1c + i] ? 1 : 0);      /* what the ending unlocked: Normal/Hard ranks ... */
     fprintf(f, "\ngallery");
     for (int i = 0; i < 7; i++) fprintf(f, " %d", cfg[0x2c + i] ? 1 : 0);
@@ -98,9 +108,12 @@ void settings_load(void)
             if (!strcmp(k, "level") && v >= 0 && v <= 2) *(int32_t *)(cfg + 4) = v;
             else if (!strcmp(k, "se_volume") && v >= 0 && v <= 10) *(int32_t *)(cfg + 0x24) = v;
             else if (!strcmp(k, "music_volume") && v >= 0 && v <= 10) music_level = v;
+            else if (!strcmp(k, "jump_button") && v >= 0 && v < BTN_N) G_btn_jump = v;
+            else if (!strcmp(k, "fire_button") && v >= 0 && v < BTN_N) G_btn_fire = v;
         }
         fclose(f);
     }
+    if (G_btn_jump == G_btn_fire) { G_btn_jump = 0; G_btn_fire = 1; }               /* a hand-edited file must not give both to one button */
     audio_set_volume(*(int32_t *)(cfg + 0x24) * 10);
     music_set_volume(music_level * 10);
 }
@@ -116,8 +129,10 @@ static void options(void)
     text(0x28, 0x48, 2, S(0x462eb0), 0);
     text(0x28, 0x58, 2, L("MUSIC VOLUME"), 0);
     text(0x28, 0x68, 2, L("LANGUAGE"), 0);
-    text(0x28, 0x78, 1, S(0x462ec4), 0);
-    text(0x28, 0x88, 2, S(0x462ed4), 0);
+    text(0x28, 0x78, 2, L("JUMP BUTTON"), 0);
+    text(0x28, 0x88, 2, L("FIRE BUTTON"), 0);
+    text(0x28, 0x98, 1, S(0x462ec4), 0);
+    text(0x28, 0xa8, 2, S(0x462ed4), 0);
     {   uint32_t nm = Vu(SL(0x46d1a0) + *level * 4); int st = Vi(SL(0x46d348) + *level * 4);
         text(0xe8, 0x38, st, S(nm) ? S(nm) : LEVELS[*level], 0); }
     char b[16]; snprintf(b, sizeof b, "%3d%%", *vol * 10);
@@ -125,9 +140,11 @@ static void options(void)
     snprintf(b, sizeof b, "%3d%%", music_level * 10);
     text(0xe8, 0x58, 0, b, 0);
     { extern int hud_force_ttf; hud_force_ttf = 1; text(0xe8, 0x68, 0, lang_name(lang_current()), 0); hud_force_ttf = 0; }
+    text(0xe8, 0x78, 0, BTN_NAMES[G_btn_jump], 0);
+    text(0xe8, 0x88, 0, BTN_NAMES[G_btn_fire], 0);
     uint32_t gn = Vu(SL(0x46d010) + *gal * 4);
-    text(0xe8, 0x78, 2, S(gn), 0);
-    if (cfg[*gal + 0x2c] == 1) text(0x108, 0x78, 0, S(0x462f04), 0); else text(0x108, 0x78, 2, S(0x462f10), 0);
+    text(0xe8, 0x98, 2, S(gn), 0);
+    if (cfg[*gal + 0x2c] == 1) text(0x108, 0x98, 0, S(0x462f04), 0); else text(0x108, 0x98, 2, S(0x462f10), 0);
     text(0xe0, (G_sel * 2 + 7) * 8, 1, S(0x462f1c), 0);
     int dx = IN32(0), dy = IN32(4);
     if (INP[0x10] == 0) {
@@ -141,18 +158,20 @@ static void options(void)
                 do { i = (i + dx + NLANGS) % NLANGS; } while (!lang_available(i));
                 sound_play(1); lang_set(i); settings_save();
             } break;
-        case 4: if (dx && *gal + dx >= 0 && *gal + dx <= 6) { sound_play(0); *gal += dx; } break;
+        case 4: if (dx) { sound_play(1); btn_change(&G_btn_jump, &G_btn_fire, dx); settings_save(); } break;
+        case 5: if (dx) { sound_play(1); btn_change(&G_btn_fire, &G_btn_jump, dx); settings_save(); } break;
+        case 6: if (dx && *gal + dx >= 0 && *gal + dx <= 6) { sound_play(0); *gal += dx; } break;
         }
-        G_sel += dy; if (G_sel < 0) G_sel = 5; if (G_sel > 5) G_sel = 0;
+        G_sel += dy; if (G_sel < 0) G_sel = 7; if (G_sel > 7) G_sel = 0;
     }
     if (input_pressed_ok()) {
-        if (G_sel == 4) {
+        if (G_sel == 6) {
             if (cfg[*gal + 0x2c] == 1) {
                 char nm[32]; snprintf(nm, sizeof nm, "omake%.02d.bmp", *gal + 1);
                 pic_load(nm); sound_play(1); G_sub = 2;
             } else sound_play(2);
         }
-        if (G_sel == 5) { sound_play(1); G_sub = 0; G_sel = 2; }
+        if (G_sel == 7) { sound_play(1); G_sub = 0; G_sel = 2; }
     }
 }
 
@@ -179,7 +198,7 @@ static void title(void)                                                         
     } else if (G_sub == 1) options();
     else if (G_sub == 2) {
         pic_draw(0, 0, 0x11);
-        if (input_pressed_ok()) { pic_free(); G_sub = 1; G_sel = 4; }
+        if (input_pressed_ok()) { pic_free(); G_sub = 1; G_sel = 6; }
     }
 }
 

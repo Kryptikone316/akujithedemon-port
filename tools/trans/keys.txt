@@ -56,6 +56,8 @@ U54	His horns are all that grew..!
 U55	Akuji learned a lesson.
 U56	Disgusted, he decides to
 U57	not cause mischief anymore.
+U58	JUMP BUTTON
+U59	FIRE BUTTON
 [pages]
 P001	The [Hero] has captured you! You must find your [9 Powers] in order to escape!
 P002	These are [Mana Stones].

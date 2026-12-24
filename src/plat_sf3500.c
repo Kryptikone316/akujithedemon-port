@@ -25,10 +25,10 @@ uint32_t plat_keys(void)
     if (k & (1u << JK_RIGHT)) r |= PK_RIGHT;
     if (k & (1u << JK_UP))    r |= PK_UP;
     if (k & (1u << JK_DOWN))  r |= PK_DOWN;
-    if (k & (1u << JK_A))     r |= PK_JUMP;
-    if (k & (1u << JK_B))     r |= PK_FIRE;
+    {   static const int bj[BTN_N] = {JK_A, JK_B, JK_X, JK_Y, JK_L1, JK_R1};
+        if (k & (1u << bj[G_btn_jump])) r |= PK_JUMP;
+        if (k & (1u << bj[G_btn_fire])) r |= PK_FIRE; }
     if (k & (1u << JK_START)) r |= PK_PAUSE;
-    if (k & (1u << JK_X))     r |= PK_KEY4;
     if (k & (1u << JK_SELECT)) r |= PK_TITLE;
     return r;
 }

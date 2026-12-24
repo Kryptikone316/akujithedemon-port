@@ -6488,7 +6488,7 @@ int32_t FUN_00461738(int32_t param_1, int32_t param_2, int32_t param_3)
   uint32_t uVar4;
   
   piVar1 = (param_1 + 0x48 + param_2 * 4);
-  Vi(piVar1) = Vi(piVar1) + (-1) * 4;
+  Vi(piVar1) = Vi(piVar1) + -1;
   if (Vi(param_1 + 0x48 + param_2 * 4) < 1) {
     Vu(param_1 + 0x48 + param_2 * 4) = param_3;
     iVar2 = FUN_004513e0(Vi(param_1 + 0x78),Vi(param_1 + 0x7c),
@@ -6631,10 +6631,10 @@ int32_t FUN_00451164(int32_t param_1, int32_t param_2)
 
 int32_t FUN_0045117c(uint32_t param_1, int32_t param_2)
 {
-  if ((Vi(param_1) < 0) && (Vi(param_1) = Vi(param_1) + (param_2) * 4, -1 < Vi(param_1))) {
+  if ((Vi(param_1) < 0) && (Vi(param_1) = Vi(param_1) + param_2, -1 < Vi(param_1))) {
     Vi(param_1) = 0;
   }
-  if ((0 < Vi(param_1)) && (Vi(param_1) = Vi(param_1) - (param_2) * 4, Vi(param_1) < 1)) {
+  if ((0 < Vi(param_1)) && (Vi(param_1) = Vi(param_1) - param_2, Vi(param_1) < 1)) {
     Vi(param_1) = 0;
   }
   return 0;

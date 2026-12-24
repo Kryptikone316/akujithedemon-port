@@ -4,6 +4,10 @@
 #include <stdint.h>
 enum { PK_LEFT = 1, PK_RIGHT = 2, PK_UP = 4, PK_DOWN = 8, PK_JUMP = 16, PK_FIRE = 32, PK_PAUSE = 64, PK_KEY4 = 128,
        PK_ESC = 256, PK_TITLE = 512 };
+/* button assignment (flow.c, saved in settings.txt): which pad button jumps / fires; index into A B X Y L R */
+#define BTN_N 6
+extern int G_btn_jump, G_btn_fire;
+extern const char *const BTN_NAMES[BTN_N];
 void     plat_init(void);
 void     plat_present(const uint16_t *fb);        /* 320x240 RGB565 */
 uint32_t plat_keys(void);

@@ -51,6 +51,17 @@ int main(int argc, char **argv)
         }
         return 0;
     }
+    if (getenv("AKUJI_MKSAVE")) {                    /* AKUJI_MKSAVE=file AKUJI_STAGE/PX/PY/CAMX/CAMY: write a save.dat of a new game placed there (Wine reference runs) */
+        new_game();
+        if (getenv("AKUJI_CAMY")) SV32(0x11b0) = atoi(getenv("AKUJI_CAMY"));
+        if (getenv("AKUJI_CAMX")) SV32(0x11ac) = atoi(getenv("AKUJI_CAMX"));
+        if (getenv("AKUJI_PX")) SV32(0x11a4) = atoi(getenv("AKUJI_PX"));
+        if (getenv("AKUJI_PY")) SV32(0x11a8) = atoi(getenv("AKUJI_PY"));
+        if (getenv("AKUJI_STAGE")) G_stage = atoi(getenv("AKUJI_STAGE"));
+        SV32(0x11a0) = G_stage;
+        FILE *sf = fopen(getenv("AKUJI_MKSAVE"), "wb"); fwrite(SAVE, 1, 0x11e4, sf); fclose(sf);
+        return 0;
+    }
     if (getenv("AKUJI_GAME")) {                      /* skip the title: straight into a new game */
         new_game();
         if (getenv("AKUJI_CAMY")) SV32(0x11b0) = atoi(getenv("AKUJI_CAMY"));

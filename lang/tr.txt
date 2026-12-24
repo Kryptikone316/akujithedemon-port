@@ -58,6 +58,8 @@ His horns are all that grew..! = Sadece boynuzları büyümüş..!
 Akuji learned a lesson. = Akuji bir ders aldı.
 Disgusted, he decides to = İğrenerek, artık yaramazlık
 not cause mischief anymore. = yapmamaya karar verdi.
+JUMP BUTTON = ZIPLAMA TUŞU
+FIRE BUTTON = ATEŞ TUŞU
 [tk001]
 0 = [Kahraman] seni yakaladı! Kaçmak için [9 Gücünü] bulmalısın!\e
 1 = Bunlar [Mana Taşları].\kYeterince toplarsan can çubuğun uzar.\e

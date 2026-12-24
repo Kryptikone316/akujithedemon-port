@@ -95,3 +95,14 @@ identical to Akuji-game.zip; Akuji_Patcher.exe = D-Boy English patch, Visual Pat
 - Only akuji.exe of 502784 (JP) / 502788 (EN) bytes is accepted.
 - OPEN (decision for the user): gen/objs.c is machine-translated from the original program's code. Fine for a private build; for publishing it is a
   derivative of the game's code, which has no redistribution grant. Options in the handoff.
+
+## 2026-12-23 (night): Wine reference comparison of all 64 stages, doors, statue save
+- Method: tools mksave hook (AKUJI_MKSAVE) writes a save.dat per stage (wine/refsaves/sNN.dat: the stage's first entry point; dNN.dat: player at a door);
+  wine/refshots.sh / refdoors.sh / refstatue.sh run the ORIGINAL under Wine (Continue, idle 1.5/4/7 s shots, or Up at the door), tools/refcompare.py finds the
+  best matching engine frame (all frames, both blink parities) and counts differing RGB565 pixels; tools/refdiff.py shows Wine | engine | diff.
+- Result: 62 of 64 stages pixel-identical at all three shots (the rest: a one-heart blink, a 1 px boss bob, a clock digit = timing); door arrivals identical
+  in all 63 stages; the statue save.dat equals Wine's byte for byte except the play-time fields; run/jump/left-run on stage 1 give the same x/y tracks.
+- BUG FOUND by this: tools/gen.py scaled `*p = *p + k` as pointer arithmetic (k*4) for int* locals/params. Hit FUN_00461738 (homing steering timer of the type-51
+  ghost in stages 21/22: it turned 4x too fast), FUN_0045117c (velocity damping helper, used by types 67/68/77 and FUN_00459624). Fixed with a lookbehind in the
+  scaling regex; regen gives exactly those 3 lines. The ghost trajectory (loops out right, comes back) now follows Wine's recording.
+- Objects that blink every other frame (the final orb: orange/purple; the ghost) are 50% invisible in a single shot: compare with all frame parities.

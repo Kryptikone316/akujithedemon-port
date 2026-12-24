@@ -58,6 +58,8 @@ His horns are all that grew..! = Seules ses cornes ont poussé..!
 Akuji learned a lesson. = Akuji a appris sa leçon.
 Disgusted, he decides to = Dégoûté, il décide de ne plus
 not cause mischief anymore. = faire de bêtises.
+JUMP BUTTON = BOUTON SAUT
+FIRE BUTTON = BOUTON FEU
 [tk001]
 0 = Le [Héros] vous a capturé ! Trouvez vos [9 Pouvoirs] pour vous échapper !\e
 1 = Voici des [Pierres de Mana].\kEn ramasser assez fait grandir votre jauge de vie.\e

@@ -49,7 +49,7 @@ def convert(body, ptrvars):
     # pointer locals: name[expr] -> V(name + (expr)*size) ; *name -> V(name)
     for name, (t, acc, size) in ptrvars.items():
         if size > 1:
-            s = re.sub(r'\b%s ([+-]) (-?\w+)\b(?!\s*\*)' % re.escape(name), lambda m: '%s %s (%s) * %d' % (name, m.group(1), m.group(2), size), s)
+            s = re.sub(r'(?<!\*)\b%s ([+-]) (-?\w+)\b(?!\s*\*)' % re.escape(name), lambda m: '%s %s (%s) * %d' % (name, m.group(1), m.group(2), size), s)
         while True:
             m = re.search(r'\b' + re.escape(name) + r'\[', s)
             if not m: break
