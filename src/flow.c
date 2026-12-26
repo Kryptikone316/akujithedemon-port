@@ -1,6 +1,7 @@
 /* Akuji port: game flow = the mode machine of the original's timer callback (FUN_00464d2c).
  * modes: 10 title init, 0x14 title/options, 0x28 start/continue, 0x1e enter stage, 0x3c play, 0x82 pause, 0x8c event script,
  *        100 game over, 0x96 ending, 999 quit.  Menu code is written by hand from the decompile (it is drawing + a few variables). */
+#include <time.h>
 #include "vmcode.h"
 #include "platform.h"
 #include "font.h"
@@ -319,7 +320,10 @@ int g_shake;
 void game_frame(uint32_t keys)
 {
     static int lastm = -1, fr; fr++;
-    if (G_mode != lastm) { if (getenv("AKUJI_MODELOG")) fprintf(stderr, "frame %d: mode %x stage %d\n", fr, G_mode, G_stage); lastm = G_mode; }
+    if (G_mode != lastm) {                                              /* log.txt: every mode change with the time, to line up with the driver's own messages */
+        static struct timespec t0; struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); if (!t0.tv_sec) t0 = t;
+        long ms = (t.tv_sec - t0.tv_sec) * 1000L + (t.tv_nsec - t0.tv_nsec) / 1000000;
+        fprintf(stderr, "mode: %x -> %x f=%d t=%ld.%03ld stage=%d\n", lastm, G_mode, fr, ms / 1000, ms % 1000, G_stage); lastm = G_mode; }
     LI[0][2] = LI[0][3] = 0;
     input_begin(keys);
     dbg_keys_frame(keys);
