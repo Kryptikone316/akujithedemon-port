@@ -38,6 +38,7 @@ int vm_load_exe(const char *path)
 }
 
 uint32_t vm_sp = 0x5e0000;      /* frames for address-taken locals of translated functions: 0x5e0000..0x5fd000 */
+uint32_t vm_heap_used(void) { return heap_next - (VM_HEAP + 0x40000); }
 uint32_t vm_alloc(uint32_t size)
 {
     uint32_t a = heap_next; heap_next += (size + 15) & ~15u;

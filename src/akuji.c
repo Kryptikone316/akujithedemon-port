@@ -21,6 +21,8 @@ static void show_error(const char *fontp, const char *dir, const char *miss)
     plat_shutdown();
 }
 
+uint32_t vm_heap_used(void);
+static long rss_kb(void) { long a = 0, r = 0; FILE *f = fopen("/proc/self/statm", "r"); if (f) { if (fscanf(f, "%ld %ld", &a, &r) != 2) r = 0; fclose(f); } return r * 4; }   /* resident memory, for the log */
 int main(int argc, char **argv)
 {
     setvbuf(stdout, NULL, _IOLBF, 0);                                 /* driver messages land in log.txt in order with ours */
@@ -78,7 +80,7 @@ int main(int argc, char **argv)
         }
         if (el_ms >= 10000) {
             long fps10 = nf * 10000L / el_ms, avg100 = sum_us / nf / 10, mx100 = mx_us / 10;
-            fprintf(stderr, "perf: %ld.%ld frames/s, work avg %ld.%02ld max %ld.%02ld ms, over 16.7 ms: %d, over 25 ms: %d (mode %x)\n", fps10 / 10, fps10 % 10, avg100 / 100, avg100 % 100, mx100 / 100, mx100 % 100, late, vlate, G_mode);
+            fprintf(stderr, "perf: %ld.%ld frames/s, work avg %ld.%02ld max %ld.%02ld ms, over 16.7 ms: %d, over 25 ms: %d (mode %x) rss %ld KB, vm heap %u B\n", fps10 / 10, fps10 % 10, avg100 / 100, avg100 % 100, mx100 / 100, mx100 % 100, late, vlate, G_mode, rss_kb(), vm_heap_used());
             nf = late = vlate = 0; sum_us = mx_us = 0; t0 = tb;
         }
         plat_wait_frame();

@@ -31,6 +31,7 @@ uint32_t plat_keys(void)
             rkeys = 0;
             if (r & 1) rkeys |= PK_LEFT; if (r & 2) rkeys |= PK_RIGHT; if (r & 4) rkeys |= PK_UP; if (r & 8) rkeys |= PK_DOWN;
             if (r & 16) rkeys |= PK_JUMP; if (r & 32) rkeys |= PK_FIRE;
+            if (getenv("AKUJI_FUZZMENU") && (r & 0x3c0) == 0) rkeys |= PK_PAUSE;      /* test: now and then START, so pause / reset / continue are exercised too */
         }
         frame++; return rkeys;
     }

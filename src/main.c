@@ -115,7 +115,9 @@ int main(int argc, char **argv)
                     fprintf(stderr, "\n"); } }
     }
     int n = atoi(argv[2]);
-    for (int i = 0; i < n && G_mode != 999; i++) {
+    for (int i = 0; i < n && (G_mode != 999 || getenv("AKUJI_FUZZMENU")); i++) {
+        if (G_mode == 999) G_mode = 10;                         /* test: the menu fuzz picked EXIT; start over at the title */
+        if (getenv("AKUJI_HEAP") && i % atoi(getenv("AKUJI_HEAP")) == 0) { extern uint32_t vm_heap_used(void); { long rss = 0; FILE *sm = fopen("/proc/self/statm", "r"); if (sm) { long a; if (fscanf(sm, "%ld %ld", &a, &rss) != 2) rss = 0; fclose(sm); } fprintf(stderr, "heap f=%d mode=%x stage=%d used=%u rss_kb=%ld\n", i, G_mode, G_stage, vm_heap_used(), rss * 4); } }
         if (getenv("AKUJI_KILL") && i == atoi(getenv("AKUJI_KILL"))) { O[0][8] = 10; O[0][0x12] = 0; }
         uint32_t keys_now = plat_keys();
         static int wallchk = -1;
