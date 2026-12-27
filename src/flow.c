@@ -44,6 +44,43 @@ int32_t FUN_00450fd0(void) { return music_busy(); }
 /* ---- shared ---- */
 static int cur_mode_prev;
 
+/* ---- screens that only change when the cursor or a setting moves ----
+ * The pause menu, the title list and the options page are drawn on top of a full redraw of the stage behind them, which cost about as
+ * much as a frame of play. ui_sig() describes everything such a screen shows; while it is unchanged the frame buffer is left alone
+ * (it still holds the picture) and only the input handling runs. 0 means "draw normally": any other mode, a fade bar on the screen,
+ * a message box, the debug readouts or the unlock banner. */
+static int ui_still; static uint32_t ui_last_sig;
+static int music_level;                                                          /* 0..10, set up with the options below */
+extern int G_btn_jump, G_btn_fire;
+static uint32_t ui_sig(void)
+{
+    uint8_t *cfg = VMP(SL(0x46d0e8));
+    uint32_t h = 2166136261u;
+    #define MIX(v) (h = (h ^ (uint32_t)(v)) * 16777619u)
+    if (G_dbg_fps || G_dbg_cpu) return 0;                                       /* the readouts change every second */
+    if (G_mode == 0x82) {
+        if (Vi(SL(0x46cf28)) != 0 || Vi(SL(0x46cd00)) != 0) return 0;           /* a message box or item screen still steps and draws */
+        MIX(0x82); MIX(G_phase); MIX(G_sel); MIX(*(int32_t *)(cfg + 0x24)); MIX(music_level);
+    } else if (G_mode == 0x14 && (G_sub == 0 || G_sub == 1)) {
+        if (Vb(Vi(SL(0x46cb6c)) + 0xd)) return 0;                                /* an iris fade is running over the picture */
+        if (dbg_banner_on()) return 0;
+        MIX(0x14); MIX(G_sub); MIX(G_sel); MIX(lang_current());
+        if (G_sub == 1) {
+            MIX(*(int32_t *)(cfg + 4)); MIX(*(int32_t *)(cfg + 0x24)); MIX(music_level); MIX(G_btn_jump); MIX(G_btn_fire); MIX(*(int32_t *)(cfg + 0x28));
+        }
+    } else return 0;
+    #undef MIX
+    return h | 1;
+}
+static int ui_screen_still(void)
+{
+    uint32_t sig = ui_sig();
+    int still = sig && sig == ui_last_sig;
+    ui_last_sig = sig;                                                           /* 0 after any ordinary frame, so the next screen draws once */
+    return still;
+}
+
+
 static void mode10(void)                                                         /* FUN_0046214c: back to the title */
 {
     reset_world(0);
@@ -123,30 +160,32 @@ static void options(void)
 {
     uint8_t *cfg = VMP(SL(0x46d0e8));
     int32_t *level = (int32_t *)(cfg + 4), *vol = (int32_t *)(cfg + 0x24), *gal = (int32_t *)(cfg + 0x28);
-    surf(2, 0, 0, 1);
-    gfx_dim(0, 0, 320, 240, 208);                   /* a little darker behind the menu words */
-    text(0, 0x20, 2, S(0x462df8), 1);
-    text(0x28, 0x38, 2, S(0x462e0c), 0);
-    text(0x28, 0x48, 2, S(0x462eb0), 0);
-    text(0x28, 0x58, 2, L("MUSIC VOLUME"), 0);
-    text(0x28, 0x68, 2, L("LANGUAGE"), 0);
-    text(0x28, 0x78, 2, L("JUMP BUTTON"), 0);
-    text(0x28, 0x88, 2, L("FIRE BUTTON"), 0);
-    text(0x28, 0x98, 1, S(0x462ec4), 0);
-    text(0x28, 0xa8, 2, S(0x462ed4), 0);
-    {   uint32_t nm = Vu(SL(0x46d1a0) + *level * 4); int st = Vi(SL(0x46d348) + *level * 4);
-        text(0xe8, 0x38, st, S(nm) ? S(nm) : LEVELS[*level], 0); }
-    char b[16]; snprintf(b, sizeof b, "%3d%%", *vol * 10);
-    text(0xe8, 0x48, 0, b, 0);
-    snprintf(b, sizeof b, "%3d%%", music_level * 10);
-    text(0xe8, 0x58, 0, b, 0);
-    { extern int hud_force_ttf; hud_force_ttf = 1; text(0xe8, 0x68, 0, lang_name(lang_current()), 0); hud_force_ttf = 0; }
-    text(0xe8, 0x78, 0, BTN_NAMES[G_btn_jump], 0);
-    text(0xe8, 0x88, 0, BTN_NAMES[G_btn_fire], 0);
-    uint32_t gn = Vu(SL(0x46d010) + *gal * 4);
-    text(0xe8, 0x98, 2, S(gn), 0);
-    if (cfg[*gal + 0x2c] == 1) text(0x108, 0x98, 0, S(0x462f04), 0); else text(0x108, 0x98, 2, S(0x462f10), 0);
-    text(0xe0, (G_sel * 2 + 7) * 8, 1, S(0x462f1c), 0);
+    if (!ui_still) {
+        surf(2, 0, 0, 1);
+        gfx_dim(0, 0, 320, 240, 208);                   /* a little darker behind the menu words */
+        text(0, 0x20, 2, S(0x462df8), 1);
+        text(0x28, 0x38, 2, S(0x462e0c), 0);
+        text(0x28, 0x48, 2, S(0x462eb0), 0);
+        text(0x28, 0x58, 2, L("MUSIC VOLUME"), 0);
+        text(0x28, 0x68, 2, L("LANGUAGE"), 0);
+        text(0x28, 0x78, 2, L("JUMP BUTTON"), 0);
+        text(0x28, 0x88, 2, L("FIRE BUTTON"), 0);
+        text(0x28, 0x98, 1, S(0x462ec4), 0);
+        text(0x28, 0xa8, 2, S(0x462ed4), 0);
+        {   uint32_t nm = Vu(SL(0x46d1a0) + *level * 4); int st = Vi(SL(0x46d348) + *level * 4);
+            text(0xe8, 0x38, st, S(nm) ? S(nm) : LEVELS[*level], 0); }
+        char b[16]; snprintf(b, sizeof b, "%3d%%", *vol * 10);
+        text(0xe8, 0x48, 0, b, 0);
+        snprintf(b, sizeof b, "%3d%%", music_level * 10);
+        text(0xe8, 0x58, 0, b, 0);
+        { extern int hud_force_ttf; hud_force_ttf = 1; text(0xe8, 0x68, 0, lang_name(lang_current()), 0); hud_force_ttf = 0; }
+        text(0xe8, 0x78, 0, BTN_NAMES[G_btn_jump], 0);
+        text(0xe8, 0x88, 0, BTN_NAMES[G_btn_fire], 0);
+        uint32_t gn = Vu(SL(0x46d010) + *gal * 4);
+        text(0xe8, 0x98, 2, S(gn), 0);
+        if (cfg[*gal + 0x2c] == 1) text(0x108, 0x98, 0, S(0x462f04), 0); else text(0x108, 0x98, 2, S(0x462f10), 0);
+        text(0xe0, (G_sel * 2 + 7) * 8, 1, S(0x462f1c), 0);
+    }
     int dx = IN32(0), dy = IN32(4);
     if (INP[0x10] == 0) {
         if (dy) sound_play(0);
@@ -179,7 +218,7 @@ static void options(void)
 static void title(void)                                                          /* FUN_00462330 */
 {
     if (G_sub == 0) {
-        title_draw_menu();
+        if (!ui_still) title_draw_menu();
         int dbg_sw = dbg_title_step();                                           /* hidden code; swallow L1/R1 confirm presses that belong to it */
         if (INP[0x10] == 0) {
             int dy = IN32(4);
@@ -269,7 +308,8 @@ static void start_or_continue(void)
 static void pause_menu(void)
 {
     uint8_t *cfg = VMP(SL(0x46d0e8)); int32_t *vol = (int32_t *)(cfg + 0x24);
-    fill_black();
+    int draw = !ui_still;
+    if (draw) fill_black();
     /* CONTINUE / SE VOLUME / MUSIC VOLUME / RESET / EXIT: the two volume rows are the port's (left and right change them); the original's
      * "CTRL+R ... RESET" and "ESC ... EXIT" key hints are for the PC keyboard and are left out */
     char row[5][40];
@@ -278,10 +318,12 @@ static void pause_menu(void)
     snprintf(row[2], sizeof row[2], "%s %3d%%", L("MUSIC VOLUME"), music_level * 10);
     snprintf(row[3], sizeof row[3], "%s", S(0x4620e8) ? S(0x4620e8) : "RESET");
     snprintf(row[4], sizeof row[4], "%s", S(0x4620f8) ? S(0x4620f8) : "EXIT");
-    for (int i = 0; i < 5; i++) text(0, 0x38 + i * 0x14, 2, row[i], 1);
-    {   char cur[48]; int w = (int)strlen(row[G_sel]) + 4; if (w > 44) w = 44;
+    if (draw) {
+        for (int i = 0; i < 5; i++) text(0, 0x38 + i * 0x14, 2, row[i], 1);
+        char cur[48]; int w = (int)strlen(row[G_sel]) + 4; if (w > 44) w = 44;
         cur[0] = '<'; memset(cur + 1, ' ', (size_t)w - 2); cur[w - 1] = '>'; cur[w] = 0;
-        text(0, 0x38 + G_sel * 0x14, 1, cur, 1); }
+        text(0, 0x38 + G_sel * 0x14, 1, cur, 1);
+    }
     if (G_phase == 0) { G_phase = 1; G_sel = 0; }
     if (input_pressed_ok()) {
         INP[0x20] = 1;
@@ -336,7 +378,8 @@ void game_frame(uint32_t keys)
     if (G_mode == 10) mode10();
     if (G_mode == 0x1e) { fade_start(0); enter_stage(); }
     frame_update();
-    frame_draw();               /* map, sprites, HUD, message box, item screen, z=8 bucket */
+    ui_still = ui_screen_still();            /* an unchanged pause / title / options screen is not redrawn (see ui_sig) */
+    if (!ui_still) frame_draw();   /* map, sprites, HUD, message box, item screen, z=8 bucket */
     switch (G_mode) {
     case 0x14: title(); break;
     case 0x28: start_or_continue(); break;
@@ -345,7 +388,7 @@ void game_frame(uint32_t keys)
     case 0x96: ending_step(); break;
     case 0x78: dbg_menu(); break;
     }
-    dbg_overlay();
+    if (!ui_still) dbg_overlay();
     if (G_mode != 0x82) fade_draw_now();
     if (!((G_mode == 0x14 && G_sub == 1) || G_mode == 0x82 || G_mode == 0x14 || G_mode == 0x28 || G_mode == 10 || G_mode == 100 || G_mode == 0x96 || G_mode == 0x78)
         && INP[0x1e] == 1 && INP[0x22] == 0 && G_mode != 0x1e) {

@@ -38,6 +38,8 @@ int dbg_title_step(void)
     return swallow;
 }
 
+int dbg_banner_on(void) { return banner > 0; }
+
 /* play: SELECT opens the menu */
 void dbg_play_step(void)
 {

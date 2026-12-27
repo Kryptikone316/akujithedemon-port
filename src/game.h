@@ -61,6 +61,7 @@ void hud_draw(void); void hud_step(void);
 void font_text(int x, int y, int style, const char *s);
 /* hidden debug menu (debug.c) */
 extern int G_dbg_unlocked, G_dbg_invuln, G_dbg_fly, G_dbg_fps, G_dbg_cpu, G_dbg_coords, G_dbg_cpu_pct, G_dbg_cpu_max; extern long G_dbg_fps10;
+int dbg_banner_on(void);
 void dbg_keys_frame(uint32_t keys); int dbg_title_step(void); void dbg_play_step(void); void dbg_menu(void); void dbg_overlay(void);
 void dbg_fly_step(int32_t oa); void dbg_guard_pre(void); void dbg_guard_post(void); void dbg_reset_game(void); int data_stage_entry(int stage, int out[4]);
 int32_t FUN_00458138(int32_t param_1);
