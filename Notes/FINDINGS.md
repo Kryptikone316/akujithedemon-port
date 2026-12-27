@@ -41,7 +41,7 @@ identical to Akuji-game.zip; Akuji_Patcher.exe = D-Boy English patch, Visual Pat
 
 ## 2026-12-22: what the English patch really changes (for a first-run patch step)
 - Images: pixel-identical to Japanese except THREE: title.bmp (11875 px, box 0,42-137,168), option.bmp (37066 px, 0,0-158,240), ed005.bmp (4235 px, 4,1-312,62). The rest of bmp.qda differs only because the archive was repacked (entry offsets), image bytes identical.
-- Text: all 65 data/tk*.dat (sign text), plus Delphi string literals in akuji.exe (intro, ending, ability names, RANK, menus: Notes/exe-strings-en.txt).
+- Text: all 65 data/tk*.dat (sign text), plus Delphi string literals in akuji.exe (intro, ending, ability names, RANK, menus: kept locally only, not in the repo).
 - Official patcher payload (Visual Patch 2.0, appended after PE sections at 0x13000, ~1.9 MB) is entropy 7.99-8.0: compressed/obfuscated, no zlib streams. Reading it directly = real reverse-engineering job; not done.
 - So a first-run patcher can be small: 3 images + tk text + exe string table, applied as an overlay (non-destructive) over the player's Japanese files. Licence of redistributing that delta = open question for the user.
 
