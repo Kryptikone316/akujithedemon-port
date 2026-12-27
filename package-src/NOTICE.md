@@ -8,7 +8,9 @@ affiliated with or endorsed by them.
   copy of the original download.
 - **The English text and pictures.** `english.ovl` records the English text and the three redrawn pictures of the
   English translation by **Do-jin Nyuu** (translator Nobuyuki, English documentation Podunkian). It is applied in
-  memory to the player's copy and changes no file. It is unofficial, and will be removed if its authors ask.
+  memory to the player's copy and changes no file. `lang/en.tk.txt` lists the same English message text in readable form,
+  so that translators can see what each message number says; it carries the same credit. All of it is unofficial, and will be
+  removed if its authors ask.
 - **Other languages** (`lang/`: German, Spanish, French, Italian, Polish, Brazilian Portuguese, Russian, Turkish, Simplified
   Chinese) are translations of the English text written for this port, under the same licence as the port. They are unofficial,
   not reviewed by native speakers, and will be corrected or removed if asked. The Japanese choice uses the player's own Japanese
